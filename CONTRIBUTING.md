@@ -7,8 +7,9 @@ repository: how the page is built, checked and protected.
 
 | To | Read |
 | --- | --- |
-| change the page | [Ground rules](#-ground-rules), [Changing the page](#-changing-the-page) |
-| work on the tooling | [Development setup](#-development-setup) |
+| change the page | [Ground rules](#-ground-rules), [Changing the page](#-changing-the-page), [Issues and pull requests](#-issues-and-pull-requests) |
+| work on the tooling | [Development setup](#-development-setup), [Automation](#-automation), [Dependencies](#-dependencies) |
+| understand a refusal of GitHub | [Branch rules](#-branch-rules), [Security settings](#-security-settings) |
 
 ## 🧭 Ground rules
 
@@ -118,3 +119,160 @@ them on every file.
 
 Ruff, ty, pytest and zizmor run with the versions of `uv.lock`; the hooks of other repositories are
 pinned by `rev` in [`.pre-commit-config.yaml`](.pre-commit-config.yaml).
+
+## 🔀 Issues and pull requests
+
+Every change starts with an [issue](https://github.com/DmytroPalahin/DmytroPalahin/issues) and reaches
+`main` through a pull request, whoever makes it:
+
+```bash
+gh issue create                                  # 1. the issue: what is wrong, what is proposed
+git switch -c fix/a-link                         # 2. a branch from an up-to-date main: <type>/<what>
+git commit -m "🐛 fix(content): repair a link"   # 3. small commits, one topic each
+git push -u origin fix/a-link                    # 4. the branch on GitHub
+gh pr create                                     # 5. the pull request, from its template: CI starts
+gh pr merge --merge --delete-branch              # 6. once CI is green: merge, delete the branch
+git switch main && git pull                      # 7. main, with the merge
+```
+
+- **New issue** on GitHub (`gh issue create --web`) offers a form for each kind of change: the content of
+  the profile, the tooling and the repository.
+- Without write access, fork the repository first (`gh repo fork --clone`) and stop at step 5: the
+  maintainer merges.
+- The pull request names the issue it closes (`Closes #123`).
+- Run `make check` before the push, then fill in the template of the pull request.
+- CI builds the preview of the READMEs for every pull request: download it from the artifacts of the run
+  to read the page before the merge.
+
+## 🤖 Automation
+
+The checks of the repository run in two places, each one a safety net for the one before: the hooks
+before a commit, then CI on a pull request.
+
+| When | What runs | Configured in |
+| --- | --- | --- |
+| Before each commit, on the files of the commit | the [pre-commit hooks](#pre-commit-hooks), once `make setup` has installed them | [`.pre-commit-config.yaml`](.pre-commit-config.yaml) |
+| On every pull request, and on each push to `main` | **Lint**: the hooks on every file, and the messages of the commits of the pull request; **Test**: the tests, with the coverage of `tools/` in the summary of the run; **Preview of the READMEs**: the generated files are up to date, and the preview is kept 14 days with the run; **CI**: one result for the whole run, [required to merge](#-branch-rules) | [`ci.yml`](.github/workflows/ci.yml) |
+| On a pull request that changes a Markdown file, and every Monday | the links and the anchors of the Markdown files, with lychee; [`.lychee.toml`](.lychee.toml) lists the few addresses it leaves out | [`links.yml`](.github/workflows/links.yml) |
+| On the 1st and the 15th of the month | Dependabot: pull requests for the GitHub Actions, the Python packages and the hooks | [`dependabot.yml`](.github/dependabot.yml) |
+
+- The local commands repeat CI: `make lint` and `make commits` are the Lint job, `make test` the Test job
+  (`make coverage` prints what CI adds to the summary), `make build-check` and `make preview` the last
+  one, and `make links` the link check (it needs [lychee](https://lychee.cli.rs/)).
+- A link between two files of the repository, or to one of their headings, is also read by a test,
+  without the network: `make test` fails on a renamed file or section before lychee requests anything.
+- Every action of the workflows is pinned to a commit hash, with its version in a comment
+  (`uses: actions/checkout@<hash> # v7.0.1`): a tag can be moved to other code, a commit cannot. `make test`
+  checks it, and GitHub refuses a run that calls an action by tag ([Security settings](#-security-settings)).
+- Each workflow starts with `permissions: {}`, and each job asks for what it needs: here, to read the
+  repository.
+- Nothing is deployed: GitHub shows the files of `main`. The READMEs and the pictures are committed, and
+  CI only checks that they are the ones `content/` builds.
+- A run that fails sends an email; the **Actions** tab shows the failing step and its output. CI and Links
+  can also be started by hand from that tab.
+
+## 🔒 Branch rules
+
+A [ruleset](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
+of GitHub protects `main`. The file [`.github/rulesets/main.json`](.github/rulesets/main.json) is the
+reference; GitHub holds a copy of it.
+
+- A change arrives through a pull request whose **CI** check passed, on a branch up to date with `main`;
+  its commits are [signed](#signed-commits); no force push, no deletion.
+- `git push` to `main` is refused, for the owner too: a commit made on `main` by mistake moves to a branch
+  with `git switch -c <branch>`.
+- **CI** is the last job of [`ci.yml`](.github/workflows/ci.yml): it passes when every other job of the run
+  passed, and it is the only required check. The other jobs can be renamed or split freely; `make test`
+  checks that the ruleset and the workflow still name the same job, and that the workflow runs on every
+  pull request.
+- **CI** must be reported by GitHub Actions (`integration_id` 15368, in the file, is its application): a
+  status of the same name sent by another tool does not count.
+- No approving review is required: the repository has one maintainer, and GitHub does not let the author
+  of a pull request approve it. The checks take the place of the review.
+- The owner can merge a pull request before its checks pass (bypass "for pull requests only"): for an
+  emergency, not as a habit.
+- A merge commit keeps the commits of the branch, "Squash and merge" makes one of them. "Rebase and merge"
+  is switched off: GitHub cannot sign the commits it rewrites.
+
+To change a rule: edit the file, merge it, then send it to GitHub (`gh` and `jq` are needed).
+
+```bash
+make rulesets                                    # update the ruleset on GitHub, or create it
+make rulesets-check                              # compare what GitHub holds with the file
+```
+
+GitHub writes every option of a rule in its copy, the ones a file leaves out too, with their default
+value. The file therefore lists them all: a line of the comparison is then a real difference.
+
+### Signed commits
+
+`main` only takes signed commits, which GitHub shows as **Verified**. Anyone can write a name and an email
+in a commit; a signature proves that the commit comes from the holder of a key.
+
+```bash
+gpg --list-secret-keys --keyid-format=long       # 1. the key: its id follows the "/" of the line "sec"
+git config --global user.signingkey <key-id>     # 2. git signs with this key
+git config --global commit.gpgsign true          # 3. every commit is signed, without -S
+gpg --armor --export <key-id>                    # 4. the public key, to add on GitHub
+git log --format='%h %G? %s' -5                  # 5. check: G is a valid signature, N is none
+```
+
+- Steps 1 to 4 are done once per machine; an SSH key can sign as well (`gpg.format ssh`). The public key
+  goes in **Settings > SSH and GPG keys**.
+- GitHub signs the commits it makes itself: the merge commit of a pull request, a "Squash and merge", the
+  commits of Dependabot.
+- A contributor without a key can still open a pull request: the maintainer signs its commits again on
+  the branch, or merges with the bypass of the owner.
+
+## 🔐 Security settings
+
+Seven settings of GitHub complete the ruleset. They are kept on GitHub only, not in a file: this table is
+their reference, and `make github-settings` applies them.
+
+| Setting | What it does | Where, in **Settings** |
+| --- | --- | --- |
+| Secret scanning | GitHub reads the repository, its history included, and opens an alert for each token or key it recognises | **Advanced Security > Secret Protection** |
+| Push protection | a `git push` that carries such a secret is refused; the message gives the commit, the file and the line | **Advanced Security > Secret Protection > Push protection** |
+| Dependabot security updates | a pull request as soon as a dependency has a known vulnerability, without waiting for the scheduled run | **Advanced Security > Dependabot security updates** |
+| Private vulnerability reporting | the form [`SECURITY.md`](SECURITY.md) sends a reporter to: the report stays private until the fix is merged | **Advanced Security > Private vulnerability reporting** |
+| Require actions to be pinned to a full-length commit SHA | GitHub refuses a run whose workflow calls an action by tag or by branch | **Actions > General > Actions permissions** |
+| Workflow permissions: Read repository contents and packages permissions | the token of a run can only read the repository, unless a job asks for more | **Actions > General > Workflow permissions** |
+| Allow GitHub Actions to create and approve pull requests: off | no workflow can open a pull request or approve one | **Actions > General > Workflow permissions** |
+
+- All seven are free for a public repository. The security updates need **Dependabot alerts**, on as well.
+- `make github-settings` also writes the description and the topics of the repository, switches the Wiki
+  and Projects off, and keeps two ways to merge: a merge commit and a squash.
+- The repository stores no secret: the workflows only use the token of their run, which expires when the
+  job ends. A pull request from a fork gets a read-only token, whatever its workflow asks for.
+- A refused push never reached GitHub: remove the secret from the file, `git commit --amend --all` when it
+  is in the last commit, then push again. A secret named by an alert is already public: revoke it at its
+  service first, then remove it.
+
+To read them:
+
+```bash
+gh api repos/DmytroPalahin/DmytroPalahin --jq .security_and_analysis
+gh api repos/DmytroPalahin/DmytroPalahin/private-vulnerability-reporting
+gh api repos/DmytroPalahin/DmytroPalahin/actions/permissions
+gh api repos/DmytroPalahin/DmytroPalahin/actions/permissions/workflow
+```
+
+## 📦 Dependencies
+
+Every dependency is pinned, and [Dependabot](.github/dependabot.yml) proposes the updates:
+
+| Kind | Pinned in | Updated by hand with |
+| --- | --- | --- |
+| Python packages: markdown-it-py, and the `dev` tools (Ruff, ty, pytest with pytest-cov, pre-commit, zizmor, shellcheck) | `pyproject.toml` (lowest versions) and `uv.lock` (exact versions and hashes) | `uv lock --upgrade` |
+| GitHub Actions | the workflows: a commit hash, with the version in a comment | the hash and the comment of each `uses:` line |
+| Hooks of other repositories: pre-commit-hooks, markdownlint-cli2, check-jsonschema, actionlint | the `rev` of `.pre-commit-config.yaml` | `uv run pre-commit autoupdate` |
+
+- Dependabot runs on the 1st and the 15th of each month and opens at most one pull request per kind. A
+  version is proposed once it is seven days old: a compromised release is usually withdrawn sooner.
+  Security updates do not wait for these dates.
+- Its commits read `👷 build(deps): …`. Merge a pull request of Dependabot once its checks are green.
+- Add or remove a Python package with `uv add <package>` or `uv remove <package>` (`--dev` for a tool): uv
+  writes `pyproject.toml` and `uv.lock`. Never edit `uv.lock` by hand.
+- CI sets `UV_LOCKED=1`: uv installs exactly the versions of `uv.lock`, and fails when the file no longer
+  matches `pyproject.toml` (`uv lock --check` says the same locally).
+- `make update` runs the two commands of the table.
