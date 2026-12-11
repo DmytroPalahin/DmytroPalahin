@@ -23,7 +23,7 @@ repos:
       - id: check-merge-conflict           # <<<<<<< left in a file
       - id: check-case-conflict            # README.md and readme.md: one file on macOS
       - id: check-added-large-files
-        # the social previews weigh less than 0.3 MB each; --enforce-all: every file, not
+        # the social previews weigh less than 0.7 MB each; --enforce-all: every file, not
         # only those a commit adds, or the hook would read nothing in CI, where nothing is
         # staged
         args: [--maxkb=1024, --enforce-all]
@@ -104,7 +104,7 @@ repos:
         name: the READMEs and their pictures are the ones content/ builds
         entry: uv run --quiet python -m tools.build --check
         language: unsupported
-        files: ^(content/|assets/hero/|tools/|README(\.\w+)?\.md$)
+        files: ^(content/|assets/|social-preview/.*\.svg$|tools/|README(\.\w+)?\.md$)
         pass_filenames: false
       - id: commit-msg
         name: commit message (Conventional Commits, with an optional emoji)
