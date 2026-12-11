@@ -1,0 +1,43 @@
+# Checks that git runs before each commit, on the files of the commit, and on the message
+# of the commit. `make setup` installs them once per clone; `make lint` and CI run them on
+# every file of the repository.
+#
+# A hook that repairs a file (Ruff, end of file, trailing spaces, line endings) stops the
+# commit: look at the change, `git add` it and commit again. `git commit --no-verify` skips
+# the hooks.
+
+minimum_pre_commit_version: "4.7.0"
+
+# `pre-commit install` sets up both: the checks of the files and the check of the message
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+
+repos:
+  # General checks of the pre-commit project. Dependabot updates `rev`.
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml                     # workflows, issue forms, dependabot.yml, this file
+      - id: check-toml                     # pyproject.toml, .lychee.toml, the files of content/
+      - id: check-json                     # the rulesets of .github/rulesets/
+      - id: check-merge-conflict           # <<<<<<< left in a file
+      - id: check-case-conflict            # README.md and readme.md: one file on macOS
+      - id: check-added-large-files
+        # the social previews weigh less than 0.3 MB each; --enforce-all: every file, not
+        # only those a commit adds, or the hook would read nothing in CI, where nothing is
+        # staged
+        args: [--maxkb=1024, --enforce-all]
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]                   # every text file has LF endings (.gitattributes)
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]  # two spaces at the end of a Markdown line: a line break
+
+  # The Markdown rules of .markdownlint-cli2.yaml, on the READMEs and the documents of the
+  # repository. pre-commit installs it with Node, and downloads Node when the machine has
+  # none; Dependabot updates `rev`.
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.24.2
+    hooks:
+      - id: markdownlint-cli2
