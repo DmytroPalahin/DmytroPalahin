@@ -61,12 +61,53 @@ repos:
         name: actionlint (syntax, expressions and shell of the workflows)
         entry: uv run --quiet actionlint
 
-  # zizmor with the version of uv.lock, as `make` and CI run it.
+  # Ruff, ty, pytest and zizmor with the versions of uv.lock, as `make`, the editor and CI
+  # run them.
   - repo: local
     hooks:
+      - id: ruff-check
+        name: ruff check (fixes what is safe)
+        entry: uv run --quiet ruff check --fix
+        language: unsupported
+        types_or: [python, pyi]
+        require_serial: true
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --quiet ruff format
+        language: unsupported
+        types_or: [python, pyi]
+        require_serial: true
+      - id: ty
+        name: ty check (types)
+        entry: uv run --quiet ty check
+        language: unsupported
+        files: ^(tools/|tests/|pyproject\.toml$|uv\.lock$)
+        pass_filenames: false
+      - id: pytest
+        name: pytest (tools, content, pictures, rulesets, workflows, hooks, Makefile, links)
+        entry: uv run --quiet pytest -q
+        language: unsupported
+        # every file a test reads: tests/test_workflows.py compares this pattern with the tests
+        files: ^(tools/|tests/|content/|assets/|social-preview/|docs/|\.github/(rulesets|workflows)/|\.pre-commit-config\.yaml$|Makefile$|pyproject\.toml$|uv\.lock$|.*\.md$)
+        pass_filenames: false
       - id: zizmor
         name: zizmor (security of the workflows, dependabot.yml and this file)
         entry: uv run --quiet zizmor --no-progress .
         language: unsupported
         files: ^(\.github/(workflows/|dependabot\.yml$)|\.pre-commit-config\.yaml$|pyproject\.toml$|uv\.lock$)
         pass_filenames: false
+
+  # The checks this repository wrote for itself (python -m tools.<name>).
+  - repo: local
+    hooks:
+      - id: build
+        name: the READMEs and their pictures are the ones content/ builds
+        entry: uv run --quiet python -m tools.build --check
+        language: unsupported
+        files: ^(content/|assets/hero/|tools/|README(\.\w+)?\.md$)
+        pass_filenames: false
+      - id: commit-msg
+        name: commit message (Conventional Commits, with an optional emoji)
+        entry: uv run --quiet python -m tools.commit_msg
+        language: unsupported
+        stages: [commit-msg]
