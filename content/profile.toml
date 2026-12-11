@@ -1,16 +1,29 @@
-# The facts of the profile that do not depend on the language: the links, the repositories
-# that are shown and their order, the technologies of each one, the stack.
+# The facts of the profile that do not depend on the language: the name, the roles, the
+# links, the repositories that are shown and their order, the technologies.
 #
 # The sentences are in en.toml, fr.toml, ru.toml and ua.toml: every key of this file has one
-# there. `python -m tools.build` writes the READMEs and the pictures of assets/hero/ from
-# these five files; tests/test_content.py checks that the four languages hold the same entries.
+# there. `python -m tools.build` writes the READMEs and the pictures of assets/ from these
+# five files; tests/test_content.py checks that the four languages hold the same entries.
 
 github = "DmytroPalahin"
-# as the social preview writes it: GitHub shows the name next to a README, not in it
 name = "Dmytro Palahin"
 
-# The two lists below come before the first table: in TOML, a key written after a table
-# header belongs to that table.
+# The lists below come before the first table: in TOML, a key written after a table header
+# belongs to that table.
+
+# ---- the picture of the top ----
+# As my LinkedIn banner and the social preview of cv-latex write them: the roles on one
+# line, the skills as capsules.
+roles = ["Data Engineer", "AI Engineer", "Analytics"]
+pills = [
+    "Python", "SQL", "AWS S3", "Azure", "Airflow", "dbt", "Git",
+    "Docker", "Kubernetes", "MLOps", "LLMs", "RAG", "AI Agents",
+]
+
+# ---- at a glance ----
+# The tiles of the picture of the figures, then the rows of the table under it.
+highlights = ["years", "migration", "extensions", "projects"]
+glance = ["focus", "education", "languages", "interests"]
 
 # ---- more repositories ----
 # Every other public repository, one line each. No private repository is listed. A
@@ -51,18 +64,43 @@ telegram = "https://t.me/dmitry_plhn"
 en = "https://github.com/DmytroPalahin/cv-latex/raw/main/src/en/cv-dmytro-palahin-en.pdf"
 fr = "https://github.com/DmytroPalahin/cv-latex/raw/main/src/fr/cv-dmytro-palahin-fr.pdf"
 
+# ---- buttons ----
+# The buttons under the picture of the top, in their order. `link` is a key of [links], or
+# "cv" for the CV of the language of the page; it also names the picture of the button. A
+# button says the same word in every language. The main one is filled.
+
+[[buttons]]
+link = "cv"
+label = "CV · PDF"
+primary = true
+
+[[buttons]]
+link = "linkedin"
+label = "LinkedIn"
+
+[[buttons]]
+link = "email"
+label = "Email"
+
+[[buttons]]
+link = "telegram"
+label = "Telegram"
+
 # ---- projects ----
 # The repositories brought up to the standard, by group and in the order of the page.
+# `checks` is the workflow whose badge the table shows: the one a pull request must pass.
 
 [[groups]]
 key = "data"
 
 [[groups.projects]]
 repo = "phishing-email-detection-system"
+checks = "ci.yml"
 stack = ["Python", "scikit-learn", "LightGBM", "Whisper", "FastAPI", "Docker", "Kubernetes"]
 
 [[groups.projects]]
 repo = "fx-rates-airflow"
+checks = "ci.yml"
 stack = ["Python", "Apache Airflow 3", "PostgreSQL", "S3", "Docker Compose"]
 
 [[groups]]
@@ -70,14 +108,17 @@ key = "docs"
 
 [[groups.projects]]
 repo = "git-cheat-sheet"
+checks = "ci.yml"
 stack = ["Markdown", "Python", "GitHub Actions", "GitHub Pages"]
 
 [[groups.projects]]
 repo = "cv-latex"
+checks = "latex.yml"
 stack = ["LaTeX", "Python", "GitHub Actions"]
 
 [[groups.projects]]
 repo = "apprenticeship-report"
+checks = "ci.yml"
 stack = ["LuaLaTeX", "KOMA-Script", "TikZ", "Python", "GitHub Actions"]
 
 [[groups]]
@@ -85,18 +126,22 @@ key = "algorithms"
 
 [[groups.projects]]
 repo = "aco-tsp"
+checks = "ci.yml"
 stack = ["C11", "CMake"]
 
 [[groups.projects]]
 repo = "battleship"
+checks = "ci.yml"
 stack = ["C11", "GTK 3", "CMake", "sanitizers"]
 
 [[groups.projects]]
 repo = "cellular-automata"
+checks = "ci.yml"
 stack = ["Java 21", "Maven", "Swing"]
 
 [[groups.projects]]
 repo = "leet-code"
+checks = "ci.yml"
 stack = ["Python", "pytest", "Ruff", "uv"]
 
 [[groups]]
@@ -104,65 +149,75 @@ key = "markets"
 
 [[groups.projects]]
 repo = "sessions-indicator"
+checks = "ci.yml"
 stack = ["Pine Script v6", "Python"]
 
 # ---- experience ----
-# The missions of the work-study contract, with the technologies of each one.
+# The missions of the apprenticeship, with the technologies of each one.
 
 [[missions]]
 key = "sas-migration"
-stack = ["Python", "Polars", "DuckDB", "AWS S3"]
+stack = ["Python", "Polars", "DuckDB", "pytest", "GitHub Copilot", "AWS S3"]
 
 [[missions]]
 key = "s3-pipeline"
-stack = ["Python", "fsspec", "smbfs", "Bash"]
+stack = ["Python", "boto3", "fsspec", "smbprotocol", "Bash"]
 
 [[missions]]
 key = "vscode-extensions"
-stack = ["TypeScript", "Python", "Linux"]
+stack = ["TypeScript", "Python", "JupyterHub", "Linux"]
 
 [[missions]]
 key = "callbot-monitoring"
-stack = ["Apache Superset", "PostgreSQL", "pandas"]
+stack = ["Apache Superset", "PostgreSQL", "pandas", "scikit-learn"]
 
 # ---- stack ----
-# One row of the table per area. A technology is written once, in the area it serves most.
+# One row of the picture per area, as the skills of my CV group them. A technology is
+# written once, in the area it serves most.
 
 [[stack]]
 key = "languages"
 items = [
-    "Python", "SQL", "C", "C++", "TypeScript", "JavaScript", "Java", "Julia", "Haskell",
-    "Bash", "MATLAB", "LaTeX", "Pine Script",
+    "Python", "SQL", "TypeScript", "JavaScript", "Java", "C", "C++", "Bash", "Julia",
+    "Haskell", "MATLAB", "LaTeX", "Pine Script",
 ]
 
 [[stack]]
 key = "data"
 items = [
-    "Apache Spark", "PySpark", "Apache Airflow", "dbt", "Kafka", "Polars", "DuckDB", "pandas",
-    "NumPy", "PostgreSQL", "MySQL", "BigQuery", "Oracle", "AWS S3",
+    "Apache Spark", "PySpark", "Apache Airflow", "Kedro", "dbt", "Kafka", "Polars", "DuckDB",
+    "pandas", "NumPy", "SAS", "ETL / ELT",
 ]
 
 [[stack]]
-key = "ml"
-items = ["scikit-learn", "LightGBM", "XGBoost", "TensorFlow", "Keras", "MLflow"]
+key = "ai"
+items = [
+    "LLMs", "RAG", "AI Agents", "LangChain", "LangGraph", "MCP", "GitHub Copilot", "NLP",
+    "scikit-learn", "LightGBM", "XGBoost", "TensorFlow", "Keras", "PyTorch", "MLflow",
+]
+
+[[stack]]
+key = "cloud"
+items = [
+    "AWS S3", "Azure", "Azure OpenAI", "BigQuery", "PostgreSQL", "MySQL", "Oracle", "NoSQL",
+]
 
 [[stack]]
 key = "platform"
-items = ["AWS", "Docker", "Kubernetes", "FastAPI", "Linux", "GitHub Actions", "Jenkins"]
-
-[[stack]]
-key = "quality"
 items = [
-    "uv", "Ruff", "ty", "pytest", "pre-commit", "zizmor", "Make", "CMake", "Git",
-    "GitHub Copilot",
+    "Docker", "Kubernetes", "FastAPI", "Linux", "Git", "GitHub Actions", "Jenkins", "CI/CD",
 ]
 
 [[stack]]
-key = "analysis"
-items = ["Apache Superset", "Plotly", "Matplotlib", "seaborn", "Jupyter"]
+key = "quality"
+items = ["uv", "Ruff", "ty", "pytest", "pre-commit", "zizmor", "Make", "CMake"]
+
+[[stack]]
+key = "analytics"
+items = ["Apache Superset", "Tableau", "Plotly", "Matplotlib", "seaborn", "Jupyter"]
 
 # ---- evidence ----
-# The address behind each {name} of a sentence of the tables practices and experience.
+# The address behind each {name} of a sentence of the tables text, practices and experience.
 [evidence]
 rulesets = "https://github.com/DmytroPalahin/git-cheat-sheet/tree/main/.github/rulesets"
 rulesets_test = "https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/tests/test_rulesets.py"
@@ -172,3 +227,4 @@ ci = "https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/.github/workflo
 architecture = "https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/docs/ARCHITECTURE.md"
 changelog = "https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/CHANGELOG.md"
 publication = "https://github.com/DmytroPalahin/Filtering_Images"
+this_page = "docs/ARCHITECTURE.md"
