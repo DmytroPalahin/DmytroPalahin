@@ -11,40 +11,48 @@ manual: the commands, the rules of the repository, the settings of GitHub.
   language adds its sentences. No language can fall behind unnoticed.
 - **A page that reads well everywhere.** GitHub in a light or a dark theme, a computer or a phone, the
   website or the mobile applications.
-- **Nothing to break.** The page depends on no service: no badge server, no statistics card, no image
-  hosted elsewhere. What GitHub shows is in the repository.
+- **A look of its own.** The page is drawn like my LinkedIn banner and the social preview of cv-latex: a
+  dark or a light card, two soft lights in a corner, capsules with a hairline, the grays of Apple.
+- **Little to break.** Every shape of the page is a picture of the repository: no statistics card, no
+  image hosted elsewhere, no font to load. One thing comes from a service: the state of the checks of a
+  project, as a badge under its name. Without the service, the name, the sentence and the stack of the
+  project are still there.
 - **The same standard as a product repository.** Typed and tested tooling, pinned dependencies, a
   protected `main`, checks before a commit and before a merge.
 
 ### Non-goals
 
-- **No releases, no changelog.** The page has one version, the one on `main`; the history of `main` and
-  its pull requests say what changed.
+- **No releases.** The page has one version, the one on `main`. [CHANGELOG.md](../CHANGELOG.md) dates
+  what changed, by pull request.
 - **No deployment.** GitHub shows the files of `main`: nothing is built or published by a workflow.
-- **No live data.** Contribution graphs, counters and "last activity" widgets are left out on purpose: they
-  date, they fail with the service that draws them, and they say little about the work.
+- **No live data about me.** Contribution graphs, counters and "last activity" widgets are left out on
+  purpose: they date, they fail with the service that draws them, and they say little about the work.
 
 ## 📁 Repository layout
 
 ```text
 content/
-  profile.toml          the facts: links, repositories, technologies, stack, addresses of the proofs
+  profile.toml          the facts: roles, links, buttons, repositories, stack, addresses of the proofs
   en.toml fr.toml ru.toml ua.toml    the sentences of each language
 tools/
   languages.py          the languages: code, name, README, file of sentences
   content.py            reads content/ into typed records, and lists what the files disagree on
-  hero.py               the picture of the top of a README, as an SVG
+  typeset.py            the width of a text and the breaking of a line, from advances.json
+  draw.py               the two palettes and the shapes of a picture: a card, a capsule, a line
+  hero.py glance.py stack.py buttons.py    the pictures of a README, as SVG
   readme.py             the Markdown of a README
   build.py              writes the READMEs and the pictures; --check compares instead
   preview.py            the READMEs as local pages, to read before a push
-  social.py chrome.py   the social preview, drawn by Chrome
+  social.py chrome.py   the social preview: the picture of the top, drawn by Chrome into an image
   commit_msg.py         the check of a commit message
   slug.py               the anchors GitHub gives to headings, for the test of the links
 tests/                  one file per tool, and the files that no tool owns: workflows, ruleset, links
 README.md README.fr.md README.ru.md README.ua.md    generated
-assets/hero/            generated: <language>-<theme>[-narrow].svg
-social-preview/         generated: the two images of the social preview
+assets/hero/ assets/glance/ assets/stack/           generated: <language>-<theme>[-narrow].svg
+assets/buttons/         generated: <link>-<theme>.svg
+social-preview/         generated: the picture and the image of the social preview, by theme
 docs/ARCHITECTURE.md    this file
+CHANGELOG.md            what changed, by pull request
 .github/                workflows, Dependabot, ruleset, issue forms, template of a pull request
 ```
 
@@ -54,49 +62,86 @@ docs/ARCHITECTURE.md    this file
 content/profile.toml ─┐
 content/<lang>.toml  ─┴─> tools.content ──> problems? ── yes ──> the build stops and lists them
                                 │ no
-                                ├──> tools.hero   ──> assets/hero/<lang>-<theme>[-narrow].svg
-                                └──> tools.readme ──> README[.<lang>].md
+                                ├──> tools.hero, glance, stack ──> assets/<kind>/<lang>-<theme>[-narrow].svg
+                                ├──> tools.buttons ──> assets/buttons/<link>-<theme>.svg
+                                ├──> tools.social  ──> social-preview/social-preview-<theme>.svg
+                                └──> tools.readme  ──> README[.<lang>].md
 ```
 
-1. **Read.** `tools.content` reads `profile.toml` into frozen records (`Profile`, `Group`, `Project`,
-   `Mission`, `Area`) and each language into tables of sentences.
-2. **Check.** `problems` compares them: every repository, mission, area and practice of `profile.toml`
-   has a sentence in each language, and no language has one more; no repository is listed twice; every
-   `{name}` of a sentence has an address in `[evidence]`, and a translation links the same proofs as
-   English. `tools.hero.problems` adds the lines too long for their picture. One problem stops the build.
-3. **Write.** `tools.build.outputs` returns every generated file with its content: four READMEs and
-   sixteen pictures. `make build` writes them, and removes a picture that is no longer built.
-   `make build-check` writes nothing and names the files that differ.
+1. **Read.** `tools.content` reads `profile.toml` into frozen records (`Profile`, `Button`, `Group`,
+   `Project`, `Mission`, `Area`) and each language into tables of sentences.
+2. **Check.** `problems` compares them: every figure, repository, mission, area and practice of
+   `profile.toml` has its entry in each language, and no language has one more; no repository, technology
+   or button is listed twice; every `{name}` of a sentence has an address in `[evidence]`, and a
+   translation links the same proofs as English. The modules of the pictures add the lines, the figures
+   and the capsules too wide for their picture. One problem stops the build.
+3. **Write.** `tools.build.outputs` returns every generated file with its content: four READMEs,
+   fifty-six pictures and the two pictures of the social preview. `make build` writes them, and removes a
+   picture that is no longer built. `make build-check` writes nothing and names the files that differ.
 
 The generated files are committed because GitHub runs nothing to show a profile: it reads `README.md`.
 The check makes the commit honest: a README edited by hand, or a change of `content/` without its build,
 fails a hook, a test and a job of CI.
 
-### The picture of the top
+### The pictures
 
-GitHub removes the styles of a README, so its only large type is a picture. `tools.hero` writes an SVG of
-three blocks: the role, a title, a line of facts.
+GitHub removes the styles of a README: a rounded card, a capsule, large type or a light in a corner can
+only be a picture. The page has four kinds of them, in one look.
 
+| Picture | Module | What it shows |
+| --- | --- | --- |
+| the top | `tools.hero` | a status, the name, the roles, the main skills as capsules, a line of facts |
+| the figures | `tools.glance` | a few figures, each on its tile with a line under it |
+| the stack | `tools.stack` | one card: an area per row, a capsule per technology |
+| a button | `tools.buttons` | a capsule around a word: the CV, LinkedIn, the email, Telegram |
+
+- **One look, written once.** `tools.draw` holds the two palettes, which are the colours of the banner
+  (`linkedin-banner.tex` of cv-latex), and the shapes every picture is made of: a card and its lights, a
+  capsule with a hairline, a line of text.
 - **Four pictures per language.** A light and a dark theme, each in a wide layout (880 px) and a narrow
   one (360 px). At these widths a picture is shown at its own size, so its type keeps the sizes of
-  `SHAPES`: a picture scaled down from a computer to a phone would have a title of 15 px.
-- **Chosen by the browser.** The README names the four files in a `<picture>`: `<source>` elements with
+  `SHAPES`: a picture scaled down from a computer to a phone would have a name of 15 px. A button says the
+  same word in every language and at every width: it has one picture per theme.
+- **Chosen by the browser.** The README names the files in a `<picture>`: `<source>` elements with
   `prefers-color-scheme` and `max-width` conditions, then an `<img>` for the light, wide one. GitHub keeps
   these attributes.
 - **Its own background.** A client that ignores the theme of the reader shows the light picture on a dark
-  page; the text stays readable on the surface the picture draws.
+  page; the text stays readable on the card the picture draws.
 - **The fonts of the system.** GitHub serves the SVG of a repository with a policy that blocks web fonts
-  and scripts: the picture loads nothing, and names the same fonts as the page around it.
-- **A line fits before it is drawn.** No browser measures the text during a build: `width_of` estimates
-  the width of a line from its characters, on the wide side, and the build refuses a line that would
-  leave its picture.
+  and scripts: a picture loads nothing, and names the same fonts as the page around it.
+- **A text is measured without a browser.** A capsule is drawn around a word, and a row is broken where
+  the next capsule no longer fits: the build needs the width of a text. `tools/advances.json` holds the
+  width of each character, measured once in the system font of a Mac, and `tools.typeset.width_of` adds
+  them up. A reader has other fonts, so each line carries the width computed for it (`textLength`): the
+  browser spreads the letters over it, and the layout is the same on every system. The badges of
+  shields.io are drawn this way.
+- **A line fits before it is drawn.** Each module has its `problems`: the build refuses a line, a figure
+  or a capsule that would leave its picture, and names the entry of `content/` to shorten.
+- **Every word is said twice.** The `<title>` of a picture and the `alt` of its `<img>` carry all the
+  words it draws: a screen reader, and a search, read the page as a reader sees it.
+
+### The social preview
+
+The wide picture of the top is twice as wide as it is high, the shape GitHub asks of a social preview.
+`tools.social` draws it once more without its rounded corners, at 1280 × 640 px, and Chrome turns that
+picture into the image to upload. The build refuses a top of another shape: a line of facts too long
+for one row would make the picture higher, and the image would no longer be the page.
+
+### The tables and the badges
+
+A table is one of the few HTML elements GitHub keeps. The projects are one: the name of a project and the
+state of its checks, then what it is, with its stack as `<code>` labels under the sentence. Two columns
+leave the sentence its room on a phone. The badge is the only picture of the page that comes from a
+service (shields.io): it shows something that changes, the last run of the workflow a pull request of
+that project must pass, and it links to the runs.
 
 ### The preview
 
 `tools.preview` renders each README with markdown-it-py into one page that needs no other file. For the
 `<picture>` it does what a browser does: for each theme and layout, the first `<source>` whose condition
-holds, else the `<img>`; a mistake in the order of the sources shows in the preview. Its styles
-approximate github.com: enough to judge the page, not a copy of it.
+holds, else the `<img>`; a mistake in the order of the sources shows in the preview. The pictures are
+inside the page; the badges are the only thing it loads. Its styles approximate github.com: enough to
+judge the page, not a copy of it.
 
 ## 🌍 Languages
 
@@ -107,14 +152,15 @@ there, a file of sentences in `content/`, and a build.
   sentences are the reference a translation is compared with.
 - A language has a code for the names of its files and a tag for HTML. They differ for Ukrainian: the
   files are named `ua`, the tag is `uk`.
-- Every README links the three others in a line under the picture.
+- Every README links the three others in its first line, above the picture.
 
 ## 🚦 Quality gates
 
 | Gate | What it stops |
 | --- | --- |
-| `tools.content.problems` | a missing or an extra sentence, a repository listed twice, a proof without address |
-| `tools.hero.problems` | a line too long for its picture |
+| `tools.content.problems` | a missing or an extra sentence; a repository, a technology or a button listed twice; a proof without address |
+| `problems` of `tools.hero`, `tools.glance`, `tools.stack` | a line, a figure or a capsule too wide for its picture |
+| `tools.social.shape_problems` | a top that is no longer twice as wide as it is high |
 | `make build-check` | a generated file that is not the one `content/` builds |
 | Ruff, ty | style, likely bugs, types; the rules are in `pyproject.toml` |
 | pytest | the tools; the links between the documents; the workflows, the ruleset and the hooks, read as files |
@@ -142,9 +188,12 @@ There is no delivery step: merging into `main` is the publication. The ruleset o
   key, and a change of the page no longer touches code.
 - **Facts apart from sentences.** `profile.toml` decides what is shown and in which order; a language
   cannot add or drop a project. The check is then a comparison of keys.
-- **Text instead of badges.** A wall of badges takes the place of the content and depends on a service.
-  Technologies are written next to the project or the mission that used them, and once more in a table by
-  area.
+- **Pictures drawn here, not a wall of badges.** A row of badges from a service takes the place of the
+  content, has the colours of each brand and fails with the service. The technologies are capsules the
+  build draws, in the colours of the page. One badge per project stays, because it says something that
+  changes: the state of its checks.
+- **A name, not a logo.** A capsule holds the name of a technology. A logo would be a file to download
+  and a trademark to follow, and forty of them would have forty colours.
 - **Every claim links its proof.** A practice of *How I work* names the file that shows it: the ruleset,
   the hooks, the workflow.
 - **Every public repository, in two tiers.** The ones brought to the standard have a sentence and their
@@ -153,5 +202,8 @@ There is no delivery step: merging into `main` is the publication. The ruleset o
   preview needs a package.
 - **A picture per width instead of one that scales.** Type that shrinks with the window is unreadable on
   a phone; two layouts keep it at its size.
-- **An estimate instead of a browser in the build.** Measuring text needs a browser and its fonts; an
-  estimate on the wide side is enough to refuse a line, and keeps the build without dependency.
+- **A table of widths instead of a browser in the build.** Measuring a text needs a browser and its
+  fonts. A table measured once, and `textLength` on each line, give the same layout on every system and
+  keep the build without dependency.
+- **One picture for the page and for a shared link.** The social preview is the top of the README, not a
+  second design to keep in step.
