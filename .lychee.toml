@@ -1,0 +1,18 @@
+# Link checker configuration: https://lychee.cli.rs/config/
+cache = true
+max_cache_age = "1d"
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+accept = ["100..=103", "200..=299", "429"]
+include_fragments = "anchor-only" # check #section anchors (lychee 0.24+ takes a mode, not a boolean)
+
+exclude = [
+  # LinkedIn and Telegram refuse automated clients: their answer says nothing about the link.
+  '^https://www\.linkedin\.com/',
+  '^https://t\.me/',
+  # The form of a private report opens for a signed-in reader only.
+  '^https://github\.com/DmytroPalahin/DmytroPalahin/security/advisories/new',
+]
+
+exclude_path = ['(^|/)\.venv(\.nosync)?/', '(^|/)\.pytest_cache/', '(^|/)dist/', '(^|/)node_modules/'] # regular expressions
