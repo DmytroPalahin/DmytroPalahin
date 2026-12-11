@@ -1,7 +1,7 @@
 name: CI
 
-# The checks of the repository: the hooks on every file and the tests. They run on
-# every pull request and on main.
+# The checks of the repository: the hooks on every file, the tests, and a build of the
+# preview of the READMEs. They run on every pull request and on main.
 
 on:
   push:
@@ -88,11 +88,47 @@ jobs:
       - name: Unit tests, with their coverage in the summary of the run
         run: make coverage COVERAGE_ARGS="--cov-report=term --cov-report=markdown-append:$GITHUB_STEP_SUMMARY"
 
+  preview:
+    name: Preview of the READMEs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # the token of the run does not stay in .git/config
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          enable-cache: true
+
+      - name: Install the Python environment
+        run: uv sync
+
+      - name: The READMEs and their pictures are the ones content/ builds
+        run: make build-check
+
+      # GitHub shows a README once it is on main: the pages of this artifact show it
+      # before the merge, in both themes and at the width of a phone
+      - name: Build the preview
+        run: make preview
+
+      - name: Upload the preview
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: profile-preview
+          path: dist/preview
+          retention-days: 14
+          if-no-files-found: error
+
   # One result for the whole run: the only check required to merge into main. The jobs
   # above can be renamed or split without touching the ruleset.
   ci:
     name: CI # named in .github/rulesets/main.json: both change together
-    needs: [lint, test]
+    needs: [lint, test, preview]
     if: always() # also when a job above failed or was cancelled
     runs-on: ubuntu-latest
     timeout-minutes: 5
