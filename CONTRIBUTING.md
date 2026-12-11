@@ -16,23 +16,25 @@ repository: how the page is built, checked and protected.
 ## 🧭 Ground rules
 
 - **The READMEs are generated.** `README.md`, `README.fr.md`, `README.ru.md`, `README.ua.md` and the
-  pictures of `assets/hero/` are written by `make build` from the files of `content/`. A README changed by
+  pictures of `assets/` are written by `make build` from the files of `content/`. A README changed by
   hand fails CI: change `content/`, then build.
 - **Every language, one change.** English is the source. A change lands in `en.toml`, `fr.toml`, `ru.toml`
   and `ua.toml` in the same pull request: the build refuses a language that lacks a sentence.
 - **Facts that can be shown.** A project, a figure or a practice of the page points to its proof: a public
   repository, a file, a document. A private repository is never listed.
-- **Text, no badge.** The page has one picture, at its top, and no colour of its own.
+- **One look.** Every shape of the page is a picture the build draws, in the colours of
+  [`tools/draw.py`](tools/draw.py). The only pictures from a service are the badges of the checks, one
+  per project: no other badge, no logo, no statistics card.
 
 ## 📄 Changing the page
 
 | File | What it holds |
 | --- | --- |
-| [`content/profile.toml`](content/profile.toml) | what does not depend on the language: the links, the repositories and their order, the technologies of each one, the stack, the addresses of the proofs |
+| [`content/profile.toml`](content/profile.toml) | what does not depend on the language: the roles and the capsules of the top, the links and the buttons, the repositories and their order, the technologies and the workflow of each one, the stack, the addresses of the proofs |
 | [`content/en.toml`](content/en.toml), `fr.toml`, `ru.toml`, `ua.toml` | the sentences of a language, one entry for each thing `profile.toml` lists |
 
 ```bash
-make build                                       # the four READMEs and the sixteen pictures
+make build                                       # the four READMEs and their pictures
 make preview                                     # dist/preview/<language>.html, to read before the push
 ```
 
@@ -42,22 +44,35 @@ make preview                                     # dist/preview/<language>.html,
   readable and balanced. GitHub alone shows the final result.
 - The build writes nothing, and says why, when a language lacks a sentence or has one that `profile.toml`
   does not list, when a repository is listed twice, when a technology is in two areas of the stack, when
-  a sentence names a proof that `[evidence]` does not have, or when a line is too long for its picture.
+  a sentence names a proof that `[evidence]` does not have, or when a line, a figure or a capsule is too
+  wide for its picture.
 - A repository moves from **More repositories** to a group of **Projects** once it has its checks and
-  its documentation: move its name in `profile.toml`, with its technologies, and its sentence from
-  `[more]` to `[projects]` in each language.
+  its documentation: move its name in `profile.toml`, with its technologies and the workflow of its
+  checks, and its sentence from `[more]` to `[projects]` in each language. Its badge shows the last run
+  of that workflow on `main`.
 - A sentence of **How I work** names its proof with `{name}`; `[evidence]` of `profile.toml` gives the
   address of each name. A translation links the same proofs as the English sentence.
-- The picture of the top takes its lines from `[hero]`: the title is broken once for the wide picture
-  (`headline`) and once for the narrow one (`headline_mobile`). Sizes and colours are in
-  [`tools/hero.py`](tools/hero.py).
+- The pictures take their words from four places. Sizes are in the module of each picture, colours in
+  [`tools/draw.py`](tools/draw.py).
+
+  | Picture | Its words |
+  | --- | --- |
+  | the top | `name`, `roles` and `pills` of `profile.toml`; `[hero]` of a language: the status, the place, the facts of the last line |
+  | the figures | `highlights` of `profile.toml`; `[highlights]` of a language: a figure and the line under it |
+  | the stack | `[[stack]]` of `profile.toml`: the technologies of each area; `[stack]` of a language: the name of an area |
+  | a button | `[[buttons]]` of `profile.toml`: a word and a key of `[links]`; the CV is the one of the language |
+
+- A new technology goes into one area of `[[stack]]`: the build draws its capsule and breaks the rows
+  again. The table of widths ([`tools/advances.json`](tools/advances.json)) covers Latin and Cyrillic
+  letters; a character it does not have counts as a wide one, and a test names it.
 - The files of Ukrainian are named `ua`, the code a reader looks for; the language is `uk` in ISO 639-1,
   and that code is used where HTML needs it only.
 
 ### Social preview
 
-The image a link to the repository shows when it is shared. It is written from `content/` like the
-pictures of the READMEs, in their colours, and drawn by Chrome:
+The image a link to the repository shows when it is shared. It is the picture of the top of the English
+README, without its rounded corners: `make build` writes it as an SVG, and Chrome draws that picture
+into the image.
 
 ```bash
 make social                                      # dark and light
@@ -67,7 +82,11 @@ make social THEME=dark                           # one theme
 - Output: `social-preview/social-preview-dark.png` and `social-preview-light.png`, 2560 × 1280 px (twice the
   1280 × 640 px GitHub recommends), under the 1 MB GitHub accepts. `make social` checks both figures, and a
   test checks them on the committed images.
-- The page asks for the fonts of the system. On a Mac they are San Francisco: the committed images are
+- Run it after a change of the top: the build keeps the two SVG up to date, the images are drawn by
+  Chrome and no check can tell that one is older than its picture.
+- The wide picture of the top must stay twice as wide as it is high. The build says so when a change
+  makes it higher: shorten the line of facts until it fits one row again.
+- A picture asks for the fonts of the system. On a Mac they are San Francisco: the committed images are
   drawn on one. Build both themes on the same machine.
 - The image is uploaded by hand, GitHub has no API for it: **Settings > General > Social preview > Edit >
   Upload an image**. The dark theme is the one in use.
@@ -306,9 +325,10 @@ short summary in English, in the imperative. The form is that of
 | --- | --- |
 | `content` | the facts of `content/profile.toml`, or the same change in the four languages |
 | `en`, `fr`, `ru`, `ua` | the sentences of one language |
-| `hero`, `readme`, `preview`, `social` | the pictures of the top, the Markdown of the READMEs, the local preview, the social preview |
+| `hero`, `glance`, `stack`, `buttons`, `draw`, `typeset` | a picture of the page: the top, the figures, the stack, a button; the shapes and the colours they share; the measure of a text |
+| `readme`, `preview`, `social` | the Markdown of the READMEs, the local preview, the social preview |
 | `tools`, `tests` | the tools of `tools/`, or one of them by its name; the tests |
-| `contributing`, `architecture`, `security`, `conduct` | the documents of the project |
+| `contributing`, `architecture`, `changelog`, `security`, `conduct` | the documents of the project |
 | `make`, `pre-commit`, `deps`, `pyproject` | the `Makefile`, the hooks, `uv.lock` with the `dev` tools, the settings of `pyproject.toml` |
 | `git`, `editorconfig`, `markdownlint`, `lychee` | the `.gitignore` and `.gitattributes` of the repository; `.editorconfig`; the rules of markdownlint; the settings of lychee |
 | `workflows`, `dependabot`, `rulesets` | the workflows, or one of them by its name; `dependabot.yml`; the ruleset |
@@ -329,7 +349,8 @@ short summary in English, in the imperative. The form is that of
 | --- | --- |
 | `make build-check` or CI says `out of date: README.md` | a README or a picture was edited by hand, or `content/` changed without a build: `make build`, then commit the files it wrote |
 | the build prints `error: fr.toml: [projects] has no entry '…'` | `profile.toml` lists something a language has no sentence for: add the entry to that language |
-| the build prints `… needs about 340 pixels, the narrow picture has 320` | a line of `[hero]` is too long for its picture: shorten it, or break the title on one more line |
+| the build prints `… needs 349 pixels, the narrow picture has 320` | a line, a figure or a capsule is too wide for its picture: shorten the entry the message names |
+| the build prints `social preview: the wide picture of the top is 880 x 462 pixels` | the facts of `[hero]` in `en.toml` no longer fit one row: shorten them, the top is also the [social preview](#social-preview) |
 | a hook changed a file and stopped the commit | look at the change, `git add` it, commit again |
 | `uv` fails with `The lockfile … needs to be updated` | `pyproject.toml` changed without `uv.lock`: `uv lock`, then commit both |
 | the repository is in iCloud Drive, and the environment is slow or loses files | a folder whose name ends in `.nosync` is not synced: `uv venv .venv.nosync`, then `ln -s .venv.nosync .venv`; `.gitignore` lists both |
