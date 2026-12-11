@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 294" width="360" height="294" role="img">
+<title>3 роки: Data Engineer / MLOps у Société Générale Assurances. 500+ ГБ: SAS-датасетів переніс до AWS S3 пайплайн, який я автоматизував. 30+: дата-сайєнтистів і аналітиків працюють із моїми розширеннями для VS Code. 10: публічних проєктів із тестами, документацією та CI.</title>
+<g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif">
+<defs>
+<radialGradient id="tile-0-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
+<clipPath id="tile-0"><rect x="0" y="0" width="174" height="141" rx="18"/></clipPath>
+</defs>
+<rect x="0" y="0" width="174" height="141" rx="18" fill="#000000"/>
+<g clip-path="url(#tile-0)">
+<circle cx="174" cy="161" r="130" fill="url(#tile-0-glow-0)" opacity="0.29"/>
+</g>
+<text x="16" y="46" font-size="27" font-weight="600" text-anchor="start" textLength="83.2"><tspan fill="#f5f5f7">3 роки</tspan></text>
+<text x="16" y="70" font-size="12.5" font-weight="400" text-anchor="start" textLength="132.9"><tspan fill="#98989d">Data Engineer / MLOps</tspan></text>
+<text x="16" y="87" font-size="12.5" font-weight="400" text-anchor="start" textLength="108.3"><tspan fill="#98989d">у Société Générale</tspan></text>
+<text x="16" y="104" font-size="12.5" font-weight="400" text-anchor="start" textLength="68.1"><tspan fill="#98989d">Assurances</tspan></text>
+<defs>
+<radialGradient id="tile-1-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
+<clipPath id="tile-1"><rect x="186" y="0" width="174" height="141" rx="18"/></clipPath>
+</defs>
+<rect x="186" y="0" width="174" height="141" rx="18" fill="#000000"/>
+<g clip-path="url(#tile-1)">
+<circle cx="360" cy="161" r="130" fill="url(#tile-1-glow-0)" opacity="0.29"/>
+</g>
+<text x="202" y="46" font-size="27" font-weight="600" text-anchor="start" textLength="106.1"><tspan fill="#f5f5f7">500+ ГБ</tspan></text>
+<text x="202" y="70" font-size="12.5" font-weight="400" text-anchor="start" textLength="139.3"><tspan fill="#98989d">SAS-датасетів переніс</tspan></text>
+<text x="202" y="87" font-size="12.5" font-weight="400" text-anchor="start" textLength="131.4"><tspan fill="#98989d">до AWS S3 пайплайн,</tspan></text>
+<text x="202" y="104" font-size="12.5" font-weight="400" text-anchor="start" textLength="133.1"><tspan fill="#98989d">який я автоматизував</tspan></text>
+<defs>
+<radialGradient id="tile-2-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
+<clipPath id="tile-2"><rect x="0" y="153" width="174" height="141" rx="18"/></clipPath>
+</defs>
+<rect x="0" y="153" width="174" height="141" rx="18" fill="#000000"/>
+<g clip-path="url(#tile-2)">
+<circle cx="174" cy="314" r="130" fill="url(#tile-2-glow-0)" opacity="0.29"/>
+</g>
+<text x="16" y="199" font-size="27" font-weight="600" text-anchor="start" textLength="51.5"><tspan fill="#f5f5f7">30+</tspan></text>
+<text x="16" y="223" font-size="12.5" font-weight="400" text-anchor="start" textLength="113"><tspan fill="#98989d">дата-сайєнтистів і</tspan></text>
+<text x="16" y="240" font-size="12.5" font-weight="400" text-anchor="start" textLength="140.8"><tspan fill="#98989d">аналітиків працюють із</tspan></text>
+<text x="16" y="257" font-size="12.5" font-weight="400" text-anchor="start" textLength="132.9"><tspan fill="#98989d">моїми розширеннями</tspan></text>
+<text x="16" y="274" font-size="12.5" font-weight="400" text-anchor="start" textLength="76.1"><tspan fill="#98989d">для VS Code</tspan></text>
+<defs>
+<radialGradient id="tile-3-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
+<clipPath id="tile-3"><rect x="186" y="153" width="174" height="141" rx="18"/></clipPath>
+</defs>
+<rect x="186" y="153" width="174" height="141" rx="18" fill="#000000"/>
+<g clip-path="url(#tile-3)">
+<circle cx="360" cy="314" r="130" fill="url(#tile-3-glow-0)" opacity="0.29"/>
+</g>
+<text x="202" y="199" font-size="27" font-weight="600" text-anchor="start" textLength="30"><tspan fill="#f5f5f7">10</tspan></text>
+<text x="202" y="223" font-size="12.5" font-weight="400" text-anchor="start" textLength="128.8"><tspan fill="#98989d">публічних проєктів із</tspan></text>
+<text x="202" y="240" font-size="12.5" font-weight="400" text-anchor="start" textLength="53.8"><tspan fill="#98989d">тестами,</tspan></text>
+<text x="202" y="257" font-size="12.5" font-weight="400" text-anchor="start" textLength="125.9"><tspan fill="#98989d">документацією та CI</tspan></text>
+</g>
+</svg>

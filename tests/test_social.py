@@ -1,57 +1,47 @@
-"""The social preview: the images kept in the repository, and the page they come from.
+"""The social preview: the pictures and the images kept in the repository.
 
-Chrome draws the images, so no test builds them: the tests read what is committed. The
-page is written from content/ in the colours of the pictures of the READMEs; a test
-fails when the committed page is no longer the one content/ gives.
+Chrome draws the images, so no test builds them: the tests read what is committed.
+The pictures are written by the build from content/, and its check fails when a
+committed one is no longer the one content/ gives; see test_build.py.
 """
 
-from dataclasses import replace
+from copy import deepcopy
 from pathlib import Path
-import re
 import struct
-from typing import Any
 
 import pytest
 
+from tests.pictures import parsed, written
 from tools import hero, social
-from tools.content import Profile, load_profile, load_texts
+from tools.content import Profile, Texts, load_profile, load_texts
 from tools.languages import DEFAULT
 from tools.social import (
     HEIGHT,
+    LAYOUT,
     MAX_BYTES,
     PNG_SIGNATURE,
     SCALE,
-    SOURCE,
     THEMES,
     WIDTH,
-    address_of,
     image_of,
     main,
-    page,
     png_size,
     problems,
     render,
-    text_problems,
+    shape_problems,
+    source_of,
 )
 
-# a custom property of a style sheet: its name, and its value up to the semicolon
-PROPERTY: re.Pattern[str] = re.compile(pattern=r"(--[\w-]+):\s*([^;]+);")
-# a colour written in a rule, and not taken from a property
-COLOUR: re.Pattern[str] = re.compile(pattern=r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(")
-BLOCK = r"(?ms)^ *{selector} \{{$(.*?)^ *\}}$"
+
+@pytest.fixture(scope="module")
+def profile() -> Profile:
+    return load_profile()
 
 
-def words() -> dict[str, Any]:
-    return load_texts(language=DEFAULT)["hero"]
-
-
-def properties(css: str, selector: str) -> dict[str, str]:
-    """The custom properties of a block of a style sheet."""
-    block: re.Match[str] | None = re.search(
-        pattern=BLOCK.format(selector=re.escape(pattern=selector)), string=css
-    )
-    assert block, f"no block {selector}"
-    return dict(PROPERTY.findall(string=block[1]))
+@pytest.fixture
+def texts() -> Texts:
+    # read again for each test: a test changes them to see what is reported
+    return load_texts(language=DEFAULT)
 
 
 def fake_png(path: Path, width: int, height: int, padding: int = 0) -> Path:
@@ -61,83 +51,55 @@ def fake_png(path: Path, width: int, height: int, padding: int = 0) -> Path:
     return path
 
 
-@pytest.mark.parametrize(argnames="theme", argvalues=THEMES)
-def test_the_committed_image_fits_github(theme: str) -> None:
-    image: Path = image_of(theme=theme)
-    assert image.is_file(), f"{image.name} is missing: run `make social`"
-    assert problems(image=image) == []
+def test_the_committed_images_fit_github() -> None:
+    for theme in THEMES:
+        assert problems(image=image_of(theme=theme)) == []
 
 
-def test_the_committed_page_is_the_one_content_gives() -> None:
-    assert SOURCE.is_file(), f"{SOURCE.name} is missing: run `make social`"
-    assert SOURCE.read_text(encoding="utf-8") == page(), (
-        "content/ changed: run `make social`, then upload the image again"
+def test_the_dark_image_is_the_first_one() -> None:
+    # the one to upload: see CONTRIBUTING.md
+    assert THEMES[0] == "dark"
+    assert image_of(theme="dark").name == "social-preview-dark.png"
+    assert source_of(theme="light").name == "social-preview-light.svg"
+
+
+@pytest.mark.parametrize("theme", THEMES)
+def test_the_picture_is_the_top_of_the_english_readme(
+    theme: str, profile: Profile, texts: Texts
+) -> None:
+    svg: str = render(profile=profile, entries=texts["hero"], theme=theme)
+    top: str = hero.render(
+        profile=profile, entries=texts["hero"], theme=theme, layout=LAYOUT
     )
+    assert written(svg=svg) == written(svg=top)
+    root = parsed(svg=svg)
+    # drawn at the size of the image, in the proportions of the top
+    assert (root.attrib["width"], root.attrib["height"]) == (str(WIDTH), str(HEIGHT))
+    assert root.attrib["viewBox"] == parsed(svg=top).attrib["viewBox"]
+    # the image fills its frame: no rounded corner
+    assert ' rx="0" ' in svg
+    assert f' rx="{hero.SHAPES[LAYOUT].radius}" ' not in svg
 
 
-def test_the_page_writes_the_name_the_title_the_role_and_the_address() -> None:
-    profile: Profile = load_profile()
-    drawn: str = render(profile=profile, words=words())
-    assert f'<p class="name">{profile.name}</p>' in drawn
-    assert "<h1>" + "<br />".join(words()["headline_mobile"]) + "</h1>" in drawn
-    assert f'<p class="role">{words()["eyebrow"]}</p>' in drawn
-    assert f'<p class="address">github.com/{profile.github}</p>' in drawn
+def test_the_top_of_the_repository_has_the_shape_of_the_image(
+    profile: Profile, texts: Texts
+) -> None:
+    assert shape_problems(profile=profile, entries=texts) == []
 
 
-def test_a_sign_of_html_is_written_as_text() -> None:
-    profile: Profile = replace(load_profile(), name="R&D <team>")
-    assert '<p class="name">R&amp;D &lt;team&gt;</p>' in render(
-        profile=profile, words=words()
+def test_a_top_of_another_shape_is_a_problem(profile: Profile, texts: Texts) -> None:
+    changed: Texts = deepcopy(texts)
+    # facts that no longer share a line: the wide picture gets higher
+    changed["hero"]["facts"] = [
+        "Engineering degree from Sup Galilée",
+        "Three years at Société Générale Assurances",
+        "Based in Paris, open to relocation",
+    ]
+    reported: str = (
+        "social preview: the wide picture of the top is 880 x 462 pixels,"
+        " the image must be 2 times as wide as it is high"
     )
-
-
-@pytest.mark.parametrize(
-    argnames=("theme", "selector"),
-    argvalues=[("dark", ":root"), ("light", ":root:target")],
-)
-def test_the_page_has_the_colours_of_the_pictures(theme: str, selector: str) -> None:
-    palette: hero.Palette = hero.PALETTES[theme]
-    drawn: dict[str, str] = properties(css=page(), selector=selector)
-    assert (drawn["--surface"], drawn["--ink"], drawn["--muted"]) == (
-        palette.surface,
-        palette.ink,
-        palette.muted,
-    )
-
-
-def test_the_page_has_the_fonts_of_the_pictures() -> None:
-    fonts: str = properties(css=page(), selector=":root")["--font-sans"]
-    assert fonts.replace('"', "'") == hero.FONTS
-
-
-def test_the_page_has_no_colour_of_its_own() -> None:
-    """Outside the two blocks compared above, a rule names a property, not a colour."""
-    rest: str = re.sub(
-        pattern=BLOCK.format(selector=r":root(?::target)?"), repl="", string=page()
-    )
-    assert ":root" not in rest
-    assert COLOUR.findall(string=rest) == []
-
-
-def test_the_light_theme_is_the_page_with_a_fragment() -> None:
-    assert address_of(theme="dark").endswith("/social-preview.html")
-    assert address_of(theme="light").endswith("/social-preview.html#light")
-    assert f'<html lang="{DEFAULT.tag}" id="light">' in page()
-    assert ":root:target" in page()
-
-
-def test_the_lines_of_the_repository_fit_in_the_image() -> None:
-    assert text_problems(profile=load_profile(), words=words()) == []
-
-
-def test_a_line_too_long_for_the_image_is_a_problem() -> None:
-    long: dict[str, Any] = words() | {
-        "headline_mobile": ["A title far too long for one line of the image"]
-    }
-    found: list[str] = text_problems(profile=load_profile(), words=long)
-    assert len(found) == 1
-    assert found[0].startswith("social preview: 'A title far too long")
-    assert found[0].endswith(f"the image has {WIDTH - 2 * social.MARGIN}")
+    assert shape_problems(profile=profile, entries=changed) == [reported]
 
 
 def test_png_size_reads_the_header(tmp_path: Path) -> None:
@@ -173,14 +135,11 @@ def test_an_image_github_refuses_is_a_problem(tmp_path: Path) -> None:
 
 @pytest.fixture
 def studio(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> list[str]:
-    """An empty folder for the page and its images, and a browser that draws a PNG of
-    the right size without looking at the page. Returns the addresses it was given."""
-    folder: Path = tmp_path / "social-preview"
+    """An empty folder for the pictures and their images, and a browser that draws a
+    PNG of the right size without looking at the picture. Returns the addresses it
+    was given."""
     monkeypatch.setattr(target=social, name="ROOT", value=tmp_path)
-    monkeypatch.setattr(target=social, name="FOLDER", value=folder)
-    monkeypatch.setattr(
-        target=social, name="SOURCE", value=folder / "social-preview.html"
-    )
+    monkeypatch.setattr(target=social, name="FOLDER", value=tmp_path / "social-preview")
     monkeypatch.setattr(target=social, name="find_chrome", value=lambda: "browser")
     drawn: list[str] = []
 
@@ -195,16 +154,24 @@ def studio(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> list[str]:
     return drawn
 
 
-def test_the_tool_writes_the_page_then_draws_each_theme(
-    studio: list[str], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+def test_the_tool_writes_each_picture_then_draws_it(
+    studio: list[str],
+    tmp_path: Path,
+    profile: Profile,
+    texts: Texts,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     assert main(argv=[]) == 0
     folder: Path = tmp_path / "social-preview"
-    assert (folder / "social-preview.html").read_text(encoding="utf-8") == page()
     assert [address.rpartition("/")[2] for address in studio] == [
-        "social-preview.html",
-        "social-preview.html#light",
+        "social-preview-dark.svg",
+        "social-preview-light.svg",
     ]
+    for theme in THEMES:
+        picture: Path = folder / f"social-preview-{theme}.svg"
+        assert picture.read_text(encoding="utf-8") == render(
+            profile=profile, entries=texts["hero"], theme=theme
+        )
     assert capsys.readouterr().out.splitlines() == [
         "✓ social-preview/social-preview-dark.png (0 kB)",
         "✓ social-preview/social-preview-light.png (0 kB)",
@@ -232,14 +199,17 @@ def test_an_unfit_image_fails_the_tool(
     )
 
 
-def test_a_line_too_long_stops_the_tool_before_the_browser(
+def test_a_top_of_another_shape_stops_the_tool_before_the_browser(
     studio: list[str],
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    monkeypatch.setattr(target=social, name="MARGIN", value=WIDTH // 2)
+    # an image that would be less than twice as wide as it is high
+    monkeypatch.setattr(target=social, name="HEIGHT", value=HEIGHT + 80)
     assert main(argv=[]) == 1
-    assert capsys.readouterr().err.startswith("error: social preview: '")
+    assert capsys.readouterr().err.startswith(
+        "error: social preview: the wide picture of the top is 880 x 440 pixels"
+    )
     assert studio == []
     assert not (tmp_path / "social-preview").exists()

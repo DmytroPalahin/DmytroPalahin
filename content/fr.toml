@@ -2,23 +2,38 @@
 # Les entrées suivent profile.toml ; ce fichier traduit en.toml clé par clé.
 
 [hero]
-eyebrow = "Data Engineer · MLOps · Paris"
-headline = ["Pipelines de données, outillage", "développeur et systèmes ML."]
-headline_mobile = ["Pipelines de données,", "outillage développeur", "et systèmes ML."]
-subline = ["Trois ans chez Société Générale Assurances.", "Diplôme d’ingénieur, Sup Galilée, 2026."]
-alt = "Data Engineer et MLOps à Paris. Pipelines de données, outillage développeur et systèmes ML. Trois ans chez Société Générale Assurances ; diplôme d’ingénieur de Sup Galilée, 2026."
+status = "Ouvert aux opportunités"
+place = "Paris"
+facts = ["Ingénieur Sup Galilée", "3 ans d’alternance à Société Générale Assurances"]
 
 [text]
-intro = "Je tiens à des systèmes testés, reproductibles et documentés : les dépôts ci-dessous sont construits ainsi. Ma formation porte sur les mathématiques appliquées, les probabilités, les statistiques et l’optimisation, et je m’intéresse à la recherche quantitative, au trading systématique et aux données de marché. Je travaille en français, anglais, ukrainien et russe."
+intro = "De la migration de données à l’outillage des équipes, une même exigence : rigueur de validation, autonomie technique et sens du besoin métier."
 practices = "Mes dépôts récents suivent un même standard ; git-cheat-sheet le montre en entier :"
+footer = "Cette page est écrite à partir de fichiers de données par du code testé : [comment elle est construite]({this_page})."
 
 [headings]
+glance = "En bref"
+stack = "Stack"
 projects = "Projets"
 more = "Autres dépôts"
-experience = "Expérience et formation"
-stack = "Stack"
+experience = "Expérience"
 practices = "Ma façon de travailler"
-contact = "Contact"
+
+[highlights]
+years = { figure = "3 ans", caption = "Data Engineer / MLOps chez Société Générale Assurances" }
+migration = { figure = "500+ Go", caption = "de datasets SAS migrés vers AWS S3 par un pipeline que j’ai automatisé" }
+extensions = { figure = "30+", caption = "Data Scientists et Analysts utilisent les extensions VS Code que j’ai développées" }
+projects = { figure = "10", caption = "projets publics avec tests, documentation et CI" }
+
+[glance]
+focus = { label = "Domaines", value = "Pipelines et migrations de données · agents IA et outillage LLM · analytics et qualité des données" }
+education = { label = "Formation", value = "Diplôme d’ingénieur en informatique, Sup Galilée, 2023–2026 · Classe préparatoire intégrée, Université Sorbonne Paris Nord, 2021–2023" }
+languages = { label = "Langues", value = "Français C1 · Anglais C1 · Ukrainien natif · Russe bilingue" }
+interests = { label = "Centres d’intérêt", value = "Mathématiques appliquées et optimisation · recherche quantitative · trading systématique et données de marché" }
+
+[table]
+project = "Projet"
+about = "Ce que c’est"
 
 [groups]
 data = "Data engineering et machine learning"
@@ -56,20 +71,17 @@ sas-migration = "**Migration automatisée SAS → Python** basée sur GitHub Cop
 s3-pipeline = "**Pipeline de migration de 500+ Go de datasets SAS vers AWS S3**, conçu et automatisé, qui les a ouverts aux équipes Data."
 vscode-extensions = "**3 extensions VS Code** développées et déployées pour la plateforme Data interne utilisée par 30+ Data Scientists et Analysts ; maintenance de 35+ extensions et de `code-server` pour 40+ utilisateurs."
 callbot-monitoring = "**Dashboard de monitoring suivant 10+ KPI opérationnels** pour le callbot Zaion, et analyse d’un an de données de production qui a identifié les principales causes d’erreurs et abouti à 3 recommandations."
-education_label = "Formation"
-education = "Diplôme d’ingénieur en informatique, Sup Galilée, 2023–2026 · Classe préparatoire intégrée, Université Sorbonne Paris Nord, 2021–2023"
 publication_label = "Publication"
 publication = "Méthode de filtrage du bruit impulsionnel dans les images vidéo, *Informatics and Mathematical Methods in Simulation*, vol. 11 (2021), n° 4 ([dépôt]({publication}))"
 
 [stack]
-area = "Domaine"
-technologies = "Technologies"
 languages = "Langages"
 data = "Data engineering"
-ml = "Machine learning"
+ai = "IA et machine learning"
+cloud = "Cloud et bases de données"
 platform = "Plateforme et déploiement"
 quality = "Qualité et outillage"
-analysis = "Analyse et visualisation"
+analytics = "Analytics"
 
 [practices]
 protected-main = "**`main` protégée.** Une modification passe par une pull request aux commits signés et par un seul contrôle obligatoire ; les règles sont [versionnées dans le dépôt]({rulesets}) et [testées]({rulesets_test})."
@@ -77,9 +89,3 @@ supply-chain = "**Chaîne d’approvisionnement.** Chaque GitHub Action est épi
 reproducible = "**Environnements reproductibles.** uv avec un fichier de verrouillage versionné, et une [CI qui échoue]({ci}) quand il n’est plus à jour."
 quality-gates = "**Contrôles avant la revue.** Ruff, ty et pytest s’exécutent en [hooks pre-commit]({hooks}) puis en CI, derrière un seul contrôle obligatoire."
 written-down = "**Décisions écrites.** Un [document d’architecture]({architecture}), un [changelog]({changelog}) et des Conventional Commits."
-
-[contact]
-email = "E-mail"
-linkedin = "LinkedIn"
-telegram = "Telegram"
-cv = "CV (PDF)"

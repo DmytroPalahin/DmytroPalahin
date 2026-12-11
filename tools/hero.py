@@ -1,232 +1,331 @@
-"""The picture at the top of a README: the role, a title and a line of facts, as an SVG.
+"""The picture at the top of a README: who I am, as my banner says it.
 
-GitHub removes the styles of a README, so its only large type is a picture. Each
-language has four of them: a light and a dark theme, each in a wide layout and in a
-narrow one for a phone. The README chooses between them with <picture>; see
-`tools.readme.picture`.
+A status in a capsule, the name, the roles, the skills as capsules, a line of
+facts: the composition of the social preview of cv-latex. Each language has four
+pictures: a light and a dark theme, each in a wide layout and in a narrow one for
+a phone. The README chooses between them with <picture>; see `tools.readme`.
 
-A picture carries its own background: on a client that ignores the theme of the
-reader (the mobile applications of GitHub show the light picture on a dark page) the
-text stays readable. It loads nothing: GitHub serves the SVG of a repository with a
-policy that blocks web fonts, so the text is set in the fonts of the system, as the
-page around it is.
+The wide picture is twice as wide as it is high: drawn without its rounded
+corners, it is the social preview of the repository; see `tools.social`.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 from typing import TYPE_CHECKING, Any
-from xml.sax.saxutils import escape
 
-from tools import ASSETS
+from tools.draw import (
+    BASELINE,
+    PALETTES,
+    Glow,
+    Pill,
+    Run,
+    capsule,
+    card,
+    disc,
+    document,
+    pill_row,
+    rich,
+    text,
+)
+from tools.typeset import Type, balanced, joined, width_of
 
 if TYPE_CHECKING:
-    from pathlib import Path
+    from tools.content import Profile
+    from tools.draw import Palette
 
-    from tools.languages import Language
-
-FOLDER: Path = ASSETS / "hero"
-# the first theme and the first layout are the ones of the <img> of a README: what a
-# client shows when it reads no <source>
-THEMES: tuple[str, ...] = ("light", "dark")
-LAYOUTS: tuple[str, ...] = ("wide", "narrow")
-FONTS = (
-    "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display',"
-    " 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif"
-)
-RADIUS = 20
-
-# the width of a character, as a part of the size of the type: thin ones, wide ones,
-# capitals and digits, Cyrillic small letters, then every other one. The fonts of FONTS
-# differ from one system to the next, so the figures are on the wide side: a line that
-# `problems` accepts fits in all of them
-THIN: frozenset[str] = frozenset(" .,:;·'\u2019!|-()[]ijlItfr")
-WIDE: frozenset[str] = frozenset("mwMW@—жшщюым")
-# the Cyrillic block of Unicode
-CYRILLIC: range = range(0x0400, 0x0500)
-WIDTH_THIN = 0.36
-WIDTH_WIDE = 0.92
-WIDTH_CAPITAL = 0.72
-WIDTH_CYRILLIC = 0.64
-WIDTH_OTHER = 0.6
+KIND = "hero"
+SEPARATOR = " · "
 
 
 @dataclass(frozen=True)
-class Palette:
-    surface: str
-    hairline: str
-    ink: str
-    muted: str
-
-
-# the grays of the other repositories: the website of git-cheat-sheet, the previews
-PALETTES: dict[str, Palette] = {
-    "light": Palette(
-        surface="#f5f5f7", hairline="#e8e8ed", ink="#1d1d1f", muted="#6e6e73"
-    ),
-    "dark": Palette(
-        surface="#161617", hairline="#2c2c2e", ink="#f5f5f7", muted="#98989d"
-    ),
-}
-
-
-@dataclass(frozen=True)
-class Type:
-    """A kind of line: its size, and the distance between two baselines."""
-
-    size: int
-    leading: int
-    weight: int
-    # between two letters, in pixels: tight for a title, open for a short label
-    spacing: float
-
-
-@dataclass(frozen=True)
-class Layout:
+class Shape:
     """The measures of a picture, in the pixels of its own width."""
 
     width: int
-    # the room that stays free on each side of the longest line
+    radius: int
+    # the room that stays free on each side of the widest line
     margin: int
-    # from the top to the first baseline, between the blocks, under the last baseline
+    # from the top to the capsule of the status
     top: int
-    gap_title: int
-    gap_facts: int
-    bottom: int
-    eyebrow: Type
-    title: Type
+    status: Type
+    status_height: int
+    name: Type
+    # from the capsule of the status to the baseline of the name, then from one
+    # baseline to the next
+    name_drop: int
+    roles: Type
+    roles_drop: int
+    pill: Pill
+    # from the baseline of the roles to the first row of capsules
+    pills_drop: int
     facts: Type
+    # from the last row to the first baseline of the facts, then between two of them
+    facts_drop: int
+    facts_leading: int
+    bottom: int
+    glows: tuple[Glow, ...]
 
 
 # A README is about 850 pixels wide on a computer and 360 on a phone: at these widths
 # a picture is shown at its own size, and its type keeps the sizes written here.
-SHAPES: dict[str, Layout] = {
-    "wide": Layout(
+SHAPES: dict[str, Shape] = {
+    "wide": Shape(
         width=880,
-        margin=48,
-        top=62,
-        gap_title=58,
-        gap_facts=44,
-        bottom=52,
-        eyebrow=Type(size=15, leading=20, weight=500, spacing=0.3),
-        title=Type(size=40, leading=46, weight=600, spacing=-0.8),
-        facts=Type(size=17, leading=24, weight=400, spacing=0),
+        radius=28,
+        margin=56,
+        top=52,
+        status=Type(size=14.5, weight=500),
+        status_height=30,
+        name=Type(size=66, weight=600, tracking=-0.02),
+        name_drop=84,
+        roles=Type(size=30, weight=600, tracking=-0.01),
+        roles_drop=54,
+        pill=Pill(
+            kind=Type(size=15.5, weight=500), height=32, pad=15, gap=9, row_gap=8
+        ),
+        pills_drop=46,
+        facts=Type(size=15, weight=400),
+        facts_drop=46,
+        facts_leading=22,
+        bottom=56,
+        glows=(
+            Glow(left=30, below=30, radius=330, colour=0),
+            Glow(left=250, below=110, radius=300, colour=1, strength=0.8),
+        ),
     ),
-    "narrow": Layout(
+    "narrow": Shape(
         width=360,
+        radius=22,
         margin=20,
-        top=44,
-        gap_title=40,
-        gap_facts=32,
-        bottom=38,
-        eyebrow=Type(size=12, leading=16, weight=500, spacing=0.24),
-        title=Type(size=27, leading=32, weight=600, spacing=-0.5),
-        facts=Type(size=13, leading=19, weight=400, spacing=0),
+        top=34,
+        status=Type(size=12.5, weight=500),
+        status_height=26,
+        name=Type(size=38, weight=600, tracking=-0.02),
+        name_drop=52,
+        roles=Type(size=15, weight=600),
+        roles_drop=30,
+        pill=Pill(kind=Type(size=13, weight=500), height=27, pad=12, gap=7, row_gap=7),
+        pills_drop=28,
+        facts=Type(size=12.5, weight=400),
+        facts_drop=38,
+        facts_leading=18,
+        bottom=36,
+        glows=(
+            Glow(left=10, below=20, radius=230, colour=0),
+            Glow(left=150, below=80, radius=210, colour=1, strength=0.8),
+        ),
     ),
 }
 
 
-def path_of(language: Language, theme: str, layout: str) -> Path:
-    suffix: str = "" if layout == LAYOUTS[0] else f"-{layout}"
-    return FOLDER / f"{language.code}-{theme}{suffix}.svg"
+@dataclass(frozen=True)
+class Plan:
+    """Where the blocks of a picture are, once the rows are known."""
+
+    rows: tuple[tuple[str, ...], ...]
+    facts: tuple[str, ...]
+    name_y: int
+    roles_y: int
+    pills_y: int
+    facts_y: int
+    height: int
 
 
-def lines_of(hero: dict[str, Any], layout: str) -> tuple[list[str], list[str]]:
-    """The lines of the title and of the facts, as a layout breaks them."""
-    if layout == "narrow":
-        return list(hero["headline_mobile"]), list(hero["subline"])
-    # the wide picture has the room to write the facts on one line
-    return list(hero["headline"]), [" ".join(hero["subline"])]
+def status_width(entries: dict[str, Any], shape: Shape) -> int:
+    """The width of the capsule of the status: a dot, the status, the place."""
+    words: str = entries["status"] + SEPARATOR + entries["place"]
+    # the room of the dot and the two ends of the capsule follow its height
+    return math.ceil(
+        width_of(line=words, kind=shape.status) + 1.7 * shape.status_height
+    )
 
 
-def width_of(line: str, kind: Type) -> float:
-    """The width of a line in pixels: an estimate, on the wide side."""
-    total: float = 0
-    for character in line:
-        if character in THIN:
-            total += WIDTH_THIN
-        elif character in WIDE:
-            total += WIDTH_WIDE
-        elif character.isupper() or character.isdigit():
-            total += WIDTH_CAPITAL
-        elif ord(character) in CYRILLIC:
-            total += WIDTH_CYRILLIC
-        else:
-            total += WIDTH_OTHER
-    return total * kind.size + max(kind.spacing, 0) * len(line)
+def plan_of(profile: Profile, entries: dict[str, Any], layout: str) -> Plan:
+    shape: Shape = SHAPES[layout]
+    room: int = shape.width - 2 * shape.margin
+    rows: list[list[int]] = balanced(
+        widths=[shape.pill.width_of(word) for word in profile.pills],
+        gap=shape.pill.gap,
+        room=room,
+    )
+    facts: list[str] = joined(
+        items=entries["facts"], separator=SEPARATOR, kind=shape.facts, room=room
+    )
+    name_y: int = shape.top + shape.status_height + shape.name_drop
+    roles_y: int = name_y + shape.roles_drop
+    pills_y: int = roles_y + shape.pills_drop
+    facts_y: int = pills_y + shape.pill.height_of(rows=len(rows)) + shape.facts_drop
+    return Plan(
+        rows=tuple(tuple(profile.pills[position] for position in row) for row in rows),
+        facts=tuple(facts),
+        name_y=name_y,
+        roles_y=roles_y,
+        pills_y=pills_y,
+        facts_y=facts_y,
+        height=facts_y + (len(facts) - 1) * shape.facts_leading + shape.bottom,
+    )
 
 
-def problems(code: str, hero: dict[str, Any]) -> list[str]:
-    """The lines too long for their picture; empty when each one fits."""
+def size_of(profile: Profile, entries: dict[str, Any], layout: str) -> tuple[int, int]:
+    """The width and the height of a picture, in pixels."""
+    plan: Plan = plan_of(profile=profile, entries=entries, layout=layout)
+    return SHAPES[layout].width, plan.height
+
+
+def label_of(profile: Profile, entries: dict[str, Any]) -> str:
+    """What a screen reader says in place of the picture: every word it shows."""
+    sentences: list[str] = [
+        profile.name,
+        ", ".join(profile.roles),
+        f"{entries['status']}, {entries['place']}",
+        "; ".join(entries["facts"]),
+        ", ".join(profile.pills),
+    ]
+    return ". ".join(sentences) + "."
+
+
+def problems(code: str, profile: Profile, entries: dict[str, Any]) -> list[str]:
+    """The lines too wide for their picture; empty when each one fits."""
     found: list[str] = []
     for layout, shape in SHAPES.items():
-        title, facts = lines_of(hero=hero, layout=layout)
         room: int = shape.width - 2 * shape.margin
-        blocks: tuple[tuple[str, Type, list[str]], ...] = (
-            ("eyebrow", shape.eyebrow, [hero["eyebrow"]]),
-            ("headline", shape.title, title),
-            ("subline", shape.facts, facts),
+        lines: list[tuple[str, str, float]] = [
+            ("the name", profile.name, width_of(line=profile.name, kind=shape.name)),
+            (
+                "the roles",
+                SEPARATOR.join(profile.roles),
+                width_of(line=SEPARATOR.join(profile.roles), kind=shape.roles),
+            ),
+            (
+                f"{code}.toml: [hero] status and place",
+                entries["status"] + SEPARATOR + entries["place"],
+                status_width(entries=entries, shape=shape),
+            ),
+            *(
+                (
+                    f"{code}.toml: [hero] facts",
+                    fact,
+                    width_of(line=fact, kind=shape.facts),
+                )
+                for fact in entries["facts"]
+            ),
+            *(
+                ("the capsule", word, shape.pill.width_of(word))
+                for word in profile.pills
+            ),
+        ]
+        found.extend(
+            f"{name}: '{line}' needs {width:.0f} pixels,"
+            f" the {layout} picture has {room}"
+            for name, line, width in lines
+            if width > room
         )
-        for name, kind, lines in blocks:
-            found.extend(
-                f"{code}.toml: [hero] {name}: '{line}' needs about"
-                f" {width_of(line=line, kind=kind):.0f} pixels,"
-                f" the {layout} picture has {room}"
-                for line in lines
-                if width_of(line=line, kind=kind) > room
-            )
     return found
 
 
-def text(line: str, y: int, kind: Type, fill: str, x: int) -> str:
-    spacing: str = f' letter-spacing="{kind.spacing:g}"' if kind.spacing else ""
-    return (
-        f'        <text x="{x}" y="{y}" font-size="{kind.size}"'
-        f' font-weight="{kind.weight}"{spacing} fill="{fill}">{escape(line)}</text>'
-    )
-
-
-def render(hero: dict[str, Any], theme: str, layout: str) -> str:
-    """The SVG of one picture."""
-    palette: Palette = PALETTES[theme]
-    shape: Layout = SHAPES[layout]
-    title, facts = lines_of(hero=hero, layout=layout)
-    middle: int = shape.width // 2
-
-    y: int = shape.top
-    rows: list[str] = [
-        text(
-            line=hero["eyebrow"], y=y, kind=shape.eyebrow, fill=palette.muted, x=middle
-        )
+def status(entries: dict[str, Any], shape: Shape, palette: Palette) -> list[str]:
+    """The capsule at the top: a green dot, the status, then the place in gray."""
+    height: int = shape.status_height
+    width: int = status_width(entries=entries, shape=shape)
+    left: float = (shape.width - width) / 2
+    middle: float = shape.top + height / 2
+    dot: float = left + 0.6 * height
+    return [
+        capsule(x=left, y=shape.top, width=width, height=height, palette=palette),
+        # the dot of a status that is live, in its halo
+        disc(x=dot, y=middle, radius=0.27 * height, fill=palette.live, opacity=0.28),
+        disc(x=dot, y=middle, radius=0.15 * height, fill=palette.live),
+        rich(
+            runs=[
+                Run(words=entries["status"], fill=palette.ink),
+                Run(words=SEPARATOR + entries["place"], fill=palette.muted),
+            ],
+            x=left + 1.1 * height,
+            y=middle + BASELINE * shape.status.size,
+            kind=shape.status,
+            anchor="start",
+        ),
     ]
-    for number, line in enumerate(title):
-        y += shape.title.leading if number else shape.gap_title
-        rows.append(text(line=line, y=y, kind=shape.title, fill=palette.ink, x=middle))
-    for number, line in enumerate(facts):
-        y += shape.facts.leading if number else shape.gap_facts
-        rows.append(
-            text(line=line, y=y, kind=shape.facts, fill=palette.muted, x=middle)
-        )
-    height: int = y + shape.bottom
 
-    # the hairline is drawn half a pixel inside the edge, so that it stays whole
-    frame: str = (
-        f'    <rect x="0.5" y="0.5" width="{shape.width - 1}" height="{height - 1}"'
-        f' rx="{RADIUS}" fill="{palette.surface}" stroke="{palette.hairline}"/>'
-    )
-    opening: str = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {shape.width} {height}"'
-        f' width="{shape.width}" height="{height}" role="img">'
-    )
-    return "\n".join(
-        [
-            opening,
-            f"    <title>{escape(hero['alt'])}</title>",
-            frame,
-            f'    <g font-family="{FONTS}" text-anchor="middle">',
-            *rows,
-            "    </g>",
-            "</svg>",
-            "",
-        ]
+
+def roles(profile: Profile, shape: Shape, palette: Palette, y: float) -> str:
+    """The roles on one line, with a gray dot between two of them."""
+    runs: list[Run] = []
+    for role in profile.roles:
+        if runs:
+            runs.append(Run(words=SEPARATOR, fill=palette.muted))
+        runs.append(Run(words=role, fill=palette.ink))
+    return rich(runs=runs, x=shape.width / 2, y=y, kind=shape.roles, anchor="middle")
+
+
+def pills(plan: Plan, shape: Shape, palette: Palette) -> list[str]:
+    """The rows of capsules, each row in the middle of the picture."""
+    pill: Pill = shape.pill
+    shapes: list[str] = []
+    for number, row in enumerate(plan.rows):
+        shapes.extend(
+            pill_row(
+                words=row,
+                pill=pill,
+                palette=palette,
+                x=(shape.width - pill.row_width(row)) // 2,
+                y=plan.pills_y + number * (pill.height + pill.row_gap),
+            )
+        )
+    return shapes
+
+
+def render(
+    profile: Profile,
+    entries: dict[str, Any],
+    theme: str,
+    layout: str,
+    *,
+    square: bool = False,
+    shown_width: int | None = None,
+) -> str:
+    """The SVG of one picture. The social preview fills a frame of its own size:
+    `square` draws the picture without its rounded corners, `shown_width` at
+    another width than its own."""
+    palette: Palette = PALETTES[theme]
+    shape: Shape = SHAPES[layout]
+    plan: Plan = plan_of(profile=profile, entries=entries, layout=layout)
+    middle: float = shape.width / 2
+    body: list[str] = [
+        *card(
+            width=shape.width,
+            height=plan.height,
+            radius=0 if square else shape.radius,
+            palette=palette,
+            glows=shape.glows,
+        ),
+        *status(entries=entries, shape=shape, palette=palette),
+        text(
+            line=profile.name,
+            x=middle,
+            y=plan.name_y,
+            kind=shape.name,
+            fill=palette.ink,
+        ),
+        roles(profile=profile, shape=shape, palette=palette, y=plan.roles_y),
+        *pills(plan=plan, shape=shape, palette=palette),
+        *(
+            text(
+                line=line,
+                x=middle,
+                y=plan.facts_y + number * shape.facts_leading,
+                kind=shape.facts,
+                fill=palette.muted,
+            )
+            for number, line in enumerate(plan.facts)
+        ),
+    ]
+    return document(
+        width=shape.width,
+        height=plan.height,
+        label=label_of(profile=profile, entries=entries),
+        body=body,
+        shown_width=shown_width,
     )

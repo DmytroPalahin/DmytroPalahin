@@ -1,13 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 269" width="360" height="269" role="img">
-    <title>Data Engineer и MLOps в Париже. Дата-пайплайны, инструменты для разработчиков и ML-системы. Три года в Société Générale Assurances; диплом инженера Sup Galilée, 2026.</title>
-    <rect x="0.5" y="0.5" width="359" height="268" rx="20" fill="#161617" stroke="#2c2c2e"/>
-    <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif" text-anchor="middle">
-        <text x="180" y="44" font-size="12" font-weight="500" letter-spacing="0.24" fill="#98989d">Data Engineer · MLOps · Париж</text>
-        <text x="180" y="84" font-size="27" font-weight="600" letter-spacing="-0.5" fill="#f5f5f7">Дата-пайплайны,</text>
-        <text x="180" y="116" font-size="27" font-weight="600" letter-spacing="-0.5" fill="#f5f5f7">инструменты</text>
-        <text x="180" y="148" font-size="27" font-weight="600" letter-spacing="-0.5" fill="#f5f5f7">для разработчиков</text>
-        <text x="180" y="180" font-size="27" font-weight="600" letter-spacing="-0.5" fill="#f5f5f7">и ML-системы.</text>
-        <text x="180" y="212" font-size="13" font-weight="400" fill="#98989d">Три года в Société Générale Assurances.</text>
-        <text x="180" y="231" font-size="13" font-weight="400" fill="#98989d">Диплом инженера, Sup Galilée, 2026.</text>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 391" width="360" height="391" role="img">
+<title>Dmytro Palahin. Data Engineer, AI Engineer, Analytics. Открыт к предложениям, Париж. Инженер Sup Galilée; 3 года альтернанса в Société Générale Assurances. Python, SQL, AWS S3, Azure, Airflow, dbt, Git, Docker, Kubernetes, MLOps, LLMs, RAG, AI Agents.</title>
+<g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif">
+<defs>
+<radialGradient id="card-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
+<radialGradient id="card-glow-1"><stop offset="0" stop-color="#6d3fd9"/><stop offset="1" stop-color="#6d3fd9" stop-opacity="0"/></radialGradient>
+<clipPath id="card"><rect x="0" y="0" width="360" height="391" rx="22"/></clipPath>
+</defs>
+<rect x="0" y="0" width="360" height="391" rx="22" fill="#000000"/>
+<g clip-path="url(#card)">
+<circle cx="350" cy="411" r="230" fill="url(#card-glow-0)" opacity="0.42"/>
+<circle cx="210" cy="471" r="210" fill="url(#card-glow-1)" opacity="0.34"/>
+</g>
+<rect x="54.5" y="34.5" width="251" height="25" rx="12.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
+<circle cx="69.6" cy="47" r="7" fill="#30d158" opacity="0.28"/>
+<circle cx="69.6" cy="47" r="3.9" fill="#30d158" opacity="1.00"/>
+<text x="82.6" y="51.4" font-size="12.5" font-weight="500" text-anchor="start" textLength="207.5"><tspan fill="#f5f5f7">Открыт к предложениям</tspan><tspan fill="#98989d"> · Париж</tspan></text>
+<text x="180" y="112" font-size="38" font-weight="600" text-anchor="middle" textLength="251.8"><tspan fill="#f5f5f7">Dmytro Palahin</tspan></text>
+<text x="180" y="142" font-size="15" font-weight="600" text-anchor="middle" textLength="267.3"><tspan fill="#f5f5f7">Data Engineer</tspan><tspan fill="#98989d"> · </tspan><tspan fill="#f5f5f7">AI Engineer</tspan><tspan fill="#98989d"> · </tspan><tspan fill="#f5f5f7">Analytics</tspan></text>
+<rect x="75.5" y="170.5" width="67" height="26" rx="13" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
+<text x="109" y="188.1" font-size="13" font-weight="500" text-anchor="middle" textLength="43.4"><tspan fill="#f5f5f7">Python</tspan></text>
+<rect x="150.5" y="170.5" width="50" height="26" rx="13" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
+<text x="175.5" y="188.1" font-size="13" font-weight="500" text-anchor="middle" textLength="26.6"><tspan fill="#f5f5f7">SQL</tspan></text>
+<rect x="208.5" y="170.5" width="75" height="26" rx="13" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
+<text x="246" y="188.1" font-size="13" font-weight="500" text-anchor="middle" textLength="51.3"><tspan fill="#f5f5f7">AWS S3</tspan></text>
+<rect x="62.5" y="204.5" width="59" height="26" rx="13" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
+<text x="92" y="222.1" font-size="13" font-weight="500" text-anchor="middle" textLength="35.9"><tspan fill="#f5f5f7">Azure</tspan></text>
+<rect x="129.5" y="204.5" width="66" height="26" rx="13" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
+<text x="162.5" y="222.1" font-size="13" font-weight="500" text-anchor="middle" textLength="42.9"><tspan fill="#f5f5f7">Airflow</tspan></text>
+<rect x="203.5" y="204.5" width="44" height="26" rx="13" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
+<text x="225.5" y="222.1" font-size="13" font-weight="500" text-anchor="middle" textLength="20.7"><tspan fill="#f5f5f7">dbt</tspan></text>
+<rect x="255.5" y="204.5" width="41" height="26" rx="13" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
+<text x="276" y="222.1" font-size="13" font-weight="500" text-anchor="middle" textLength="17.8"><tspan fill="#f5f5f7">Git</tspan></text>
+<rect x="56.5" y="238.5" width="68" height="26" rx="13" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
+<text x="90.5" y="256.1" font-size="13" font-weight="500" text-anchor="middle" textLength="44.1"><tspan fill="#f5f5f7">Docker</tspan></text>
+<rect x="132.5" y="238.5" width="94" height="26" rx="13" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
+<text x="179.5" y="256.1" font-size="13" font-weight="500" text-anchor="middle" textLength="70.7"><tspan fill="#f5f5f7">Kubernetes</tspan></text>
+<rect x="234.5" y="238.5" width="68" height="26" rx="13" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
+<text x="268.5" y="256.1" font-size="13" font-weight="500" text-anchor="middle" textLength="44.8"><tspan fill="#f5f5f7">MLOps</tspan></text>
+<rect x="75.5" y="272.5" width="57" height="26" rx="13" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
+<text x="104" y="290.1" font-size="13" font-weight="500" text-anchor="middle" textLength="33.9"><tspan fill="#f5f5f7">LLMs</tspan></text>
+<rect x="140.5" y="272.5" width="52" height="26" rx="13" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
+<text x="166.5" y="290.1" font-size="13" font-weight="500" text-anchor="middle" textLength="28.1"><tspan fill="#f5f5f7">RAG</tspan></text>
+<rect x="200.5" y="272.5" width="83" height="26" rx="13" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
+<text x="242" y="290.1" font-size="13" font-weight="500" text-anchor="middle" textLength="59.4"><tspan fill="#f5f5f7">AI Agents</tspan></text>
+<text x="180" y="337" font-size="12.5" font-weight="400" text-anchor="middle" textLength="124.8"><tspan fill="#98989d">Инженер Sup Galilée</tspan></text>
+<text x="180" y="355" font-size="12.5" font-weight="400" text-anchor="middle" textLength="302.1"><tspan fill="#98989d">3 года альтернанса в Société Générale Assurances</tspan></text>
+</g>
 </svg>

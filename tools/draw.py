@@ -1,0 +1,272 @@
+"""The shapes the pictures of the profile are made of: a card, a capsule, a line.
+
+The look is the one of my LinkedIn banner and of the social preview of cv-latex: a
+dark or a light card, two soft glows in a corner, capsules with a hairline, and
+the grays of Apple. GitHub removes the styles of a README, so everything that has
+a shape on the page is a picture drawn here.
+
+A picture loads nothing: GitHub serves the SVG of a repository with a policy that
+blocks web fonts, so the text is set in the fonts of the system. Each line has the
+width `tools.typeset` computes: see that module.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+import math
+from typing import TYPE_CHECKING
+from xml.sax.saxutils import escape
+
+from tools import ASSETS
+from tools.typeset import Type, width_of
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Sequence
+    from pathlib import Path
+
+# the first theme and the first layout are the ones of the <img> of a README: what a
+# client shows when it reads no <source>
+THEMES: tuple[str, ...] = ("light", "dark")
+LAYOUTS: tuple[str, ...] = ("wide", "narrow")
+FONTS = (
+    "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display',"
+    " 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif"
+)
+# where the baseline of a word is, under the middle of its capsule, as a part of the
+# size of the type
+BASELINE = 0.35
+
+
+@dataclass(frozen=True)
+class Palette:
+    # the background of a card
+    canvas: str
+    ink: str
+    muted: str
+    hairline: str
+    capsule: str
+    capsule_opacity: float
+    glows: tuple[str, str]
+    glow_opacity: float
+    # the dot of a status
+    live: str
+
+
+# the colours of linkedin-banner.tex and social-preview.tex of cv-latex
+PALETTES: dict[str, Palette] = {
+    "light": Palette(
+        canvas="#f5f5f7",
+        ink="#1d1d1f",
+        muted="#6e6e73",
+        hairline="#d2d2d7",
+        capsule="#ffffff",
+        capsule_opacity=0.65,
+        glows=("#b9d0ff", "#dccbff"),
+        glow_opacity=0.55,
+        live="#34c759",
+    ),
+    "dark": Palette(
+        canvas="#000000",
+        ink="#f5f5f7",
+        muted="#98989d",
+        hairline="#3a3a3c",
+        capsule="#1c1c1e",
+        capsule_opacity=0.7,
+        glows=("#2457d6", "#6d3fd9"),
+        glow_opacity=0.42,
+        live="#30d158",
+    ),
+}
+
+
+@dataclass(frozen=True)
+class Glow:
+    """A soft disc of light behind the text, placed from the bottom right corner of
+    its card: the banner has its light there."""
+
+    # from the right edge to the centre, and from the bottom edge down to it
+    left: float
+    below: float
+    radius: float
+    # which of the two colours of the palette, and how much of its opacity
+    colour: int
+    strength: float = 1
+
+
+@dataclass(frozen=True)
+class Run:
+    """A part of a line written in one colour."""
+
+    words: str
+    fill: str
+
+
+@dataclass(frozen=True)
+class Pill:
+    """The capsules of a row: the type of their words, and their measures."""
+
+    kind: Type
+    height: int
+    # inside a capsule on each side of its word, between two capsules, between two rows
+    pad: int
+    gap: int
+    row_gap: int
+
+    def width_of(self, word: str) -> int:
+        return math.ceil(width_of(line=word, kind=self.kind)) + 2 * self.pad
+
+    def row_width(self, words: Sequence[str]) -> int:
+        return sum(self.width_of(word) for word in words) + self.gap * (len(words) - 1)
+
+    def height_of(self, rows: int) -> int:
+        return rows * (self.height + self.row_gap) - self.row_gap
+
+
+def number(value: float) -> str:
+    """A measure as an SVG writes it: no more than one decimal, no useless zero."""
+    return f"{round(value, 1):g}"
+
+
+def path_of(kind: str, name: str, theme: str, layout: str = LAYOUTS[0]) -> Path:
+    """The file of a picture: assets/<kind>/<name>-<theme>[-narrow].svg."""
+    suffix: str = "" if layout == LAYOUTS[0] else f"-{layout}"
+    return ASSETS / kind / f"{name}-{theme}{suffix}.svg"
+
+
+def rich(runs: Sequence[Run], x: float, y: float, kind: Type, anchor: str) -> str:
+    """A line of several colours, at the width `tools.typeset` gives it."""
+    line: str = "".join(run.words for run in runs)
+    spans: str = "".join(
+        f'<tspan fill="{run.fill}">{escape(run.words)}</tspan>' for run in runs
+    )
+    return (
+        f'<text x="{number(x)}" y="{number(y)}" font-size="{number(kind.size)}"'
+        f' font-weight="{kind.weight}" text-anchor="{anchor}"'
+        f' textLength="{number(width_of(line=line, kind=kind))}">{spans}</text>'
+    )
+
+
+def text(
+    line: str, x: float, y: float, kind: Type, fill: str, anchor: str = "middle"
+) -> str:
+    return rich(runs=[Run(words=line, fill=fill)], x=x, y=y, kind=kind, anchor=anchor)
+
+
+def disc(x: float, y: float, radius: float, fill: str, opacity: float = 1) -> str:
+    return (
+        f'<circle cx="{number(x)}" cy="{number(y)}" r="{number(radius)}"'
+        f' fill="{fill}" opacity="{opacity:.2f}"/>'
+    )
+
+
+def capsule(x: float, y: float, width: float, height: float, palette: Palette) -> str:
+    """A rounded box with a hairline. The line is drawn half a pixel inside the
+    box, so that it stays whole."""
+    return (
+        f'<rect x="{number(x + 0.5)}" y="{number(y + 0.5)}"'
+        f' width="{number(width - 1)}" height="{number(height - 1)}"'
+        f' rx="{number((height - 1) / 2)}" fill="{palette.capsule}"'
+        f' fill-opacity="{palette.capsule_opacity:g}" stroke="{palette.hairline}"/>'
+    )
+
+
+def pill_row(
+    words: Sequence[str], pill: Pill, palette: Palette, x: float, y: float
+) -> list[str]:
+    """A row of capsules, from its left end."""
+    shapes: list[str] = []
+    for word in words:
+        width: int = pill.width_of(word)
+        shapes.append(
+            capsule(x=x, y=y, width=width, height=pill.height, palette=palette)
+        )
+        shapes.append(
+            text(
+                line=word,
+                x=x + width / 2,
+                y=y + pill.height / 2 + BASELINE * pill.kind.size,
+                kind=pill.kind,
+                fill=palette.ink,
+            )
+        )
+        x += width + pill.gap
+    return shapes
+
+
+def card(
+    width: float,
+    height: float,
+    radius: float,
+    palette: Palette,
+    glows: Sequence[Glow] = (),
+    x: float = 0,
+    y: float = 0,
+    key: str = "card",
+) -> list[str]:
+    """A card with its background, and its glows cut at its edge. `key` names the
+    card inside its picture: two cards of one picture have two keys."""
+    shape: str = (
+        f'x="{number(x)}" y="{number(y)}" width="{number(width)}"'
+        f' height="{number(height)}" rx="{number(radius)}"'
+    )
+    if not glows:
+        return [f'<rect {shape} fill="{palette.canvas}"/>']
+    gradients: list[str] = [
+        f'<radialGradient id="{key}-glow-{colour}">'
+        f'<stop offset="0" stop-color="{palette.glows[colour]}"/>'
+        f'<stop offset="1" stop-color="{palette.glows[colour]}" stop-opacity="0"/>'
+        "</radialGradient>"
+        for colour in sorted({glow.colour for glow in glows})
+    ]
+    discs: list[str] = [
+        disc(
+            x=x + width - glow.left,
+            y=y + height + glow.below,
+            radius=glow.radius,
+            fill=f"url(#{key}-glow-{glow.colour})",
+            opacity=palette.glow_opacity * glow.strength,
+        )
+        for glow in glows
+    ]
+    return [
+        "<defs>",
+        *gradients,
+        f'<clipPath id="{key}"><rect {shape}/></clipPath>',
+        "</defs>",
+        f'<rect {shape} fill="{palette.canvas}"/>',
+        f'<g clip-path="url(#{key})">',
+        *discs,
+        "</g>",
+    ]
+
+
+def document(
+    width: float,
+    height: float,
+    label: str,
+    body: Iterable[str],
+    shown_width: float | None = None,
+) -> str:
+    """The SVG of a picture. `label` is what a screen reader says in its place.
+
+    A picture is shown at its own size, or at `shown_width` pixels: its shapes are
+    then drawn larger, in the same proportions.
+    """
+    scale: float = (shown_width or width) / width
+    opening: str = (
+        f'<svg xmlns="http://www.w3.org/2000/svg"'
+        f' viewBox="0 0 {number(width)} {number(height)}"'
+        f' width="{number(width * scale)}" height="{number(height * scale)}"'
+        ' role="img">'
+    )
+    return "\n".join(
+        [
+            opening,
+            f"<title>{escape(label)}</title>",
+            f'<g font-family="{FONTS}">',
+            *body,
+            "</g>",
+            "</svg>",
+            "",
+        ]
+    )

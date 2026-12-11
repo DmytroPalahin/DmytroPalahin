@@ -5,6 +5,7 @@ import pytest
 from tools.content import (
     LINKED,
     Area,
+    Button,
     Profile,
     Texts,
     fields_of,
@@ -64,10 +65,34 @@ def test_an_unknown_table_is_reported(
 def test_a_missing_table_is_reported_entry_by_entry(
     profile: Profile, texts: dict[str, Texts]
 ) -> None:
-    del texts["fr"]["contact"]
+    del texts["fr"]["table"]
     assert problems(profile=profile, texts=texts) == [
-        f"fr.toml: [contact] has no entry '{key}'"
-        for key in ("cv", "email", "linkedin", "telegram")
+        f"fr.toml: [table] has no entry '{key}'" for key in ("about", "project")
+    ]
+
+
+def test_a_language_says_each_figure_and_each_row(profile: Profile) -> None:
+    expected: dict[str, frozenset[str]] = profile.expected()
+    assert expected["highlights"] == frozenset(profile.highlights)
+    assert expected["glance"] == frozenset(profile.glance)
+    assert expected["stack"] == frozenset(area.key for area in profile.stack)
+
+
+def test_a_figure_without_its_line_is_reported(
+    profile: Profile, texts: dict[str, Texts]
+) -> None:
+    del texts["ru"]["highlights"]["years"]["caption"]
+    assert problems(profile=profile, texts=texts) == [
+        "ru.toml: [highlights] 'years' must give caption and figure"
+    ]
+
+
+def test_a_row_written_as_a_sentence_is_reported(
+    profile: Profile, texts: dict[str, Texts]
+) -> None:
+    texts["ua"]["glance"]["focus"] = "Пайплайни та міграції даних"
+    assert problems(profile=profile, texts=texts) == [
+        "ua.toml: [glance] 'focus' must give label and value"
     ]
 
 
@@ -90,6 +115,25 @@ def test_a_technology_in_two_areas_is_reported(
     )
     assert problems(profile=doubled, texts=texts) == [
         "profile.toml: the technology 'Python' is in two areas of the stack"
+    ]
+
+
+def test_a_button_listed_twice_is_reported(
+    profile: Profile, texts: dict[str, Texts]
+) -> None:
+    twice: Profile = replace(profile, buttons=(*profile.buttons, profile.buttons[0]))
+    assert problems(profile=twice, texts=texts) == [
+        f"profile.toml: the button '{profile.buttons[0].link}' is listed twice"
+    ]
+
+
+def test_a_button_without_address_is_reported(
+    profile: Profile, texts: dict[str, Texts]
+) -> None:
+    other: Button = Button(link="mastodon", label="Mastodon", primary=False)
+    lost: Profile = replace(profile, buttons=(*profile.buttons, other))
+    assert problems(profile=lost, texts=texts) == [
+        "profile.toml: the button 'mastodon' has no address in [links]"
     ]
 
 
@@ -151,3 +195,29 @@ def test_a_language_without_its_cv_links_the_english_one(profile: Profile) -> No
     assert profile.cv_url(language=by_code(code="fr")) == profile.cv["fr"]
     assert profile.cv_url(language=by_code(code="ru")) == profile.cv["en"]
     assert profile.cv_url(language=by_code(code="ua")) == profile.cv["en"]
+
+
+def test_a_button_leads_to_its_address(profile: Profile) -> None:
+    buttons: dict[str, Button] = {button.link: button for button in profile.buttons}
+    french = by_code(code="fr")
+    assert profile.button_url(button=buttons["cv"], language=french) == profile.cv["fr"]
+    assert (
+        profile.button_url(button=buttons["cv"], language=DEFAULT) == profile.cv["en"]
+    )
+    assert profile.button_url(button=buttons["email"], language=french) == (
+        f"mailto:{profile.links['email']}"
+    )
+    assert (
+        profile.button_url(button=buttons["linkedin"], language=french)
+        == (profile.links["linkedin"])
+    )
+
+
+def test_the_checks_of_a_repository_have_their_address(profile: Profile) -> None:
+    assert profile.checks_url(repo="aco-tsp", workflow="ci.yml") == (
+        f"https://github.com/{profile.github}/aco-tsp/actions/workflows/ci.yml"
+    )
+
+
+def test_every_project_names_the_workflow_of_its_checks(profile: Profile) -> None:
+    assert all(project.checks.endswith(".yml") for project in profile.projects)

@@ -1,9 +1,9 @@
 """The content of the profile: the facts of profile.toml, the sentences of a language.
 
-content/profile.toml says what is shown: the repositories, the missions, the stack,
-the practices. One file per language says it in words, with one entry for each of
-them. `problems` lists what these files disagree on: `python -m tools.build` writes
-nothing while it finds one.
+content/profile.toml says what is shown: the roles, the repositories, the missions,
+the stack, the practices. One file per language says it in words, with one entry
+for each of them. `problems` lists what these files disagree on: `python -m
+tools.build` writes nothing while it finds one.
 """
 
 from __future__ import annotations
@@ -29,24 +29,39 @@ type Texts = dict[str, dict[str, Any]]
 PROFILE: Path = CONTENT / "profile.toml"
 # the entries every language has, whatever profile.toml lists
 FIXED: dict[str, frozenset[str]] = {
-    "hero": frozenset({"eyebrow", "headline", "headline_mobile", "subline", "alt"}),
-    "text": frozenset({"intro", "practices"}),
+    "hero": frozenset({"status", "place", "facts"}),
+    "text": frozenset({"intro", "practices", "footer"}),
     "headings": frozenset(
-        {"projects", "more", "experience", "stack", "practices", "contact"}
+        {"glance", "stack", "projects", "more", "experience", "practices"}
     ),
-    "experience": frozenset(
-        {"role", "education_label", "education", "publication_label", "publication"}
-    ),
-    "stack": frozenset({"area", "technologies"}),
-    "contact": frozenset({"email", "linkedin", "telegram", "cv"}),
+    "table": frozenset({"project", "about"}),
+    "experience": frozenset({"role", "publication_label", "publication"}),
+}
+# the tables whose entries are tables themselves, with the fields of each entry
+SHAPED: dict[str, frozenset[str]] = {
+    "highlights": frozenset({"figure", "caption"}),
+    "glance": frozenset({"label", "value"}),
 }
 # the tables whose sentences name a proof with {name}
-LINKED: tuple[str, ...] = ("experience", "practices")
+LINKED: tuple[str, ...] = ("text", "experience", "practices")
+# the button of the CV: its address depends on the language of the page
+CV = "cv"
+EMAIL = "email"
+
+
+@dataclass(frozen=True)
+class Button:
+    # a key of [links] of profile.toml, or CV; the name of the picture of the button
+    link: str
+    label: str
+    primary: bool
 
 
 @dataclass(frozen=True)
 class Project:
     repo: str
+    # the workflow a pull request of the repository must pass
+    checks: str
     stack: tuple[str, ...]
 
 
@@ -72,8 +87,13 @@ class Area:
 class Profile:
     github: str
     name: str
+    roles: tuple[str, ...]
+    pills: tuple[str, ...]
+    highlights: tuple[str, ...]
+    glance: tuple[str, ...]
     links: dict[str, str]
     cv: dict[str, str]
+    buttons: tuple[Button, ...]
     groups: tuple[Group, ...]
     more: tuple[str, ...]
     missions: tuple[Mission, ...]
@@ -93,12 +113,24 @@ class Profile:
     def repo_url(self, repo: str) -> str:
         return f"{GITHUB_URL}/{self.github}/{repo}"
 
+    def checks_url(self, repo: str, workflow: str) -> str:
+        """The runs of a workflow of a repository."""
+        return f"{self.repo_url(repo)}/actions/workflows/{workflow}"
+
     def cv_url(self, language: Language) -> str:
         return self.cv.get(language.code, self.cv[DEFAULT.code])
+
+    def button_url(self, button: Button, language: Language) -> str:
+        if button.link == CV:
+            return self.cv_url(language)
+        address: str = self.links[button.link]
+        return f"mailto:{address}" if button.link == EMAIL else address
 
     def expected(self) -> dict[str, frozenset[str]]:
         """The entries a language must have, by table."""
         listed: dict[str, Iterable[str]] = {
+            "highlights": self.highlights,
+            "glance": self.glance,
             "groups": (group.key for group in self.groups),
             "projects": (project.repo for project in self.projects),
             "more": self.more,
@@ -118,13 +150,29 @@ def load_profile(path: Path = PROFILE) -> Profile:
     return Profile(
         github=data["github"],
         name=data["name"],
+        roles=tuple(data["roles"]),
+        pills=tuple(data["pills"]),
+        highlights=tuple(data["highlights"]),
+        glance=tuple(data["glance"]),
         links=data["links"],
         cv=data["cv"],
+        buttons=tuple(
+            Button(
+                link=button["link"],
+                label=button["label"],
+                primary=button.get("primary", False),
+            )
+            for button in data["buttons"]
+        ),
         groups=tuple(
             Group(
                 key=group["key"],
                 projects=tuple(
-                    Project(repo=project["repo"], stack=tuple(project["stack"]))
+                    Project(
+                        repo=project["repo"],
+                        checks=project["checks"],
+                        stack=tuple(project["stack"]),
+                    )
                     for project in group["projects"]
                 ),
             )
@@ -162,9 +210,9 @@ def repeated(values: Iterable[str]) -> list[str]:
     return sorted(value for value, count in Counter(values).items() if count > 1)
 
 
-def problems(profile: Profile, texts: dict[str, Texts]) -> list[str]:
-    """What profile.toml and the languages disagree on; empty when they agree."""
-    found: list[str] = [
+def profile_problems(profile: Profile) -> list[str]:
+    """What profile.toml says twice, and the buttons that lead nowhere."""
+    return [
         *(
             f"profile.toml: the repository '{repo}' is listed twice"
             for repo in repeated(profile.repos)
@@ -173,7 +221,21 @@ def problems(profile: Profile, texts: dict[str, Texts]) -> list[str]:
             f"profile.toml: the technology '{item}' is in two areas of the stack"
             for item in repeated(item for area in profile.stack for item in area.items)
         ),
+        *(
+            f"profile.toml: the button '{link}' is listed twice"
+            for link in repeated(button.link for button in profile.buttons)
+        ),
+        *(
+            f"profile.toml: the button '{button.link}' has no address in [links]"
+            for button in profile.buttons
+            if button.link != CV and button.link not in profile.links
+        ),
     ]
+
+
+def problems(profile: Profile, texts: dict[str, Texts]) -> list[str]:
+    """What profile.toml and the languages disagree on; empty when they agree."""
+    found: list[str] = profile_problems(profile=profile)
     expected: dict[str, frozenset[str]] = profile.expected()
     reference: Texts = texts[DEFAULT.code]
     for code, tables in texts.items():
@@ -192,6 +254,14 @@ def problems(profile: Profile, texts: dict[str, Texts]) -> list[str]:
                 f"{name}: [{table}] has an entry '{key}' profile.toml does not list"
                 for key in sorted(set(entries) - keys)
             )
+        for table, fields in SHAPED.items():
+            for key, entry in tables.get(table, {}).items():
+                given: set[str] = set(entry) if isinstance(entry, dict) else set()
+                if given != fields:
+                    found.append(
+                        f"{name}: [{table}] '{key}' must give"
+                        f" {' and '.join(sorted(fields))}"
+                    )
         for table in LINKED:
             for key, sentence in tables.get(table, {}).items():
                 names: frozenset[str] = fields_of(sentence=sentence)

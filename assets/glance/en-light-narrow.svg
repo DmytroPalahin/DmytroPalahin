@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260" role="img">
+<title>3 years: as Data Engineer / MLOps at Société Générale Assurances. 500+ GB: of SAS datasets moved to AWS S3 by a pipeline I automated. 30+: data scientists and analysts use the VS Code extensions I built. 10: public projects with tests, documentation and CI.</title>
+<g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif">
+<defs>
+<radialGradient id="tile-0-glow-0"><stop offset="0" stop-color="#b9d0ff"/><stop offset="1" stop-color="#b9d0ff" stop-opacity="0"/></radialGradient>
+<clipPath id="tile-0"><rect x="0" y="0" width="174" height="124" rx="18"/></clipPath>
+</defs>
+<rect x="0" y="0" width="174" height="124" rx="18" fill="#f5f5f7"/>
+<g clip-path="url(#tile-0)">
+<circle cx="174" cy="144" r="130" fill="url(#tile-0-glow-0)" opacity="0.39"/>
+</g>
+<text x="16" y="46" font-size="27" font-weight="600" text-anchor="start" textLength="87.2"><tspan fill="#1d1d1f">3 years</tspan></text>
+<text x="16" y="70" font-size="12.5" font-weight="400" text-anchor="start" textLength="103.9"><tspan fill="#6e6e73">as Data Engineer /</tspan></text>
+<text x="16" y="87" font-size="12.5" font-weight="400" text-anchor="start" textLength="102.8"><tspan fill="#6e6e73">MLOps at Société</tspan></text>
+<text x="16" y="104" font-size="12.5" font-weight="400" text-anchor="start" textLength="123.1"><tspan fill="#6e6e73">Générale Assurances</tspan></text>
+<defs>
+<radialGradient id="tile-1-glow-0"><stop offset="0" stop-color="#b9d0ff"/><stop offset="1" stop-color="#b9d0ff" stop-opacity="0"/></radialGradient>
+<clipPath id="tile-1"><rect x="186" y="0" width="174" height="124" rx="18"/></clipPath>
+</defs>
+<rect x="186" y="0" width="174" height="124" rx="18" fill="#f5f5f7"/>
+<g clip-path="url(#tile-1)">
+<circle cx="360" cy="144" r="130" fill="url(#tile-1-glow-0)" opacity="0.39"/>
+</g>
+<text x="202" y="46" font-size="27" font-weight="600" text-anchor="start" textLength="111.1"><tspan fill="#1d1d1f">500+ GB</tspan></text>
+<text x="202" y="70" font-size="12.5" font-weight="400" text-anchor="start" textLength="134.7"><tspan fill="#6e6e73">of SAS datasets moved</tspan></text>
+<text x="202" y="87" font-size="12.5" font-weight="400" text-anchor="start" textLength="137.6"><tspan fill="#6e6e73">to AWS S3 by a pipeline</tspan></text>
+<text x="202" y="104" font-size="12.5" font-weight="400" text-anchor="start" textLength="68.7"><tspan fill="#6e6e73">I automated</tspan></text>
+<defs>
+<radialGradient id="tile-2-glow-0"><stop offset="0" stop-color="#b9d0ff"/><stop offset="1" stop-color="#b9d0ff" stop-opacity="0"/></radialGradient>
+<clipPath id="tile-2"><rect x="0" y="136" width="174" height="124" rx="18"/></clipPath>
+</defs>
+<rect x="0" y="136" width="174" height="124" rx="18" fill="#f5f5f7"/>
+<g clip-path="url(#tile-2)">
+<circle cx="174" cy="280" r="130" fill="url(#tile-2-glow-0)" opacity="0.39"/>
+</g>
+<text x="16" y="182" font-size="27" font-weight="600" text-anchor="start" textLength="51.5"><tspan fill="#1d1d1f">30+</tspan></text>
+<text x="16" y="206" font-size="12.5" font-weight="400" text-anchor="start" textLength="108.2"><tspan fill="#6e6e73">data scientists and</tspan></text>
+<text x="16" y="223" font-size="12.5" font-weight="400" text-anchor="start" textLength="112.7"><tspan fill="#6e6e73">analysts use the VS</tspan></text>
+<text x="16" y="240" font-size="12.5" font-weight="400" text-anchor="start" textLength="130.5"><tspan fill="#6e6e73">Code extensions I built</tspan></text>
+<defs>
+<radialGradient id="tile-3-glow-0"><stop offset="0" stop-color="#b9d0ff"/><stop offset="1" stop-color="#b9d0ff" stop-opacity="0"/></radialGradient>
+<clipPath id="tile-3"><rect x="186" y="136" width="174" height="124" rx="18"/></clipPath>
+</defs>
+<rect x="186" y="136" width="174" height="124" rx="18" fill="#f5f5f7"/>
+<g clip-path="url(#tile-3)">
+<circle cx="360" cy="280" r="130" fill="url(#tile-3-glow-0)" opacity="0.39"/>
+</g>
+<text x="202" y="182" font-size="27" font-weight="600" text-anchor="start" textLength="30"><tspan fill="#1d1d1f">10</tspan></text>
+<text x="202" y="206" font-size="12.5" font-weight="400" text-anchor="start" textLength="112.2"><tspan fill="#6e6e73">public projects with</tspan></text>
+<text x="202" y="223" font-size="12.5" font-weight="400" text-anchor="start" textLength="121.9"><tspan fill="#6e6e73">tests, documentation</tspan></text>
+<text x="202" y="240" font-size="12.5" font-weight="400" text-anchor="start" textLength="37.1"><tspan fill="#6e6e73">and CI</tspan></text>
+</g>
+</svg>

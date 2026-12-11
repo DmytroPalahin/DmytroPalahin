@@ -1,8 +1,10 @@
 """The Markdown of a README, written from the content of the profile.
 
-The page has no badge and no colour of its own: a picture at the top, then text.
-GitHub keeps only a few HTML elements of a README, and no style: <picture> chooses
-the picture, <sub> writes the small lines, and the rest is plain Markdown.
+The page opens as a poster does: who I am in a picture, the buttons, one sentence.
+Then the figures, the stack, the projects in a table, the experience and the way I
+work. GitHub keeps only a few HTML elements of a README, and no style: every shape
+of the page is a picture of `assets/`, chosen with <picture> for the theme and the
+width of the reader; the tables and the small labels are the ones of GitHub.
 """
 
 from __future__ import annotations
@@ -10,13 +12,14 @@ from __future__ import annotations
 import html
 from typing import TYPE_CHECKING, Any
 
-from tools import ROOT, hero
+from tools import ROOT, buttons, glance, hero, stack
+from tools.draw import LAYOUTS, THEMES, path_of
 from tools.languages import LANGUAGES
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from tools.content import Profile, Project, Texts
+    from tools.content import Button, Group, Profile, Project, Texts
     from tools.languages import Language
 
 SEPARATOR = " · "
@@ -31,76 +34,180 @@ SOURCES: tuple[tuple[str, str, str], ...] = (
     (NARROW, "light", "narrow"),
     (DARK, "dark", "wide"),
 )
+# the columns of the table of the projects: its name, then what it is
+COLUMNS: tuple[str, ...] = ("project", "about")
+# the service that draws the badge of a workflow with one label for every project:
+# the badge of GitHub itself writes the name of the workflow, which differs
+SHIELDS = "https://img.shields.io"
+# the workflow a pull request of this repository must pass
+CHECKS = "ci.yml"
 
 
-def small(line: str) -> str:
-    return f"<sub>{line}</sub>"
+def address(kind: str, name: str, theme: str, layout: str = LAYOUTS[0]) -> str:
+    """A picture, as a README names it: from the root of the repository."""
+    return path_of(kind, name, theme, layout).relative_to(ROOT).as_posix()
 
 
-def picture(language: Language, alt: str) -> str:
-    """The picture of the top, in the theme and at the width of the reader."""
+def picture(kind: str, language: Language, alt: str) -> str:
+    """A picture of the page, in the theme and at the width of the reader.
 
-    def address(theme: str, layout: str) -> str:
-        return hero.path_of(language, theme, layout).relative_to(ROOT).as_posix()
-
+    It is written in a paragraph: GitHub leaves room under a paragraph, and none
+    under a picture that stands alone.
+    """
     image: str = (
-        f'  <img src="{address(hero.THEMES[0], hero.LAYOUTS[0])}" width="100%"'
+        f'  <img src="{address(kind, language.code, THEMES[0])}" width="100%"'
         f' alt="{html.escape(alt)}">'
     )
     return "\n".join(
         [
+            "<p>",
             "<picture>",
             *(
-                f'  <source media="{media}" srcset="{address(theme, layout)}">'
+                f'  <source media="{media}"'
+                f' srcset="{address(kind, language.code, theme, layout)}">'
                 for media, theme, layout in SOURCES
             ),
             image,
             "</picture>",
+            "</p>",
         ]
+    )
+
+
+def button(entry: Button, language: Language, profile: Profile) -> str:
+    """A button: a link around its picture, in the theme of the reader."""
+    return (
+        f'<a href="{profile.button_url(entry, language)}"><picture>'
+        f'<source media="{DARK}"'
+        f' srcset="{address(buttons.KIND, entry.link, THEMES[1])}">'
+        f'<img src="{address(buttons.KIND, entry.link, THEMES[0])}"'
+        f' height="{buttons.HEIGHT}" alt="{html.escape(entry.label)}">'
+        "</picture></a>"
     )
 
 
 def switcher(current: Language) -> str:
     """The line of languages: the one of the page in bold, a link to every other."""
     names: list[str] = [
-        f"<b>{language.name}</b>"
+        f"**{language.name}**"
         if language == current
-        else f'<a href="{language.readme.name}">{language.name}</a>'
+        else f"[{language.name}]({language.readme.name})"
         for language in LANGUAGES
     ]
-    return f'<p align="center">{small(SEPARATOR.join(names))}</p>'
+    return SEPARATOR.join(names)
 
 
-def with_stack(sentence: str, stack: Iterable[str]) -> str:
-    """An item of a list: its sentence, then its technologies on a small line."""
-    return f"- {sentence}<br>{small(SEPARATOR.join(stack))}"
-
-
-def project_item(project: Project, profile: Profile, texts: Texts) -> str:
-    link: str = f"**[{project.repo}]({profile.repo_url(project.repo)})**"
-    return with_stack(
-        sentence=f"{link} — {texts['projects'][project.repo]}", stack=project.stack
+def top(language: Language, profile: Profile, texts: Texts) -> list[str]:
+    """The top of the page, in its middle: the languages, the picture, the buttons
+    and one sentence."""
+    row: str = "\n".join(
+        button(entry=entry, language=language, profile=profile)
+        for entry in profile.buttons
     )
+    return [
+        '<div align="center">',
+        switcher(current=language),
+        picture(
+            kind=hero.KIND,
+            language=language,
+            alt=hero.label_of(profile=profile, entries=texts["hero"]),
+        ),
+        f"<p>\n{row}\n</p>",
+        texts["text"]["intro"],
+        "</div>",
+    ]
+
+
+def at_a_glance(language: Language, profile: Profile, texts: Texts) -> list[str]:
+    """The figures as a picture, then a table of two columns: a name, what it holds."""
+    rows: list[str] = [
+        f'<tr><th align="left">{texts["glance"][key]["label"]}</th>'
+        f"<td>{texts['glance'][key]['value']}</td></tr>"
+        for key in profile.glance
+    ]
+    return [
+        f"## {texts['headings']['glance']}",
+        picture(
+            kind=glance.KIND,
+            language=language,
+            alt=glance.label_of(profile=profile, entries=texts["highlights"]),
+        ),
+        "\n".join(["<table>", *rows, "</table>"]),
+    ]
+
+
+def technologies(language: Language, profile: Profile, texts: Texts) -> list[str]:
+    return [
+        f"## {texts['headings']['stack']}",
+        picture(
+            kind=stack.KIND,
+            language=language,
+            alt=stack.label_of(profile=profile, entries=texts["stack"]),
+        ),
+    ]
+
+
+def chips(names: Iterable[str]) -> str:
+    """Technologies as the small labels of GitHub, one per name. A name of two
+    words stays on one line."""
+    return " ".join(
+        f"<code>{html.escape(name).replace(' ', '&nbsp;')}</code>" for name in names
+    )
+
+
+def checks_badge(repo: str, workflow: str, profile: Profile) -> str:
+    """The state of the checks of a repository on its main branch, as a badge that
+    opens the runs of its workflow."""
+    state: str = (
+        f"{SHIELDS}/github/actions/workflow/status/{profile.github}/{repo}/{workflow}"
+        "?branch=main&label=CI&logo=githubactions&logoColor=white"
+    )
+    return (
+        f'<a href="{profile.checks_url(repo=repo, workflow=workflow)}">'
+        f'<img src="{html.escape(state)}" alt="CI: {repo}"></a>'
+    )
+
+
+def project_row(project: Project, profile: Profile, texts: Texts) -> str:
+    """A project: its name and the state of its checks, then what it is, with its
+    stack under the sentence. Two columns leave the sentence its room on a phone."""
+    badge: str = checks_badge(
+        repo=project.repo, workflow=project.checks, profile=profile
+    )
+    name: str = (
+        f'<a href="{profile.repo_url(project.repo)}"><b>{project.repo}</b></a>'
+        f"<br>{badge}"
+    )
+    about: str = f"{texts['projects'][project.repo]}<br>{chips(project.stack)}"
+    return f"<tr><td>{name}</td><td>{about}</td></tr>"
+
+
+def group_rows(group: Group, profile: Profile, texts: Texts) -> list[str]:
+    return [
+        f'<tr><td colspan="{len(COLUMNS)}"><b>{texts["groups"][group.key]}</b></td></tr>',
+        *(
+            project_row(project=project, profile=profile, texts=texts)
+            for project in group.projects
+        ),
+    ]
 
 
 def projects(profile: Profile, texts: Texts) -> list[str]:
-    blocks: list[str] = [f"## {texts['headings']['projects']}"]
+    header: str = "".join(
+        f'<th align="left">{texts["table"][column]}</th>' for column in COLUMNS
+    )
+    rows: list[str] = [f"<tr>{header}</tr>"]
     for group in profile.groups:
-        blocks.append(f"### {texts['groups'][group.key]}")
-        blocks.append(
-            "\n".join(
-                project_item(project=project, profile=profile, texts=texts)
-                for project in group.projects
-            )
-        )
-    blocks.append(f"### {texts['headings']['more']}")
-    blocks.append(
+        rows.extend(group_rows(group=group, profile=profile, texts=texts))
+    return [
+        f"## {texts['headings']['projects']}",
+        "\n".join(["<table>", *rows, "</table>"]),
+        f"### {texts['headings']['more']}",
         "\n".join(
             f"- [{repo}]({profile.repo_url(repo)}) — {texts['more'][repo]}"
             for repo in profile.more
-        )
-    )
-    return blocks
+        ),
+    ]
 
 
 def experience(profile: Profile, texts: Texts) -> list[str]:
@@ -110,25 +217,11 @@ def experience(profile: Profile, texts: Texts) -> list[str]:
         f"## {texts['headings']['experience']}",
         entries["role"],
         "\n".join(
-            with_stack(sentence=entries[mission.key], stack=mission.stack)
+            f"- {entries[mission.key]}<br>{chips(mission.stack)}"
             for mission in profile.missions
         ),
-        f"**{entries['education_label']}** — {entries['education']}",
         f"**{entries['publication_label']}** — {publication}",
     ]
-
-
-def stack(profile: Profile, texts: Texts) -> list[str]:
-    labels: dict[str, Any] = texts["stack"]
-    rows: list[str] = [
-        f"| {labels['area']} | {labels['technologies']} |",
-        "| --- | --- |",
-        *(
-            f"| {labels[area.key]} | {SEPARATOR.join(area.items)} |"
-            for area in profile.stack
-        ),
-    ]
-    return [f"## {texts['headings']['stack']}", "\n".join(rows)]
 
 
 def practices(profile: Profile, texts: Texts) -> list[str]:
@@ -142,27 +235,27 @@ def practices(profile: Profile, texts: Texts) -> list[str]:
     ]
 
 
-def contact(language: Language, profile: Profile, texts: Texts) -> list[str]:
-    labels: dict[str, Any] = texts["contact"]
-    links: list[str] = [
-        f"[{labels['email']}](mailto:{profile.links['email']})",
-        f"[{labels['linkedin']}]({profile.links['linkedin']})",
-        f"[{labels['telegram']}]({profile.links['telegram']})",
-        f"[{labels['cv']}]({profile.cv_url(language)})",
+def footer(profile: Profile, texts: Texts) -> list[str]:
+    """The last lines, small and in the middle: how the page is made, and the
+    state of its own checks."""
+    return [
+        "---",
+        '<div align="center">',
+        f"<sub>{texts['text']['footer'].format_map(profile.evidence)}</sub>",
+        checks_badge(repo=profile.github, workflow=CHECKS, profile=profile),
+        "</div>",
     ]
-    return [f"## {texts['headings']['contact']}", SEPARATOR.join(links)]
 
 
 def render(language: Language, profile: Profile, texts: Texts) -> str:
     """The README of a language, from its sentences."""
     blocks: list[str] = [
-        picture(language=language, alt=texts["hero"]["alt"]),
-        switcher(current=language),
-        texts["text"]["intro"],
+        *top(language=language, profile=profile, texts=texts),
+        *at_a_glance(language=language, profile=profile, texts=texts),
+        *technologies(language=language, profile=profile, texts=texts),
         *projects(profile=profile, texts=texts),
         *experience(profile=profile, texts=texts),
-        *stack(profile=profile, texts=texts),
         *practices(profile=profile, texts=texts),
-        *contact(language=language, profile=profile, texts=texts),
+        *footer(profile=profile, texts=texts),
     ]
     return "\n\n".join(blocks) + "\n"

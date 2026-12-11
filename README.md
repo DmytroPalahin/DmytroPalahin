@@ -1,37 +1,75 @@
+<div align="center">
+
+**English** · [Français](README.fr.md) · [Русский](README.ru.md) · [Українська](README.ua.md)
+
+<p>
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/hero/en-dark-narrow.svg">
   <source media="(max-width: 640px)" srcset="assets/hero/en-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero/en-dark.svg">
-  <img src="assets/hero/en-light.svg" width="100%" alt="Data Engineer and MLOps in Paris. Data pipelines, developer tooling and ML systems. Three years at Société Générale Assurances; engineering degree from Sup Galilée, 2026.">
+  <img src="assets/hero/en-light.svg" width="100%" alt="Dmytro Palahin. Data Engineer, AI Engineer, Analytics. Open to opportunities, Paris. Sup Galilée engineer; 3-year apprenticeship at Société Générale Assurances. Python, SQL, AWS S3, Azure, Airflow, dbt, Git, Docker, Kubernetes, MLOps, LLMs, RAG, AI Agents.">
 </picture>
+</p>
 
-<p align="center"><sub><b>English</b> · <a href="README.fr.md">Français</a> · <a href="README.ru.md">Русский</a> · <a href="README.ua.md">Українська</a></sub></p>
+<p>
+<a href="https://github.com/DmytroPalahin/cv-latex/raw/main/src/en/cv-dmytro-palahin-en.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/cv-dark.svg"><img src="assets/buttons/cv-light.svg" height="40" alt="CV · PDF"></picture></a>
+<a href="https://www.linkedin.com/in/dmytro-palahin/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/linkedin-dark.svg"><img src="assets/buttons/linkedin-light.svg" height="40" alt="LinkedIn"></picture></a>
+<a href="mailto:dmytro.palahin@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/email-dark.svg"><img src="assets/buttons/email-light.svg" height="40" alt="Email"></picture></a>
+<a href="https://t.me/dmitry_plhn"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/telegram-dark.svg"><img src="assets/buttons/telegram-light.svg" height="40" alt="Telegram"></picture></a>
+</p>
 
-I care about systems that are tested, reproducible and documented: the repositories below are built that way. My background is in applied mathematics, probability, statistics and optimisation, and I am interested in quantitative research, systematic trading and market data. I work in English, French, Ukrainian and Russian.
+From data migration to tooling for data teams, the same standard: rigorous validation, technical autonomy and attention to business needs.
+
+</div>
+
+## At a glance
+
+<p>
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/glance/en-dark-narrow.svg">
+  <source media="(max-width: 640px)" srcset="assets/glance/en-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/glance/en-dark.svg">
+  <img src="assets/glance/en-light.svg" width="100%" alt="3 years: as Data Engineer / MLOps at Société Générale Assurances. 500+ GB: of SAS datasets moved to AWS S3 by a pipeline I automated. 30+: data scientists and analysts use the VS Code extensions I built. 10: public projects with tests, documentation and CI.">
+</picture>
+</p>
+
+<table>
+<tr><th align="left">Focus</th><td>Data pipelines and migrations · AI agents and LLM tooling · analytics and data quality</td></tr>
+<tr><th align="left">Education</th><td>Diplôme d’ingénieur in Computer Science (Master’s level), Sup Galilée, 2023–2026 · Integrated preparatory programme, Université Sorbonne Paris Nord, 2021–2023</td></tr>
+<tr><th align="left">Languages</th><td>English C1 · French C1 · Ukrainian native · Russian bilingual</td></tr>
+<tr><th align="left">Interests</th><td>Applied mathematics and optimisation · quantitative research · systematic trading and market data</td></tr>
+</table>
+
+## Stack
+
+<p>
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/stack/en-dark-narrow.svg">
+  <source media="(max-width: 640px)" srcset="assets/stack/en-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack/en-dark.svg">
+  <img src="assets/stack/en-light.svg" width="100%" alt="Languages: Python, SQL, TypeScript, JavaScript, Java, C, C++, Bash, Julia, Haskell, MATLAB, LaTeX, Pine Script. Data engineering: Apache Spark, PySpark, Apache Airflow, Kedro, dbt, Kafka, Polars, DuckDB, pandas, NumPy, SAS, ETL / ELT. AI and machine learning: LLMs, RAG, AI Agents, LangChain, LangGraph, MCP, GitHub Copilot, NLP, scikit-learn, LightGBM, XGBoost, TensorFlow, Keras, PyTorch, MLflow. Cloud and databases: AWS S3, Azure, Azure OpenAI, BigQuery, PostgreSQL, MySQL, Oracle, NoSQL. Platform and delivery: Docker, Kubernetes, FastAPI, Linux, Git, GitHub Actions, Jenkins, CI/CD. Quality and tooling: uv, Ruff, ty, pytest, pre-commit, zizmor, Make, CMake. Analytics: Apache Superset, Tableau, Plotly, Matplotlib, seaborn, Jupyter.">
+</picture>
+</p>
 
 ## Projects
 
-### Data engineering and machine learning
-
-- **[phishing-email-detection-system](https://github.com/DmytroPalahin/phishing-email-detection-system)** — PhishGuard: explainable phishing email detection built for production. It parses raw MIME, HTML and voicemail, scores each message with a calibrated TF-IDF and LightGBM ensemble, and explains every verdict.<br><sub>Python · scikit-learn · LightGBM · Whisper · FastAPI · Docker · Kubernetes</sub>
-- **[fx-rates-airflow](https://github.com/DmytroPalahin/fx-rates-airflow)** — Daily FX rates from the ECB and the National Bank of Ukraine, orchestrated with Apache Airflow 3: an S3 raw layer, a Postgres warehouse, data quality checks and anomaly alerts.<br><sub>Python · Apache Airflow 3 · PostgreSQL · S3 · Docker Compose</sub>
-
-### Tooling and documentation as code
-
-- **[git-cheat-sheet](https://github.com/DmytroPalahin/git-cheat-sheet)** — A modern Git reference, from the first commit to history surgery, in four languages. One Markdown source builds the website and the print-ready PDFs.<br><sub>Markdown · Python · GitHub Actions · GitHub Pages</sub>
-- **[cv-latex](https://github.com/DmytroPalahin/cv-latex)** — My CV in LaTeX, in English and French, built and checked by GitHub Actions: one page, text extraction verified with six PDF parsers, links tested every week.<br><sub>LaTeX · Python · GitHub Actions</sub>
-- **[apprenticeship-report](https://github.com/DmytroPalahin/apprenticeship-report)** — Apprenticeship report 2023–2026 in French and English: 19 missions in data engineering and MLOps at Société Générale Assurances. One structure, two editions, diagrams as code.<br><sub>LuaLaTeX · KOMA-Script · TikZ · Python · GitHub Actions</sub>
-
-### Algorithms and systems programming
-
-- **[aco-tsp](https://github.com/DmytroPalahin/aco-tsp)** — Ant colony optimisation for the travelling salesman problem: a tested C11 library and a command-line tool.<br><sub>C11 · CMake</sub>
-- **[battleship](https://github.com/DmytroPalahin/battleship)** — Battleship in C11 and GTK 3: MVC architecture, a dependency-free game engine and three AI levels whose strength is measured.<br><sub>C11 · GTK 3 · CMake · sanitizers</sub>
-- **[cellular-automata](https://github.com/DmytroPalahin/cellular-automata)** — Cellula: a cellular automaton engine for grids of any dimension, with a rule language, XML definitions and a Swing viewer.<br><sub>Java 21 · Maven · Swing</sub>
-- **[leet-code](https://github.com/DmytroPalahin/leet-code)** — LeetCode solutions in Python, organised by topic: one file per problem, with the statement, the solution and its unit tests.<br><sub>Python · pytest · Ruff · uv</sub>
-
-### Markets
-
-- **[sessions-indicator](https://github.com/DmytroPalahin/sessions-indicator)** — A TradingView indicator for trading sessions: ICT killzones, session and previous-day highs and lows, opening range, initial balance and a dashboard, with automatic DST.<br><sub>Pine Script v6 · Python</sub>
+<table>
+<tr><th align="left">Project</th><th align="left">What it is</th></tr>
+<tr><td colspan="2"><b>Data engineering and machine learning</b></td></tr>
+<tr><td><a href="https://github.com/DmytroPalahin/phishing-email-detection-system"><b>phishing-email-detection-system</b></a><br><a href="https://github.com/DmytroPalahin/phishing-email-detection-system/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/DmytroPalahin/phishing-email-detection-system/ci.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white" alt="CI: phishing-email-detection-system"></a></td><td>PhishGuard: explainable phishing email detection built for production. It parses raw MIME, HTML and voicemail, scores each message with a calibrated TF-IDF and LightGBM ensemble, and explains every verdict.<br><code>Python</code> <code>scikit-learn</code> <code>LightGBM</code> <code>Whisper</code> <code>FastAPI</code> <code>Docker</code> <code>Kubernetes</code></td></tr>
+<tr><td><a href="https://github.com/DmytroPalahin/fx-rates-airflow"><b>fx-rates-airflow</b></a><br><a href="https://github.com/DmytroPalahin/fx-rates-airflow/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/DmytroPalahin/fx-rates-airflow/ci.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white" alt="CI: fx-rates-airflow"></a></td><td>Daily FX rates from the ECB and the National Bank of Ukraine, orchestrated with Apache Airflow 3: an S3 raw layer, a Postgres warehouse, data quality checks and anomaly alerts.<br><code>Python</code> <code>Apache&nbsp;Airflow&nbsp;3</code> <code>PostgreSQL</code> <code>S3</code> <code>Docker&nbsp;Compose</code></td></tr>
+<tr><td colspan="2"><b>Tooling and documentation as code</b></td></tr>
+<tr><td><a href="https://github.com/DmytroPalahin/git-cheat-sheet"><b>git-cheat-sheet</b></a><br><a href="https://github.com/DmytroPalahin/git-cheat-sheet/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/DmytroPalahin/git-cheat-sheet/ci.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white" alt="CI: git-cheat-sheet"></a></td><td>A modern Git reference, from the first commit to history surgery, in four languages. One Markdown source builds the website and the print-ready PDFs.<br><code>Markdown</code> <code>Python</code> <code>GitHub&nbsp;Actions</code> <code>GitHub&nbsp;Pages</code></td></tr>
+<tr><td><a href="https://github.com/DmytroPalahin/cv-latex"><b>cv-latex</b></a><br><a href="https://github.com/DmytroPalahin/cv-latex/actions/workflows/latex.yml"><img src="https://img.shields.io/github/actions/workflow/status/DmytroPalahin/cv-latex/latex.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white" alt="CI: cv-latex"></a></td><td>My CV in LaTeX, in English and French, built and checked by GitHub Actions: one page, text extraction verified with six PDF parsers, links tested every week.<br><code>LaTeX</code> <code>Python</code> <code>GitHub&nbsp;Actions</code></td></tr>
+<tr><td><a href="https://github.com/DmytroPalahin/apprenticeship-report"><b>apprenticeship-report</b></a><br><a href="https://github.com/DmytroPalahin/apprenticeship-report/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/DmytroPalahin/apprenticeship-report/ci.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white" alt="CI: apprenticeship-report"></a></td><td>Apprenticeship report 2023–2026 in French and English: 19 missions in data engineering and MLOps at Société Générale Assurances. One structure, two editions, diagrams as code.<br><code>LuaLaTeX</code> <code>KOMA-Script</code> <code>TikZ</code> <code>Python</code> <code>GitHub&nbsp;Actions</code></td></tr>
+<tr><td colspan="2"><b>Algorithms and systems programming</b></td></tr>
+<tr><td><a href="https://github.com/DmytroPalahin/aco-tsp"><b>aco-tsp</b></a><br><a href="https://github.com/DmytroPalahin/aco-tsp/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/DmytroPalahin/aco-tsp/ci.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white" alt="CI: aco-tsp"></a></td><td>Ant colony optimisation for the travelling salesman problem: a tested C11 library and a command-line tool.<br><code>C11</code> <code>CMake</code></td></tr>
+<tr><td><a href="https://github.com/DmytroPalahin/battleship"><b>battleship</b></a><br><a href="https://github.com/DmytroPalahin/battleship/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/DmytroPalahin/battleship/ci.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white" alt="CI: battleship"></a></td><td>Battleship in C11 and GTK 3: MVC architecture, a dependency-free game engine and three AI levels whose strength is measured.<br><code>C11</code> <code>GTK&nbsp;3</code> <code>CMake</code> <code>sanitizers</code></td></tr>
+<tr><td><a href="https://github.com/DmytroPalahin/cellular-automata"><b>cellular-automata</b></a><br><a href="https://github.com/DmytroPalahin/cellular-automata/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/DmytroPalahin/cellular-automata/ci.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white" alt="CI: cellular-automata"></a></td><td>Cellula: a cellular automaton engine for grids of any dimension, with a rule language, XML definitions and a Swing viewer.<br><code>Java&nbsp;21</code> <code>Maven</code> <code>Swing</code></td></tr>
+<tr><td><a href="https://github.com/DmytroPalahin/leet-code"><b>leet-code</b></a><br><a href="https://github.com/DmytroPalahin/leet-code/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/DmytroPalahin/leet-code/ci.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white" alt="CI: leet-code"></a></td><td>LeetCode solutions in Python, organised by topic: one file per problem, with the statement, the solution and its unit tests.<br><code>Python</code> <code>pytest</code> <code>Ruff</code> <code>uv</code></td></tr>
+<tr><td colspan="2"><b>Markets</b></td></tr>
+<tr><td><a href="https://github.com/DmytroPalahin/sessions-indicator"><b>sessions-indicator</b></a><br><a href="https://github.com/DmytroPalahin/sessions-indicator/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/DmytroPalahin/sessions-indicator/ci.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white" alt="CI: sessions-indicator"></a></td><td>A TradingView indicator for trading sessions: ICT killzones, session and previous-day highs and lows, opening range, initial balance and a dashboard, with automatic DST.<br><code>Pine&nbsp;Script&nbsp;v6</code> <code>Python</code></td></tr>
+</table>
 
 ### More repositories
 
@@ -46,29 +84,16 @@ I care about systems that are tested, reproducible and documented: the repositor
 - [web-petits-trains](https://github.com/DmytroPalahin/web-petits-trains) — a train simulator in the browser, in JavaScript
 - [portfolio-classic](https://github.com/DmytroPalahin/portfolio-classic) — a multilingual portfolio website in PHP and XSLT
 
-## Experience and education
+## Experience
 
-**Data Engineer / MLOps, work-study** · Société Générale Assurances, La Défense · 09/2023 – 08/2026
+**Data Engineer / MLOps, apprenticeship** · Société Générale Assurances, La Défense · 09/2023 – 08/2026
 
-- **Automated SAS → Python migration** built on GitHub Copilot: prompt engineering, reusable Skills and persistent context, validated by a two-tier test suite.<br><sub>Python · Polars · DuckDB · AWS S3</sub>
-- **Migration pipeline moving 500+ GB of SAS datasets to AWS S3**, designed and automated, which opened them to the data teams.<br><sub>Python · fsspec · smbfs · Bash</sub>
-- **3 VS Code extensions** built and shipped for the internal data platform used by 30+ data scientists and analysts; maintained 35+ extensions and `code-server` for 40+ users.<br><sub>TypeScript · Python · Linux</sub>
-- **Monitoring dashboard tracking 10+ operational KPIs** for the Zaion callbot, and an analysis of one year of production data that identified the main error causes and led to 3 recommendations.<br><sub>Apache Superset · PostgreSQL · pandas</sub>
-
-**Education** — Engineering degree in Computer Science, Sup Galilée, 2023–2026 · Preparatory programme for engineering studies, Université Sorbonne Paris Nord, 2021–2023
+- **Automated SAS → Python migration** built on GitHub Copilot: prompt engineering, reusable Skills and persistent context, validated by a two-tier test suite.<br><code>Python</code> <code>Polars</code> <code>DuckDB</code> <code>pytest</code> <code>GitHub&nbsp;Copilot</code> <code>AWS&nbsp;S3</code>
+- **Migration pipeline moving 500+ GB of SAS datasets to AWS S3**, designed and automated, which opened them to the data teams.<br><code>Python</code> <code>boto3</code> <code>fsspec</code> <code>smbprotocol</code> <code>Bash</code>
+- **3 VS Code extensions** built and shipped for the internal data platform used by 30+ data scientists and analysts; maintained 35+ extensions and `code-server` for 40+ users.<br><code>TypeScript</code> <code>Python</code> <code>JupyterHub</code> <code>Linux</code>
+- **Monitoring dashboard tracking 10+ operational KPIs** for the Zaion callbot, and an analysis of one year of production data that identified the main error causes and led to 3 recommendations.<br><code>Apache&nbsp;Superset</code> <code>PostgreSQL</code> <code>pandas</code> <code>scikit-learn</code>
 
 **Publication** — Impulse noise filtering method for video images, *Informatics and Mathematical Methods in Simulation*, Vol. 11 (2021), No. 4 ([repository](https://github.com/DmytroPalahin/Filtering_Images))
-
-## Stack
-
-| Area | Technologies |
-| --- | --- |
-| Languages | Python · SQL · C · C++ · TypeScript · JavaScript · Java · Julia · Haskell · Bash · MATLAB · LaTeX · Pine Script |
-| Data engineering | Apache Spark · PySpark · Apache Airflow · dbt · Kafka · Polars · DuckDB · pandas · NumPy · PostgreSQL · MySQL · BigQuery · Oracle · AWS S3 |
-| Machine learning | scikit-learn · LightGBM · XGBoost · TensorFlow · Keras · MLflow |
-| Platform and delivery | AWS · Docker · Kubernetes · FastAPI · Linux · GitHub Actions · Jenkins |
-| Quality and tooling | uv · Ruff · ty · pytest · pre-commit · zizmor · Make · CMake · Git · GitHub Copilot |
-| Analysis and visualisation | Apache Superset · Plotly · Matplotlib · seaborn · Jupyter |
 
 ## How I work
 
@@ -80,6 +105,12 @@ My recent repositories follow one standard; git-cheat-sheet shows it in full:
 - **Checks before review.** Ruff, ty and pytest run as [pre-commit hooks](https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/.pre-commit-config.yaml) and again in CI, behind a single required check.
 - **Decisions written down.** An [architecture document](https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/docs/ARCHITECTURE.md), a [changelog](https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/CHANGELOG.md) and Conventional Commits.
 
-## Contact
+---
 
-[Email](mailto:dmytro.palahin@gmail.com) · [LinkedIn](https://www.linkedin.com/in/dmytro-palahin/) · [Telegram](https://t.me/dmitry_plhn) · [CV (PDF)](https://github.com/DmytroPalahin/cv-latex/raw/main/src/en/cv-dmytro-palahin-en.pdf)
+<div align="center">
+
+<sub>This page is written from data files by tested code: [how it is built](docs/ARCHITECTURE.md).</sub>
+
+<a href="https://github.com/DmytroPalahin/DmytroPalahin/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/DmytroPalahin/DmytroPalahin/ci.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white" alt="CI: DmytroPalahin"></a>
+
+</div>

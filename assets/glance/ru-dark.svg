@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 169" width="880" height="169" role="img">
+<title>3 года: Data Engineer / MLOps в Société Générale Assurances. 500+ ГБ: SAS-датасетов перенёс в AWS S3 пайплайн, который я автоматизировал. 30+: дата-сайентистов и аналитиков работают с моими расширениями для VS Code. 10: публичных проектов с тестами, документацией и CI.</title>
+<g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif">
+<defs>
+<radialGradient id="tile-0-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
+<clipPath id="tile-0"><rect x="0" y="0" width="208" height="169" rx="22"/></clipPath>
+</defs>
+<rect x="0" y="0" width="208" height="169" rx="22" fill="#000000"/>
+<g clip-path="url(#tile-0)">
+<circle cx="208" cy="189" r="150" fill="url(#tile-0-glow-0)" opacity="0.29"/>
+</g>
+<text x="22" y="58" font-size="34" font-weight="600" text-anchor="start" textLength="100.5"><tspan fill="#f5f5f7">3 года</tspan></text>
+<text x="22" y="86" font-size="13.5" font-weight="400" text-anchor="start" textLength="152.8"><tspan fill="#98989d">Data Engineer / MLOps в</tspan></text>
+<text x="22" y="105" font-size="13.5" font-weight="400" text-anchor="start" textLength="105.9"><tspan fill="#98989d">Société Générale</tspan></text>
+<text x="22" y="124" font-size="13.5" font-weight="400" text-anchor="start" textLength="73.1"><tspan fill="#98989d">Assurances</tspan></text>
+<defs>
+<radialGradient id="tile-1-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
+<clipPath id="tile-1"><rect x="224" y="0" width="208" height="169" rx="22"/></clipPath>
+</defs>
+<rect x="224" y="0" width="208" height="169" rx="22" fill="#000000"/>
+<g clip-path="url(#tile-1)">
+<circle cx="432" cy="189" r="150" fill="url(#tile-1-glow-0)" opacity="0.29"/>
+</g>
+<text x="246" y="58" font-size="34" font-weight="600" text-anchor="start" textLength="132.4"><tspan fill="#f5f5f7">500+ ГБ</tspan></text>
+<text x="246" y="86" font-size="13.5" font-weight="400" text-anchor="start" textLength="158.7"><tspan fill="#98989d">SAS-датасетов перенёс</tspan></text>
+<text x="246" y="105" font-size="13.5" font-weight="400" text-anchor="start" textLength="131.8"><tspan fill="#98989d">в AWS S3 пайплайн,</tspan></text>
+<text x="246" y="124" font-size="13.5" font-weight="400" text-anchor="start" textLength="66.3"><tspan fill="#98989d">который я</tspan></text>
+<text x="246" y="143" font-size="13.5" font-weight="400" text-anchor="start" textLength="116.6"><tspan fill="#98989d">автоматизировал</tspan></text>
+<defs>
+<radialGradient id="tile-2-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
+<clipPath id="tile-2"><rect x="448" y="0" width="208" height="169" rx="22"/></clipPath>
+</defs>
+<rect x="448" y="0" width="208" height="169" rx="22" fill="#000000"/>
+<g clip-path="url(#tile-2)">
+<circle cx="656" cy="189" r="150" fill="url(#tile-2-glow-0)" opacity="0.29"/>
+</g>
+<text x="470" y="58" font-size="34" font-weight="600" text-anchor="start" textLength="64.2"><tspan fill="#f5f5f7">30+</tspan></text>
+<text x="470" y="86" font-size="13.5" font-weight="400" text-anchor="start" textLength="131"><tspan fill="#98989d">дата-сайентистов и</tspan></text>
+<text x="470" y="105" font-size="13.5" font-weight="400" text-anchor="start" textLength="154"><tspan fill="#98989d">аналитиков работают с</tspan></text>
+<text x="470" y="124" font-size="13.5" font-weight="400" text-anchor="start" textLength="147.6"><tspan fill="#98989d">моими расширениями</tspan></text>
+<text x="470" y="143" font-size="13.5" font-weight="400" text-anchor="start" textLength="81.7"><tspan fill="#98989d">для VS Code</tspan></text>
+<defs>
+<radialGradient id="tile-3-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
+<clipPath id="tile-3"><rect x="672" y="0" width="208" height="169" rx="22"/></clipPath>
+</defs>
+<rect x="672" y="0" width="208" height="169" rx="22" fill="#000000"/>
+<g clip-path="url(#tile-3)">
+<circle cx="880" cy="189" r="150" fill="url(#tile-3-glow-0)" opacity="0.29"/>
+</g>
+<text x="694" y="58" font-size="34" font-weight="600" text-anchor="start" textLength="37.4"><tspan fill="#f5f5f7">10</tspan></text>
+<text x="694" y="86" font-size="13.5" font-weight="400" text-anchor="start" textLength="146.8"><tspan fill="#98989d">публичных проектов с</tspan></text>
+<text x="694" y="105" font-size="13.5" font-weight="400" text-anchor="start" textLength="57.8"><tspan fill="#98989d">тестами,</tspan></text>
+<text x="694" y="124" font-size="13.5" font-weight="400" text-anchor="start" textLength="131.2"><tspan fill="#98989d">документацией и CI</tspan></text>
+</g>
+</svg>

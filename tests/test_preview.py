@@ -4,9 +4,11 @@ import re
 
 import pytest
 
-from tools import ROOT, hero, preview, readme
+from tools import ROOT, preview, readme
+from tools.content import load_profile
+from tools.draw import LAYOUTS, THEMES, path_of
 from tools.languages import LANGUAGES, by_code
-from tools.preview import chosen, holds, main, page_of, render
+from tools.preview import chosen, embedded, holds, main, page_of, render
 
 PICTURE: str = """<picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="a/dark-narrow.svg">
@@ -62,21 +64,43 @@ def test_a_picture_without_image_is_refused() -> None:
         chosen(picture="<picture></picture>", theme="light", layout="wide")
 
 
-def test_a_page_holds_the_four_pictures_of_its_language(page: str) -> None:
+def test_a_picture_keeps_what_the_readme_says_of_it() -> None:
+    # the same <picture>, with the names of four pictures of the repository
+    tags: str = embedded(picture=PICTURE.replace("a/", "assets/hero/fr-"))
+    assert tags.count('<img class="shot ') == len(THEMES) * len(LAYOUTS)
+    assert tags.count(' width="100%" alt="A picture">') == len(THEMES) * len(LAYOUTS)
+
+
+def test_a_page_holds_every_picture_of_its_readme(page: str) -> None:
     assert "<picture>" not in page
-    assert page.count('<img class="hero ') == len(hero.THEMES) * len(hero.LAYOUTS)
-    for theme in hero.THEMES:
-        for layout in hero.LAYOUTS:
-            file: Path = hero.path_of(by_code(code="fr"), theme, layout)
-            data: str = base64.b64encode(file.read_bytes()).decode("ascii")
+    pictures: int = 3 + len(load_profile().buttons)
+    assert page.count('<img class="shot ') == pictures * len(THEMES) * len(LAYOUTS)
+    for kind in ("hero", "glance", "stack"):
+        for theme in THEMES:
+            for layout in LAYOUTS:
+                file: Path = path_of(kind, "fr", theme, layout)
+                data: str = base64.b64encode(file.read_bytes()).decode("ascii")
+                assert (
+                    f'<img class="shot {theme} {layout}"'
+                    f' src="data:image/svg+xml;base64,{data}" width="100%" alt="'
+                ) in page
+
+
+def test_a_button_has_one_picture_per_theme_at_every_width(page: str) -> None:
+    for theme in THEMES:
+        file: Path = path_of("buttons", "email", theme)
+        data: str = base64.b64encode(file.read_bytes()).decode("ascii")
+        for layout in LAYOUTS:
             assert (
-                f'<img class="hero {theme} {layout}" alt="Data Engineer et MLOps'
+                f'<img class="shot {theme} {layout}"'
+                f' src="data:image/svg+xml;base64,{data}" height="40" alt="Email">'
             ) in page
-            assert f'src="data:image/svg+xml;base64,{data}">' in page
 
 
-def test_a_page_loads_nothing(page: str) -> None:
-    assert not re.search(r'\ssrc(?:set)?="(?!data:)', page)
+def test_a_page_loads_the_badges_and_nothing_else(page: str) -> None:
+    loaded: list[str] = re.findall(r'\ssrc(?:set)?="(?!data:)([^"]*)"', page)
+    assert loaded
+    assert all(address.startswith(f"{readme.SHIELDS}/") for address in loaded)
     for loader in ("<link", "@import", "url(", "<iframe"):
         assert loader not in page
 
@@ -97,7 +121,8 @@ def test_the_markdown_of_the_readme_is_rendered(page: str) -> None:
     assert '<html lang="fr" data-theme="light">' in page
     assert "<h2>Projets</h2>" in page
     assert "<table>" in page
-    assert "<sub>C11 · CMake</sub>" in page
+    assert "<code>C11</code> <code>CMake</code>" in page
+    assert "<strong>Français</strong>" in page
     assert "**" not in page
 
 

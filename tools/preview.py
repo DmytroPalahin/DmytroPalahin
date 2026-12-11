@@ -3,9 +3,10 @@
     python -m tools.preview    write dist/preview/<language>.html
 
 GitHub shows a README only once it is pushed. The preview shows it before: one page
-per language, in one file, with a button for the theme. A page chooses the picture
-of the top the way a browser reads <picture>: the first <source> whose condition
-holds, else the <img>; so a mistake in the order of the sources shows here.
+per language, in one file, with a button for the theme. A page chooses each picture
+the way a browser reads <picture>: the first <source> whose condition holds, else
+the <img>; so a mistake in the order of the sources shows here. The badges of the
+projects are the only pictures it loads from the network.
 
 The styles approximate the ones of github.com. They tell whether the page is
 readable and balanced, not where each pixel falls.
@@ -21,7 +22,8 @@ from typing import TYPE_CHECKING
 
 from markdown_it import MarkdownIt
 
-from tools import ROOT, hero, readme
+from tools import ROOT, readme
+from tools.draw import LAYOUTS, THEMES
 from tools.languages import LANGUAGES
 
 if TYPE_CHECKING:
@@ -34,9 +36,8 @@ PICTURE: re.Pattern[str] = re.compile(r"<picture>.*?</picture>", flags=re.DOTALL
 SOURCE: re.Pattern[str] = re.compile(
     r'<source media="(?P<media>[^"]*)" srcset="(?P<file>[^"]*)">'
 )
-IMAGE: re.Pattern[str] = re.compile(
-    r'<img src="(?P<file>[^"]*)"[^>]* alt="(?P<alt>[^"]*)">'
-)
+# the <img> of a <picture>: its file, then the attributes the page keeps
+IMAGE: re.Pattern[str] = re.compile(r'<img src="(?P<file>[^"]*)"(?P<rest>[^>]*)>')
 LINK: re.Pattern[str] = re.compile(r'href="(?P<readme>README(?:\.[a-z]{2})?\.md)"')
 # what a condition of a <source> asks of the reader: a theme, a layout, or None
 # for the one it does not ask about
@@ -112,15 +113,19 @@ body {
   padding: 6px 13px; border: 1px solid var(--line);
 }
 .markdown-body th { font-weight: 600; }
+.markdown-body hr {
+  height: .25em; margin: 24px 0; border: 0; background: var(--line);
+}
+.markdown-body img { max-width: 100%; vertical-align: middle; }
 .markdown-body tbody tr:nth-child(2n) { background: var(--row); }
-.hero { display: none; width: 100%; }
+.markdown-body img.shot { display: none; }
 @media (min-width: ${wide}px) {
-  :root[data-theme="light"] .hero.light.wide,
-  :root[data-theme="dark"] .hero.dark.wide { display: inline; }
+  :root[data-theme="light"] img.shot.light.wide,
+  :root[data-theme="dark"] img.shot.dark.wide { display: inline; }
 }
 @media (max-width: ${narrow}px) {
-  :root[data-theme="light"] .hero.light.narrow,
-  :root[data-theme="dark"] .hero.dark.narrow { display: inline; }
+  :root[data-theme="light"] img.shot.light.narrow,
+  :root[data-theme="dark"] img.shot.dark.narrow { display: inline; }
 }
 """)
 
@@ -182,31 +187,36 @@ def holds(media: str, theme: str, layout: str) -> bool:
     return True
 
 
-def chosen(picture: str, theme: str, layout: str) -> str:
-    """The file of a <picture> that a browser shows to this reader."""
-    for source in SOURCE.finditer(picture):
-        if holds(media=source["media"], theme=theme, layout=layout):
-            return source["file"]
+def image_of(picture: str) -> re.Match[str]:
+    """The <img> of a <picture>: what a reader without <source> is shown."""
     image: re.Match[str] | None = IMAGE.search(picture)
     if image is None:
         raise ValueError("a <picture> of the README has no <img>")
+    return image
+
+
+def chosen(picture: str, theme: str, layout: str) -> str:
+    """The file of a <picture> that a browser shows to this reader."""
+    image: re.Match[str] = image_of(picture=picture)
+    for source in SOURCE.finditer(picture):
+        if holds(media=source["media"], theme=theme, layout=layout):
+            return source["file"]
     return image["file"]
 
 
 def embedded(picture: str) -> str:
     """Every picture a <picture> can show, inside the page; the styles show one."""
-    image: re.Match[str] | None = IMAGE.search(picture)
-    alt: str = image["alt"] if image else ""
+    rest: str = image_of(picture=picture)["rest"]
     tags: list[str] = []
-    for theme in hero.THEMES:
-        for layout in hero.LAYOUTS:
+    for theme in THEMES:
+        for layout in LAYOUTS:
             file: Path = ROOT / chosen(picture=picture, theme=theme, layout=layout)
             data: str = base64.b64encode(file.read_bytes()).decode("ascii")
             tags.append(
-                f'<img class="hero {theme} {layout}" alt="{alt}"'
-                f' src="data:image/svg+xml;base64,{data}">'
+                f'<img class="shot {theme} {layout}"'
+                f' src="data:image/svg+xml;base64,{data}"{rest}>'
             )
-    return "\n".join(tags)
+    return "".join(tags)
 
 
 def render(language: Language) -> str:

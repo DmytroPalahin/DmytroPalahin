@@ -15,6 +15,10 @@ THEME  ?=
 # the repository on GitHub: github-settings, rulesets and rulesets-check talk to it
 REPO   ?= DmytroPalahin/DmytroPalahin
 
+# the topics of the repository on GitHub, set by `make github-settings`
+TOPICS := github-profile github-profile-readme profile-readme data-engineering ai-engineering mlops \
+	analytics python svg github-actions
+
 .PHONY: help setup build build-check preview lint commits test coverage check social links update clean \
 	github-settings rulesets rulesets-check
 
@@ -65,9 +69,11 @@ clean: ## Remove build outputs and caches
 
 github-settings: ## Apply the settings kept on GitHub only: description, topics, merge methods, security (needs gh)
 	gh repo edit $(REPO) \
-		--description "My GitHub profile: four READMEs and their pictures, built from one set of data files | English · Français · Русский · Українська" \
-		--add-topic github-profile,profile-readme,readme,python,uv,ruff,github-actions \
+		--description "Dmytro Palahin · Data Engineer · AI Engineer · Analytics | my GitHub profile in English · Français · Русский · Українська, drawn from data files by tested code" \
 		--enable-wiki=false --enable-projects=false
+	@# the topics are these ones and no other: what I do, then what the repository is made of
+	gh api --method PUT repos/$(REPO)/topics --silent \
+		$(foreach topic,$(TOPICS),-f "names[]=$(topic)")
 	@# a merge commit or a squash: GitHub cannot sign the commits of "Rebase and merge"
 	gh api --method PATCH repos/$(REPO) --silent \
 		-F allow_merge_commit=true -F allow_squash_merge=true -F allow_rebase_merge=false \
