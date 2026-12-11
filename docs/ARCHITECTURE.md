@@ -108,3 +108,50 @@ there, a file of sentences in `content/`, and a build.
 - A language has a code for the names of its files and a tag for HTML. They differ for Ukrainian: the
   files are named `ua`, the tag is `uk`.
 - Every README links the three others in a line under the picture.
+
+## 🚦 Quality gates
+
+| Gate | What it stops |
+| --- | --- |
+| `tools.content.problems` | a missing or an extra sentence, a repository listed twice, a proof without address |
+| `tools.hero.problems` | a line too long for its picture |
+| `make build-check` | a generated file that is not the one `content/` builds |
+| Ruff, ty | style, likely bugs, types; the rules are in `pyproject.toml` |
+| pytest | the tools; the links between the documents; the workflows, the ruleset and the hooks, read as files |
+| markdownlint, check-jsonschema, actionlint, zizmor | the Markdown, the workflows and their security |
+| commit-msg | a commit message that does not follow the convention |
+
+The tests read what no run checks: that every action is pinned to a commit, that the check the ruleset
+requires is a job of the workflow, that the tests start before a commit that changes a file they read.
+
+## 🚀 CI/CD
+
+| Workflow | Runs | Jobs |
+| --- | --- | --- |
+| [`ci.yml`](../.github/workflows/ci.yml) | on every pull request and on `main` | **Lint** (the hooks, the commit messages), **Test** (pytest with coverage), **Preview of the READMEs** (the build check, and the preview as an artifact), **CI** (one result for the run) |
+| [`links.yml`](../.github/workflows/links.yml) | on a pull request that changes Markdown, and every Monday | lychee on every link |
+
+There is no delivery step: merging into `main` is the publication. The ruleset of `main` requires the
+**CI** job, signed commits and a pull request; see
+[Branch rules](../CONTRIBUTING.md#-branch-rules).
+
+## 🧭 Design decisions
+
+- **Data in TOML, not in code.** The former generator held the sentences of four languages in one Python
+  dictionary. TOML is read by the standard library, a table per section keeps a translation next to its
+  key, and a change of the page no longer touches code.
+- **Facts apart from sentences.** `profile.toml` decides what is shown and in which order; a language
+  cannot add or drop a project. The check is then a comparison of keys.
+- **Text instead of badges.** A wall of badges takes the place of the content and depends on a service.
+  Technologies are written next to the project or the mission that used them, and once more in a table by
+  area.
+- **Every claim links its proof.** A practice of *How I work* names the file that shows it: the ruleset,
+  the hooks, the workflow.
+- **Every public repository, in two tiers.** The ones brought to the standard have a sentence and their
+  technologies; the others have a line. A private repository is never listed.
+- **Standard library for the build.** `python -m tools.build --check` runs with Python alone; only the
+  preview needs a package.
+- **A picture per width instead of one that scales.** Type that shrinks with the window is unreadable on
+  a phone; two layouts keep it at its size.
+- **An estimate instead of a browser in the build.** Measuring text needs a browser and its fonts; an
+  estimate on the wide side is enough to refuse a line, and keeps the build without dependency.
