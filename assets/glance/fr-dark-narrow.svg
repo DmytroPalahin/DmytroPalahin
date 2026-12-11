@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 294" width="360" height="294" role="img">
+<title>3 ans: Data Engineer / MLOps chez Société Générale Assurances. 500+ Go: de datasets SAS migrés vers AWS S3 par un pipeline que j’ai automatisé. 30+: Data Scientists et Analysts utilisent les extensions VS Code que j’ai développées. 10: projets publics avec tests, documentation et CI.</title>
+<g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif">
+<defs>
+<radialGradient id="tile-0-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
+<clipPath id="tile-0"><rect x="0" y="0" width="174" height="141" rx="18"/></clipPath>
+</defs>
+<rect x="0" y="0" width="174" height="141" rx="18" fill="#000000"/>
+<g clip-path="url(#tile-0)">
+<circle cx="174" cy="161" r="130" fill="url(#tile-0-glow-0)" opacity="0.29"/>
+</g>
+<text x="16" y="46" font-size="27" font-weight="600" text-anchor="start" textLength="64.9"><tspan fill="#f5f5f7">3 ans</tspan></text>
+<text x="16" y="70" font-size="12.5" font-weight="400" text-anchor="start" textLength="132.9"><tspan fill="#98989d">Data Engineer / MLOps</tspan></text>
+<text x="16" y="87" font-size="12.5" font-weight="400" text-anchor="start" textLength="129.3"><tspan fill="#98989d">chez Société Générale</tspan></text>
+<text x="16" y="104" font-size="12.5" font-weight="400" text-anchor="start" textLength="68.1"><tspan fill="#98989d">Assurances</tspan></text>
+<defs>
+<radialGradient id="tile-1-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
+<clipPath id="tile-1"><rect x="186" y="0" width="174" height="141" rx="18"/></clipPath>
+</defs>
+<rect x="186" y="0" width="174" height="141" rx="18" fill="#000000"/>
+<g clip-path="url(#tile-1)">
+<circle cx="360" cy="161" r="130" fill="url(#tile-1-glow-0)" opacity="0.29"/>
+</g>
+<text x="202" y="46" font-size="27" font-weight="600" text-anchor="start" textLength="109.1"><tspan fill="#f5f5f7">500+ Go</tspan></text>
+<text x="202" y="70" font-size="12.5" font-weight="400" text-anchor="start" textLength="137.5"><tspan fill="#98989d">de datasets SAS migrés</tspan></text>
+<text x="202" y="87" font-size="12.5" font-weight="400" text-anchor="start" textLength="114.8"><tspan fill="#98989d">vers AWS S3 par un</tspan></text>
+<text x="202" y="104" font-size="12.5" font-weight="400" text-anchor="start" textLength="88.5"><tspan fill="#98989d">pipeline que j’ai</tspan></text>
+<text x="202" y="121" font-size="12.5" font-weight="400" text-anchor="start" textLength="64.6"><tspan fill="#98989d">automatisé</tspan></text>
+<defs>
+<radialGradient id="tile-2-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
+<clipPath id="tile-2"><rect x="0" y="153" width="174" height="141" rx="18"/></clipPath>
+</defs>
+<rect x="0" y="153" width="174" height="141" rx="18" fill="#000000"/>
+<g clip-path="url(#tile-2)">
+<circle cx="174" cy="314" r="130" fill="url(#tile-2-glow-0)" opacity="0.29"/>
+</g>
+<text x="16" y="199" font-size="27" font-weight="600" text-anchor="start" textLength="51.5"><tspan fill="#f5f5f7">30+</tspan></text>
+<text x="16" y="223" font-size="12.5" font-weight="400" text-anchor="start" textLength="101"><tspan fill="#98989d">Data Scientists et</tspan></text>
+<text x="16" y="240" font-size="12.5" font-weight="400" text-anchor="start" textLength="117.3"><tspan fill="#98989d">Analysts utilisent les</tspan></text>
+<text x="16" y="257" font-size="12.5" font-weight="400" text-anchor="start" textLength="141"><tspan fill="#98989d">extensions VS Code que</tspan></text>
+<text x="16" y="274" font-size="12.5" font-weight="400" text-anchor="start" textLength="92.9"><tspan fill="#98989d">j’ai développées</tspan></text>
+<defs>
+<radialGradient id="tile-3-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
+<clipPath id="tile-3"><rect x="186" y="153" width="174" height="141" rx="18"/></clipPath>
+</defs>
+<rect x="186" y="153" width="174" height="141" rx="18" fill="#000000"/>
+<g clip-path="url(#tile-3)">
+<circle cx="360" cy="314" r="130" fill="url(#tile-3-glow-0)" opacity="0.29"/>
+</g>
+<text x="202" y="199" font-size="27" font-weight="600" text-anchor="start" textLength="30"><tspan fill="#f5f5f7">10</tspan></text>
+<text x="202" y="223" font-size="12.5" font-weight="400" text-anchor="start" textLength="114.8"><tspan fill="#98989d">projets publics avec</tspan></text>
+<text x="202" y="240" font-size="12.5" font-weight="400" text-anchor="start" textLength="136"><tspan fill="#98989d">tests, documentation et</tspan></text>
+<text x="202" y="257" font-size="12.5" font-weight="400" text-anchor="start" textLength="12.5"><tspan fill="#98989d">CI</tspan></text>
+</g>
+</svg>
