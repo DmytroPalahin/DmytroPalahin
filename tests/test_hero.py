@@ -1,227 +1,230 @@
-import re
+from dataclasses import replace
 from typing import Any
-from xml.etree import ElementTree as ET
 
 import pytest
 
-from tools.content import load_all_texts
-from tools.hero import (
-    LAYOUTS,
-    PALETTES,
-    SHAPES,
-    THEMES,
-    Layout,
-    Type,
-    lines_of,
-    path_of,
-    problems,
-    render,
-    width_of,
-)
-from tools.languages import LANGUAGES, by_code
-
-SVG = "{http://www.w3.org/2000/svg}"
-# what WCAG asks between a text and its background, level AA
-READABLE = 4.5
-HERO: dict[str, Any] = {
-    "eyebrow": "Role · City",
-    "headline": ["A title written", "on two lines."],
-    "headline_mobile": ["A title", "written on", "three lines."],
-    "subline": ["One fact.", "Another fact."],
-    "alt": "Role in City. A title written on two lines.",
-}
+from tests.pictures import SVG, boxes, parsed, spans, title, written
+from tools.content import Profile, Texts, load_all_texts, load_profile
+from tools.draw import LAYOUTS, PALETTES, THEMES
+from tools.hero import SHAPES, Plan, label_of, plan_of, problems, render, size_of
+from tools.languages import DEFAULT
 
 
-def parsed(svg: str) -> ET.Element:
-    # the picture is the one this repository has just built
-    return ET.fromstring(svg)  # noqa: S314
+@pytest.fixture(scope="module")
+def profile() -> Profile:
+    return load_profile()
 
 
-def written(svg: str) -> list[str]:
-    """The lines of a picture, from the top."""
-    return [node.text or "" for node in parsed(svg=svg).iter(f"{SVG}text")]
+@pytest.fixture(scope="module")
+def texts() -> dict[str, Texts]:
+    return load_all_texts()
 
 
-def luminance(colour: str) -> float:
-    """The relative luminance of a colour written #rrggbb, as WCAG defines it."""
-    parts: list[float] = [int(colour[at : at + 2], 16) / 255 for at in (1, 3, 5)]
-    red, green, blue = (
-        part / 12.92 if part <= 0.04045 else ((part + 0.055) / 1.055) ** 2.4
-        for part in parts
-    )
-    return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+@pytest.fixture(scope="module")
+def english(texts: dict[str, Texts]) -> dict[str, Any]:
+    return texts[DEFAULT.code]["hero"]
 
 
-def contrast(one: str, other: str) -> float:
-    light, dark = sorted((luminance(colour=one), luminance(colour=other)), reverse=True)
-    return (light + 0.05) / (dark + 0.05)
-
-
-@pytest.mark.parametrize("layout", LAYOUTS)
-@pytest.mark.parametrize("theme", THEMES)
-def test_a_picture_is_an_svg_of_the_width_of_its_layout(
-    theme: str, layout: str
+def test_the_lines_of_the_repository_fit_their_pictures(
+    profile: Profile, texts: dict[str, Texts]
 ) -> None:
-    root: ET.Element = parsed(svg=render(hero=HERO, theme=theme, layout=layout))
-    width: int = int(root.attrib["width"])
-    height: int = int(root.attrib["height"])
-    assert root.tag == f"{SVG}svg"
-    assert width == SHAPES[layout].width
-    assert root.attrib["viewBox"] == f"0 0 {width} {height}"
+    for code, tables in texts.items():
+        assert problems(code=code, profile=profile, entries=tables["hero"]) == []
 
 
 @pytest.mark.parametrize("layout", LAYOUTS)
-def test_the_background_covers_the_picture(layout: str) -> None:
-    root: ET.Element = parsed(svg=render(hero=HERO, theme="dark", layout=layout))
-    frame: ET.Element | None = root.find(f"{SVG}rect")
-    assert frame is not None
-    assert float(frame.attrib["width"]) == int(root.attrib["width"]) - 1
-    assert float(frame.attrib["height"]) == int(root.attrib["height"]) - 1
-    assert frame.attrib["fill"] == PALETTES["dark"].surface
-
-
-def test_the_wide_picture_writes_the_facts_on_one_line() -> None:
-    assert written(svg=render(hero=HERO, theme="light", layout="wide")) == [
-        "Role · City",
-        "A title written",
-        "on two lines.",
-        "One fact. Another fact.",
-    ]
-
-
-def test_the_narrow_picture_breaks_the_title_and_the_facts() -> None:
-    assert written(svg=render(hero=HERO, theme="light", layout="narrow")) == [
-        "Role · City",
-        "A title",
-        "written on",
-        "three lines.",
-        "One fact.",
-        "Another fact.",
-    ]
-
-
-def test_a_picture_grows_by_one_leading_for_each_line() -> None:
-    longer: dict[str, Any] = {
-        **HERO,
-        "headline_mobile": [*HERO["headline_mobile"], "And one more."],
-    }
-    heights: list[int] = [
-        int(
-            parsed(svg=render(hero=hero, theme="light", layout="narrow")).attrib[
-                "height"
-            ]
+@pytest.mark.parametrize("theme", THEMES)
+def test_a_picture_has_the_size_its_lines_give_it(
+    theme: str, layout: str, profile: Profile, texts: dict[str, Texts]
+) -> None:
+    for tables in texts.values():
+        svg: str = render(
+            profile=profile, entries=tables["hero"], theme=theme, layout=layout
         )
-        for hero in (HERO, longer)
-    ]
-    assert heights[1] - heights[0] == SHAPES["narrow"].title.leading
+        width, height = size_of(profile=profile, entries=tables["hero"], layout=layout)
+        assert width == SHAPES[layout].width
+        assert parsed(svg=svg).attrib["viewBox"] == f"0 0 {width} {height}"
 
 
-def test_the_lines_are_centred_and_go_down() -> None:
-    root: ET.Element = parsed(svg=render(hero=HERO, theme="light", layout="wide"))
-    lines: list[ET.Element] = list(root.iter(f"{SVG}text"))
-    heights: list[int] = [int(line.attrib["y"]) for line in lines]
-    assert {line.attrib["x"] for line in lines} == {str(SHAPES["wide"].width // 2)}
-    assert heights == sorted(set(heights))
-    assert heights[-1] < int(root.attrib["height"])
+def test_the_wide_picture_is_twice_as_wide_as_it_is_high(
+    profile: Profile, english: dict[str, Any]
+) -> None:
+    # the shape of a social preview: see tools.social
+    assert size_of(profile=profile, entries=english, layout="wide") == (880, 440)
 
 
-def test_the_text_is_escaped() -> None:
-    risky: dict[str, Any] = {
-        **HERO,
-        "eyebrow": "R&D <team>",
-        "alt": 'A "quoted" & <tagged> text',
-    }
-    svg: str = render(hero=risky, theme="light", layout="wide")
-    title: ET.Element | None = parsed(svg=svg).find(f"{SVG}title")
-    assert "R&amp;D &lt;team&gt;" in svg
-    assert written(svg=svg)[0] == "R&D <team>"
-    assert title is not None
-    assert title.text == risky["alt"]
+@pytest.mark.parametrize("layout", LAYOUTS)
+def test_a_picture_says_who_i_am_from_the_top(
+    layout: str, profile: Profile, texts: dict[str, Texts]
+) -> None:
+    for tables in texts.values():
+        entries: dict[str, Any] = tables["hero"]
+        plan: Plan = plan_of(profile=profile, entries=entries, layout=layout)
+        svg: str = render(
+            profile=profile, entries=entries, theme="light", layout=layout
+        )
+        assert written(svg=svg) == [
+            f"{entries['status']} · {entries['place']}",
+            profile.name,
+            " · ".join(profile.roles),
+            *profile.pills,
+            *plan.facts,
+        ]
+        assert " · ".join(plan.facts) == " · ".join(entries["facts"])
 
 
-@pytest.mark.parametrize("language", LANGUAGES, ids=lambda language: language.code)
-def test_a_picture_loads_nothing(language: Any) -> None:
-    hero: dict[str, Any] = load_all_texts()[language.code]["hero"]
-    for theme in THEMES:
-        for layout in LAYOUTS:
-            svg: str = render(hero=hero, theme=theme, layout=layout)
-            # the only address is the name of the format
-            assert svg.count("http") == 1
-            for loader in ("href", "url(", "@import", "<image", "<style", "<script"):
-                assert loader not in svg
+def test_the_facts_share_a_line_where_they_fit(
+    profile: Profile, english: dict[str, Any]
+) -> None:
+    wide: Plan = plan_of(profile=profile, entries=english, layout="wide")
+    narrow: Plan = plan_of(profile=profile, entries=english, layout="narrow")
+    assert wide.facts == (" · ".join(english["facts"]),)
+    assert narrow.facts == tuple(english["facts"])
 
 
-def test_the_two_themes_differ_by_their_colours_only() -> None:
-    light: str = render(hero=HERO, theme="light", layout="wide")
-    dark: str = render(hero=HERO, theme="dark", layout="wide")
-    assert light != dark
-    assert re.sub(r"#[0-9a-f]{6}", "#", light) == re.sub(r"#[0-9a-f]{6}", "#", dark)
+def test_the_capsules_are_spread_over_their_rows(
+    profile: Profile, english: dict[str, Any]
+) -> None:
+    wide: Plan = plan_of(profile=profile, entries=english, layout="wide")
+    narrow: Plan = plan_of(profile=profile, entries=english, layout="narrow")
+    assert len(narrow.rows) > len(wide.rows)
+    for plan in (wide, narrow):
+        assert tuple(word for row in plan.rows for word in row) == profile.pills
+        # no capsule is left alone on the last row
+        assert min(len(row) for row in plan.rows) > 1
+
+
+@pytest.mark.parametrize("layout", LAYOUTS)
+def test_everything_stays_inside_the_card(
+    layout: str, profile: Profile, texts: dict[str, Texts]
+) -> None:
+    margin: int = SHAPES[layout].margin
+    for code, tables in texts.items():
+        svg: str = render(
+            profile=profile, entries=tables["hero"], theme="dark", layout=layout
+        )
+        width, height = size_of(profile=profile, entries=tables["hero"], layout=layout)
+        for left, right in spans(svg=svg):
+            assert margin <= left, code
+            assert right <= width - margin, code
+        for left, top, right, bottom in boxes(svg=svg):
+            assert min(left, top) >= 0, code
+            assert right <= width, code
+            assert bottom <= height, code
 
 
 @pytest.mark.parametrize("theme", THEMES)
-def test_the_text_is_readable_on_its_background(theme: str) -> None:
-    palette = PALETTES[theme]
-    assert contrast(one=palette.ink, other=palette.surface) >= READABLE
-    assert contrast(one=palette.muted, other=palette.surface) >= READABLE
-
-
-def test_the_title_is_the_largest_line() -> None:
-    for shape in SHAPES.values():
-        assert shape.title.size > shape.facts.size > shape.eyebrow.size
-
-
-def test_a_wide_letter_takes_more_room_than_a_thin_one() -> None:
-    kind: Type = SHAPES["wide"].title
-    assert (
-        width_of(line="mmm", kind=kind)
-        > width_of(line="ddd", kind=kind)
-        > width_of(line="iii", kind=kind)
-    )
-    assert width_of(line="жжж", kind=kind) > width_of(line="ддд", kind=kind)
-    assert width_of(line="ддд", kind=kind) > width_of(line="ddd", kind=kind)
-    assert width_of(line="DDD", kind=kind) > width_of(line="ddd", kind=kind)
-    assert width_of(line="", kind=kind) == 0
-
-
-def test_open_spacing_adds_to_the_width_of_a_line() -> None:
-    shape: Layout = SHAPES["wide"]
-    tight: Type = Type(size=shape.eyebrow.size, leading=20, weight=500, spacing=0)
-    assert width_of(line="Role", kind=shape.eyebrow) == pytest.approx(
-        width_of(line="Role", kind=tight) + 4 * shape.eyebrow.spacing
-    )
-
-
-def test_the_pictures_of_the_repository_fit() -> None:
-    for code, texts in load_all_texts().items():
-        assert problems(code=code, hero=texts["hero"]) == []
-
-
-def test_a_line_too_long_for_its_picture_is_reported() -> None:
-    long: dict[str, Any] = {
-        **HERO,
-        "headline_mobile": ["A title that no phone shows on one line"],
+def test_a_picture_is_drawn_in_the_colours_of_its_theme(
+    theme: str, profile: Profile, english: dict[str, Any]
+) -> None:
+    svg: str = render(profile=profile, entries=english, theme=theme, layout="wide")
+    root = parsed(svg=svg)
+    background = root.find(f"{SVG}g/{SVG}rect")
+    assert background is not None
+    assert background.attrib["fill"] == PALETTES[theme].canvas
+    fills: dict[str | None, str] = {
+        span.text: span.attrib["fill"] for span in root.iter(f"{SVG}tspan")
     }
-    found: list[str] = problems(code="en", hero=long)
-    assert len(found) == 1
+    assert fills[profile.name] == PALETTES[theme].ink
+    assert fills[f" · {english['place']}"] == PALETTES[theme].muted
+    assert f'fill="{PALETTES[theme].live}"' in svg
+
+
+def test_the_title_says_every_word_of_the_picture(
+    profile: Profile, english: dict[str, Any]
+) -> None:
+    label: str = label_of(profile=profile, entries=english)
+    svg: str = render(profile=profile, entries=english, theme="light", layout="narrow")
+    assert title(svg=svg) == label
+    words: list[str] = [
+        profile.name,
+        *profile.roles,
+        *profile.pills,
+        english["status"],
+        english["place"],
+        *english["facts"],
+    ]
+    assert all(word in label for word in words)
+    assert label.endswith(".")
+
+
+def test_the_social_preview_is_the_wide_picture_without_its_corners(
+    profile: Profile, english: dict[str, Any]
+) -> None:
+    rounded: str = render(profile=profile, entries=english, theme="dark", layout="wide")
+    square: str = render(
+        profile=profile,
+        entries=english,
+        theme="dark",
+        layout="wide",
+        square=True,
+        shown_width=1280,
+    )
+    root = parsed(svg=square)
+    assert root.attrib["viewBox"] == parsed(svg=rounded).attrib["viewBox"]
+    assert (root.attrib["width"], root.attrib["height"]) == ("1280", "640")
+    assert written(svg=square) == written(svg=rounded)
+    assert f'rx="{SHAPES["wide"].radius}" fill="#000000"' in rounded
+    assert 'rx="0" fill="#000000"' in square
+
+
+def test_a_name_too_long_for_its_pictures_is_reported(
+    profile: Profile, english: dict[str, Any]
+) -> None:
+    long: Profile = replace(profile, name="Dmytro Oleksandrovych Palahin-Kovalenko")
+    found: list[str] = problems(code="en", profile=long, entries=english)
+    assert len(found) == len(LAYOUTS)
     assert found[0].startswith(
-        "en.toml: [hero] headline: 'A title that no phone shows on one line' needs"
+        "the name: 'Dmytro Oleksandrovych Palahin-Kovalenko' needs "
     )
-    assert found[0].endswith("the narrow picture has 320")
+    assert found[0].endswith(" pixels, the wide picture has 768")
+    assert found[1].endswith(" pixels, the narrow picture has 320")
 
 
-def test_the_narrow_layout_has_its_own_lines() -> None:
-    assert lines_of(hero=HERO, layout="wide") == (
-        HERO["headline"],
-        ["One fact. Another fact."],
+def test_a_line_of_a_language_too_long_is_reported_with_its_file(
+    profile: Profile, texts: dict[str, Texts]
+) -> None:
+    entries: dict[str, Any] = texts["ua"]["hero"] | {
+        "facts": [
+            texts["ua"]["hero"]["facts"][0],
+            "3 роки дуального навчання в Société Générale Assurances",
+        ]
+    }
+    reported: str = (
+        "ua.toml: [hero] facts: '3 роки дуального навчання в Société Générale"
+        " Assurances' needs 349 pixels, the narrow picture has 320"
     )
-    assert lines_of(hero=HERO, layout="narrow") == (
-        HERO["headline_mobile"],
-        HERO["subline"],
+    assert problems(code="ua", profile=profile, entries=entries) == [reported]
+
+
+def test_a_status_too_long_is_reported(
+    profile: Profile, english: dict[str, Any]
+) -> None:
+    entries: dict[str, Any] = english | {
+        "status": "Open to opportunities in data engineering and applied AI"
+    }
+    found: list[str] = problems(code="en", profile=profile, entries=entries)
+    assert found == [
+        line for line in found if line.startswith("en.toml: [hero] status and place: '")
+    ]
+    assert found[-1].endswith(" pixels, the narrow picture has 320")
+
+
+def test_roles_or_a_capsule_too_wide_are_reported(
+    profile: Profile, english: dict[str, Any]
+) -> None:
+    crowded: Profile = replace(
+        profile,
+        roles=(*profile.roles, "Machine Learning Engineer", "Platform Engineer"),
     )
+    found: list[str] = problems(code="en", profile=crowded, entries=english)
+    assert len(found) == len(LAYOUTS)
+    assert all(line.startswith("the roles: 'Data Engineer · ") for line in found)
 
-
-def test_the_name_of_a_picture_says_its_language_theme_and_layout() -> None:
-    french = by_code(code="fr")
-    assert path_of(french, "light", "wide").name == "fr-light.svg"
-    assert path_of(french, "dark", "wide").name == "fr-dark.svg"
-    assert path_of(french, "dark", "narrow").name == "fr-dark-narrow.svg"
+    capsule: str = "Everything a modern data platform runs on in production"
+    wordy: Profile = replace(profile, pills=(*profile.pills, capsule))
+    reported: str = (
+        f"the capsule: '{capsule}' needs {SHAPES['narrow'].pill.width_of(capsule)}"
+        " pixels, the narrow picture has 320"
+    )
+    assert problems(code="en", profile=wordy, entries=english) == [reported]
