@@ -9,7 +9,9 @@ repository: how the page is built, checked and protected.
 | --- | --- |
 | change the page | [Ground rules](#-ground-rules), [Changing the page](#-changing-the-page), [Issues and pull requests](#-issues-and-pull-requests) |
 | work on the tooling | [Development setup](#-development-setup), [Automation](#-automation), [Dependencies](#-dependencies) |
+| write a commit | [Commit messages](#-commit-messages) |
 | understand a refusal of GitHub | [Branch rules](#-branch-rules), [Security settings](#-security-settings) |
+| get out of an error | [Troubleshooting](#-troubleshooting) |
 
 ## 🧭 Ground rules
 
@@ -115,7 +117,7 @@ them on every file.
 | pytest | the tests, when a file they read changes |
 | zizmor | the security of the workflows and of `dependabot.yml` |
 | build | the READMEs and their pictures are the ones `content/` builds |
-| commit-msg | the message of the commit |
+| commit-msg | the [message of the commit](#-commit-messages) |
 
 Ruff, ty, pytest and zizmor run with the versions of `uv.lock`; the hooks of other repositories are
 pinned by `rev` in [`.pre-commit-config.yaml`](.pre-commit-config.yaml).
@@ -276,3 +278,61 @@ Every dependency is pinned, and [Dependabot](.github/dependabot.yml) proposes th
 - CI sets `UV_LOCKED=1`: uv installs exactly the versions of `uv.lock`, and fails when the file no longer
   matches `pyproject.toml` (`uv lock --check` says the same locally).
 - `make update` runs the two commands of the table.
+
+## 📝 Commit messages
+
+A commit subject is one emoji for the type of the change, then the type with its scope in brackets, then a
+short summary in English, in the imperative. The form is that of
+[Conventional Commits](https://www.conventionalcommits.org); the `commit-msg` hook checks it.
+
+```text
+🐛 fix(content): correct the dates of the work-study contract
+```
+
+| Emoji | Type | Use it for | Example |
+| :---: | --- | --- | --- |
+| ✨ | `feat` | a new project, section or language on the page; a new command or check | `✨ feat(content): add the fx-rates-airflow project` |
+| 🐛 | `fix` | a wrong fact, link or translation; a bug in a tool | `🐛 fix(fr): correct the name of the degree` |
+| ⚡ | `perf` | faster or lighter, same result | `⚡ perf(preview): read each picture once` |
+| ♻️ | `refactor` | restructured code, same output | `♻️ refactor(readme): split the sections into functions` |
+| ✅ | `test` | tests only | `✅ test(hero): cover a title on four lines` |
+| 📝 | `docs` | the documents of the project | `📝 docs(contributing): list the hooks` |
+| 🎨 | `style` | formatting, no change of meaning | `🎨 style(tools): wrap the comments at 88 columns` |
+| 👷 | `build`, `ci` | the `Makefile` and the dependencies; the workflows, the hooks and Dependabot | `👷 ci(workflows): upload the preview of the READMEs` |
+| 🔧 | `chore` | configuration and housekeeping | `🔧 chore(editorconfig): take the template` |
+| ⏪ | `revert` | a revert | `⏪ revert(content): restore the former title` |
+
+| Scope | What it covers |
+| --- | --- |
+| `content` | the facts of `content/profile.toml`, or the same change in the four languages |
+| `en`, `fr`, `ru`, `ua` | the sentences of one language |
+| `hero`, `readme`, `preview`, `social` | the pictures of the top, the Markdown of the READMEs, the local preview, the social preview |
+| `tools`, `tests` | the tools of `tools/`, or one of them by its name; the tests |
+| `contributing`, `architecture`, `security`, `conduct` | the documents of the project |
+| `make`, `pre-commit`, `deps`, `pyproject` | the `Makefile`, the hooks, `uv.lock` with the `dev` tools, the settings of `pyproject.toml` |
+| `git`, `editorconfig`, `markdownlint`, `lychee` | the `.gitignore` and `.gitattributes` of the repository; `.editorconfig`; the rules of markdownlint; the settings of lychee |
+| `workflows`, `dependabot`, `rulesets` | the workflows, or one of them by its name; `dependabot.yml`; the ruleset |
+| `github` | the issue forms, the template of a pull request, `CODEOWNERS` |
+
+- One topic per commit: several small commits rather than one large one. A change of `content/` goes with
+  the READMEs and the pictures it builds, in one commit.
+- One emoji per commit, the same emoji for the same type every time. A breaking change, such as a renamed
+  README that links point to, adds 💥 after the emoji and `!` after the type: `✨💥 feat(readme)!: …`.
+- The hook checks the type, the form and the length of the subject (100 characters at most), and that
+  the second line is empty. The emoji and the scope are not required by it: `fix: …` from a contributor
+  passes. The messages Git writes itself (`Merge …`, `Revert "…"`, `fixup! …`) pass too.
+- Published history is never rewritten to change a message.
+
+## 🩹 Troubleshooting
+
+| What happens | What to do |
+| --- | --- |
+| `make build-check` or CI says `out of date: README.md` | a README or a picture was edited by hand, or `content/` changed without a build: `make build`, then commit the files it wrote |
+| the build prints `error: fr.toml: [projects] has no entry '…'` | `profile.toml` lists something a language has no sentence for: add the entry to that language |
+| the build prints `… needs about 340 pixels, the narrow picture has 320` | a line of `[hero]` is too long for its picture: shorten it, or break the title on one more line |
+| a hook changed a file and stopped the commit | look at the change, `git add` it, commit again |
+| `uv` fails with `The lockfile … needs to be updated` | `pyproject.toml` changed without `uv.lock`: `uv lock`, then commit both |
+| the repository is in iCloud Drive, and the environment is slow or loses files | a folder whose name ends in `.nosync` is not synced: `uv venv .venv.nosync`, then `ln -s .venv.nosync .venv`; `.gitignore` lists both |
+| GitHub refuses a push to `main` | [the ruleset](#-branch-rules): push a branch and open a pull request |
+| a pull request cannot be merged: "Commits must have verified signatures" | [sign the commits](#signed-commits) of the branch |
+| the *Links* workflow no longer runs | GitHub pauses a scheduled workflow after 60 days without a commit: `gh workflow enable links.yml` |
