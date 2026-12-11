@@ -140,9 +140,11 @@ go.sum                linguist-generated=true
 *.min.css  -diff linguist-generated=true
 *.map      -diff linguist-generated=true
 
-# the pictures of the READMEs are written by `python -m tools.build` from
-# content/: a pull request shows the change of content/, not sixteen pictures
-assets/hero/*.svg  linguist-generated=true
+# the pictures of the READMEs and of the social preview are written by
+# `python -m tools.build` from content/: a pull request shows the change of
+# content/, not sixty pictures
+assets/**/*.svg       linguist-generated=true
+social-preview/*.svg  linguist-generated=true
 
 # ---- binary files ----
 # `binary` is `-text -diff -merge`: the bytes are never converted, `git diff`
