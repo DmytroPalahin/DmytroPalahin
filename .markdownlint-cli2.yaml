@@ -1,0 +1,26 @@
+# markdownlint rules: https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+config:
+  default: true
+  # A README is generated with one line per paragraph, and tables have long rows.
+  MD013: false
+  # The same subsection title may appear in different chapters.
+  MD024:
+    siblings_only: true
+  # GitHub keeps no style of a README: the picture of the top, the line of languages and
+  # the small lines are HTML.
+  MD033:
+    allowed_elements: [div, a, b, img, br, p, picture, source, sub, sup, kbd, details, summary]
+  # A README starts with its picture, not with a heading.
+  MD041: false
+  # Tables are aligned for readability in the source, not by a formatter.
+  MD060: false
+
+globs:
+  - "**/*.md"
+
+ignores:
+  - ".venv/**"
+  - ".venv.nosync/**"
+  - ".pytest_cache/**"
+  - "dist/**"
+  - "node_modules/**"

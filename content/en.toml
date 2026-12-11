@@ -1,0 +1,88 @@
+# English: the sentences of README.md and of the pictures assets/hero/en-*.svg.
+# The entries follow profile.toml; the other languages translate this file key by key.
+
+[hero]
+eyebrow = "Data Engineer · MLOps · Paris"
+# the lines of the title, as the wide picture and the narrow one break them
+headline = ["Data pipelines, developer tooling", "and ML systems."]
+headline_mobile = ["Data pipelines,", "developer tooling", "and ML systems."]
+# one line in the wide picture, two in the narrow one
+subline = ["Three years at Société Générale Assurances.", "Engineering degree, Sup Galilée, 2026."]
+# what a screen reader says in place of the picture
+alt = "Data Engineer and MLOps in Paris. Data pipelines, developer tooling and ML systems. Three years at Société Générale Assurances; engineering degree from Sup Galilée, 2026."
+
+[text]
+intro = "I care about systems that are tested, reproducible and documented: the repositories below are built that way. My background is in applied mathematics, probability, statistics and optimisation, and I am interested in quantitative research, systematic trading and market data. I work in English, French, Ukrainian and Russian."
+practices = "My recent repositories follow one standard; git-cheat-sheet shows it in full:"
+
+[headings]
+projects = "Projects"
+more = "More repositories"
+experience = "Experience and education"
+stack = "Stack"
+practices = "How I work"
+contact = "Contact"
+
+[groups]
+data = "Data engineering and machine learning"
+docs = "Tooling and documentation as code"
+algorithms = "Algorithms and systems programming"
+markets = "Markets"
+
+[projects]
+phishing-email-detection-system = "PhishGuard: explainable phishing email detection built for production. It parses raw MIME, HTML and voicemail, scores each message with a calibrated TF-IDF and LightGBM ensemble, and explains every verdict."
+fx-rates-airflow = "Daily FX rates from the ECB and the National Bank of Ukraine, orchestrated with Apache Airflow 3: an S3 raw layer, a Postgres warehouse, data quality checks and anomaly alerts."
+git-cheat-sheet = "A modern Git reference, from the first commit to history surgery, in four languages. One Markdown source builds the website and the print-ready PDFs."
+cv-latex = "My CV in LaTeX, in English and French, built and checked by GitHub Actions: one page, text extraction verified with six PDF parsers, links tested every week."
+apprenticeship-report = "Apprenticeship report 2023–2026 in French and English: 19 missions in data engineering and MLOps at Société Générale Assurances. One structure, two editions, diagrams as code."
+aco-tsp = "Ant colony optimisation for the travelling salesman problem: a tested C11 library and a command-line tool."
+battleship = "Battleship in C11 and GTK 3: MVC architecture, a dependency-free game engine and three AI levels whose strength is measured."
+cellular-automata = "Cellula: a cellular automaton engine for grids of any dimension, with a rule language, XML definitions and a Swing viewer."
+leet-code = "LeetCode solutions in Python, organised by topic: one file per problem, with the statement, the solution and its unit tests."
+sessions-indicator = "A TradingView indicator for trading sessions: ICT killzones, session and previous-day highs and lows, opening range, initial balance and a dashboard, with automatic DST."
+
+[more]
+uvkit = "scaffolding for Python projects with uv, Ruff and pytest, in preparation"
+logistics-center-placement = "facility location as a MILP solved with CPLEX, with greedy heuristics and stochastic descent"
+hsReact = "reaction systems and processes modelled in Haskell"
+Anomaly_Detection = "anomaly detection with partial data labelling, in Python"
+Reconnaisseur_de_Langue = "a perceptron for language identification, written from scratch in C"
+Filtering_Images = "impulse-noise filtering for video images: the 2021 paper and its demo pages"
+nosql-notes = "notes and exercises on NoSQL databases: Redis, MongoDB"
+Atlas = "a film discovery web app in Next.js and TypeScript, team project"
+web-petits-trains = "a train simulator in the browser, in JavaScript"
+portfolio-classic = "a multilingual portfolio website in PHP and XSLT"
+
+[experience]
+role = "**Data Engineer / MLOps, work-study** · Société Générale Assurances, La Défense · 09/2023 – 08/2026"
+sas-migration = "**Automated SAS → Python migration** built on GitHub Copilot: prompt engineering, reusable Skills and persistent context, validated by a two-tier test suite."
+s3-pipeline = "**Migration pipeline moving 500+ GB of SAS datasets to AWS S3**, designed and automated, which opened them to the data teams."
+vscode-extensions = "**3 VS Code extensions** built and shipped for the internal data platform used by 30+ data scientists and analysts; maintained 35+ extensions and `code-server` for 40+ users."
+callbot-monitoring = "**Monitoring dashboard tracking 10+ operational KPIs** for the Zaion callbot, and an analysis of one year of production data that identified the main error causes and led to 3 recommendations."
+education_label = "Education"
+education = "Engineering degree in Computer Science, Sup Galilée, 2023–2026 · Preparatory programme for engineering studies, Université Sorbonne Paris Nord, 2021–2023"
+publication_label = "Publication"
+publication = "Impulse noise filtering method for video images, *Informatics and Mathematical Methods in Simulation*, Vol. 11 (2021), No. 4 ([repository]({publication}))"
+
+[stack]
+area = "Area"
+technologies = "Technologies"
+languages = "Languages"
+data = "Data engineering"
+ml = "Machine learning"
+platform = "Platform and delivery"
+quality = "Quality and tooling"
+analysis = "Analysis and visualisation"
+
+[practices]
+protected-main = "**Protected `main`.** A change arrives through a pull request with signed commits and one required check; the rules are [kept as code]({rulesets}) and [tested]({rulesets_test})."
+supply-chain = "**Supply chain.** Every GitHub Action is pinned to a commit hash, workflow tokens are read-only by default, [zizmor and actionlint]({hooks}) audit the workflows, and a release carries a [build-provenance attestation]({attestation})."
+reproducible = "**Reproducible environments.** uv with a committed lockfile, and [CI that fails]({ci}) when the lockfile is out of date."
+quality-gates = "**Checks before review.** Ruff, ty and pytest run as [pre-commit hooks]({hooks}) and again in CI, behind a single required check."
+written-down = "**Decisions written down.** An [architecture document]({architecture}), a [changelog]({changelog}) and Conventional Commits."
+
+[contact]
+email = "Email"
+linkedin = "LinkedIn"
+telegram = "Telegram"
+cv = "CV (PDF)"

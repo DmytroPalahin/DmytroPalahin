@@ -1,0 +1,28 @@
+name: 📝 Content of the profile
+description: An error, an outdated fact, a broken link or a translation to improve on the page.
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      description: The README the problem is in.
+      multiple: true
+      options:
+        - English
+        - Français
+        - Русский
+        - Українська
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What the page says today, and what is wrong with it. Quote the sentence or give the link.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What the page should say. Leave it empty to report the problem only.

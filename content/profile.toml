@@ -1,0 +1,174 @@
+# The facts of the profile that do not depend on the language: the links, the repositories
+# that are shown and their order, the technologies of each one, the stack.
+#
+# The sentences are in en.toml, fr.toml, ru.toml and ua.toml: every key of this file has one
+# there. `python -m tools.build` writes the READMEs and the pictures of assets/hero/ from
+# these five files; tests/test_content.py checks that the four languages hold the same entries.
+
+github = "DmytroPalahin"
+# as the social preview writes it: GitHub shows the name next to a README, not in it
+name = "Dmytro Palahin"
+
+# The two lists below come before the first table: in TOML, a key written after a table
+# header belongs to that table.
+
+# ---- more repositories ----
+# Every other public repository, one line each. No private repository is listed. A
+# repository leaves this list for a group of projects once it has its checks and its
+# documentation.
+more = [
+    "uvkit",
+    "logistics-center-placement",
+    "hsReact",
+    "Anomaly_Detection",
+    "Reconnaisseur_de_Langue",
+    "Filtering_Images",
+    "nosql-notes",
+    "Atlas",
+    "web-petits-trains",
+    "portfolio-classic",
+]
+
+# ---- how I work ----
+# The practices, in the order of the page. A sentence names its proof with {name}: the
+# address of each name is in the last table of this file.
+practices = [
+    "protected-main",
+    "supply-chain",
+    "reproducible",
+    "quality-gates",
+    "written-down",
+]
+
+[links]
+email = "dmytro.palahin@gmail.com"
+linkedin = "https://www.linkedin.com/in/dmytro-palahin/"
+telegram = "https://t.me/dmitry_plhn"
+
+# The CV of cv-latex exists in English and in French: a language without its own PDF links
+# the English one.
+[cv]
+en = "https://github.com/DmytroPalahin/cv-latex/raw/main/src/en/cv-dmytro-palahin-en.pdf"
+fr = "https://github.com/DmytroPalahin/cv-latex/raw/main/src/fr/cv-dmytro-palahin-fr.pdf"
+
+# ---- projects ----
+# The repositories brought up to the standard, by group and in the order of the page.
+
+[[groups]]
+key = "data"
+
+[[groups.projects]]
+repo = "phishing-email-detection-system"
+stack = ["Python", "scikit-learn", "LightGBM", "Whisper", "FastAPI", "Docker", "Kubernetes"]
+
+[[groups.projects]]
+repo = "fx-rates-airflow"
+stack = ["Python", "Apache Airflow 3", "PostgreSQL", "S3", "Docker Compose"]
+
+[[groups]]
+key = "docs"
+
+[[groups.projects]]
+repo = "git-cheat-sheet"
+stack = ["Markdown", "Python", "GitHub Actions", "GitHub Pages"]
+
+[[groups.projects]]
+repo = "cv-latex"
+stack = ["LaTeX", "Python", "GitHub Actions"]
+
+[[groups.projects]]
+repo = "apprenticeship-report"
+stack = ["LuaLaTeX", "KOMA-Script", "TikZ", "Python", "GitHub Actions"]
+
+[[groups]]
+key = "algorithms"
+
+[[groups.projects]]
+repo = "aco-tsp"
+stack = ["C11", "CMake"]
+
+[[groups.projects]]
+repo = "battleship"
+stack = ["C11", "GTK 3", "CMake", "sanitizers"]
+
+[[groups.projects]]
+repo = "cellular-automata"
+stack = ["Java 21", "Maven", "Swing"]
+
+[[groups.projects]]
+repo = "leet-code"
+stack = ["Python", "pytest", "Ruff", "uv"]
+
+[[groups]]
+key = "markets"
+
+[[groups.projects]]
+repo = "sessions-indicator"
+stack = ["Pine Script v6", "Python"]
+
+# ---- experience ----
+# The missions of the work-study contract, with the technologies of each one.
+
+[[missions]]
+key = "sas-migration"
+stack = ["Python", "Polars", "DuckDB", "AWS S3"]
+
+[[missions]]
+key = "s3-pipeline"
+stack = ["Python", "fsspec", "smbfs", "Bash"]
+
+[[missions]]
+key = "vscode-extensions"
+stack = ["TypeScript", "Python", "Linux"]
+
+[[missions]]
+key = "callbot-monitoring"
+stack = ["Apache Superset", "PostgreSQL", "pandas"]
+
+# ---- stack ----
+# One row of the table per area. A technology is written once, in the area it serves most.
+
+[[stack]]
+key = "languages"
+items = [
+    "Python", "SQL", "C", "C++", "TypeScript", "JavaScript", "Java", "Julia", "Haskell",
+    "Bash", "MATLAB", "LaTeX", "Pine Script",
+]
+
+[[stack]]
+key = "data"
+items = [
+    "Apache Spark", "PySpark", "Apache Airflow", "dbt", "Kafka", "Polars", "DuckDB", "pandas",
+    "NumPy", "PostgreSQL", "MySQL", "BigQuery", "Oracle", "AWS S3",
+]
+
+[[stack]]
+key = "ml"
+items = ["scikit-learn", "LightGBM", "XGBoost", "TensorFlow", "Keras", "MLflow"]
+
+[[stack]]
+key = "platform"
+items = ["AWS", "Docker", "Kubernetes", "FastAPI", "Linux", "GitHub Actions", "Jenkins"]
+
+[[stack]]
+key = "quality"
+items = [
+    "uv", "Ruff", "ty", "pytest", "pre-commit", "zizmor", "Make", "CMake", "Git",
+    "GitHub Copilot",
+]
+
+[[stack]]
+key = "analysis"
+items = ["Apache Superset", "Plotly", "Matplotlib", "seaborn", "Jupyter"]
+
+# ---- evidence ----
+# The address behind each {name} of a sentence of the tables practices and experience.
+[evidence]
+rulesets = "https://github.com/DmytroPalahin/git-cheat-sheet/tree/main/.github/rulesets"
+rulesets_test = "https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/tests/test_rulesets.py"
+hooks = "https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/.pre-commit-config.yaml"
+attestation = "https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/SECURITY.md#verifying-a-release"
+ci = "https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/.github/workflows/ci.yml"
+architecture = "https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/docs/ARCHITECTURE.md"
+changelog = "https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/CHANGELOG.md"
+publication = "https://github.com/DmytroPalahin/Filtering_Images"

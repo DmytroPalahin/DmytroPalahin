@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 262" width="880" height="262" role="img">
+    <title>Data Engineer et MLOps à Paris. Pipelines de données, outillage développeur et systèmes ML. Trois ans chez Société Générale Assurances ; diplôme d’ingénieur de Sup Galilée, 2026.</title>
+    <rect x="0.5" y="0.5" width="879" height="261" rx="20" fill="#f5f5f7" stroke="#e8e8ed"/>
+    <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif" text-anchor="middle">
+        <text x="440" y="62" font-size="15" font-weight="500" letter-spacing="0.3" fill="#6e6e73">Data Engineer · MLOps · Paris</text>
+        <text x="440" y="120" font-size="40" font-weight="600" letter-spacing="-0.8" fill="#1d1d1f">Pipelines de données, outillage</text>
+        <text x="440" y="166" font-size="40" font-weight="600" letter-spacing="-0.8" fill="#1d1d1f">développeur et systèmes ML.</text>
+        <text x="440" y="210" font-size="17" font-weight="400" fill="#6e6e73">Trois ans chez Société Générale Assurances. Diplôme d’ingénieur, Sup Galilée, 2026.</text>
+    </g>
+</svg>

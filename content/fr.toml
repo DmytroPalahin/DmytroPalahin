@@ -1,0 +1,85 @@
+# Français : les phrases de README.fr.md et des images assets/hero/fr-*.svg.
+# Les entrées suivent profile.toml ; ce fichier traduit en.toml clé par clé.
+
+[hero]
+eyebrow = "Data Engineer · MLOps · Paris"
+headline = ["Pipelines de données, outillage", "développeur et systèmes ML."]
+headline_mobile = ["Pipelines de données,", "outillage développeur", "et systèmes ML."]
+subline = ["Trois ans chez Société Générale Assurances.", "Diplôme d’ingénieur, Sup Galilée, 2026."]
+alt = "Data Engineer et MLOps à Paris. Pipelines de données, outillage développeur et systèmes ML. Trois ans chez Société Générale Assurances ; diplôme d’ingénieur de Sup Galilée, 2026."
+
+[text]
+intro = "Je tiens à des systèmes testés, reproductibles et documentés : les dépôts ci-dessous sont construits ainsi. Ma formation porte sur les mathématiques appliquées, les probabilités, les statistiques et l’optimisation, et je m’intéresse à la recherche quantitative, au trading systématique et aux données de marché. Je travaille en français, anglais, ukrainien et russe."
+practices = "Mes dépôts récents suivent un même standard ; git-cheat-sheet le montre en entier :"
+
+[headings]
+projects = "Projets"
+more = "Autres dépôts"
+experience = "Expérience et formation"
+stack = "Stack"
+practices = "Ma façon de travailler"
+contact = "Contact"
+
+[groups]
+data = "Data engineering et machine learning"
+docs = "Outillage et documentation as code"
+algorithms = "Algorithmes et programmation système"
+markets = "Marchés"
+
+[projects]
+phishing-email-detection-system = "PhishGuard : détection explicable d’e-mails de phishing, conçue pour la production. Il analyse le MIME brut, le HTML et les messages vocaux, note chaque message avec un ensemble TF-IDF et LightGBM calibré, et explique chaque verdict."
+fx-rates-airflow = "Taux de change quotidiens de la BCE et de la Banque nationale d’Ukraine, orchestrés avec Apache Airflow 3 : couche brute sur S3, entrepôt Postgres, contrôles de qualité des données et alertes d’anomalies."
+git-cheat-sheet = "Une référence Git moderne, du premier commit à la réécriture d’historique, en quatre langues. Une seule source Markdown produit le site web et les PDF prêts à imprimer."
+cv-latex = "Mon CV en LaTeX, en anglais et en français, compilé et vérifié par GitHub Actions : une page, extraction du texte contrôlée avec six parseurs PDF, liens testés chaque semaine."
+apprenticeship-report = "Rapport d’alternance 2023–2026 en français et en anglais : 19 missions de data engineering et de MLOps chez Société Générale Assurances. Une structure, deux éditions, des schémas écrits en code."
+aco-tsp = "Optimisation par colonies de fourmis pour le problème du voyageur de commerce : une bibliothèque C11 testée et un outil en ligne de commande."
+battleship = "Bataille navale en C11 et GTK 3 : architecture MVC, moteur de jeu sans dépendance et trois niveaux d’IA dont la force est mesurée."
+cellular-automata = "Cellula : un moteur d’automates cellulaires pour des grilles de toute dimension, avec un langage de règles, des définitions XML et un visualiseur Swing."
+leet-code = "Solutions LeetCode en Python, classées par thème : un fichier par problème, avec l’énoncé, la solution et ses tests unitaires."
+sessions-indicator = "Un indicateur TradingView pour les sessions de trading : killzones ICT, plus hauts et plus bas de la session et de la veille, opening range, initial balance et tableau de bord, avec passage automatique à l’heure d’été."
+
+[more]
+uvkit = "génération de projets Python avec uv, Ruff et pytest, en préparation"
+logistics-center-placement = "localisation d’entrepôts modélisée en PLNE et résolue avec CPLEX, avec heuristiques gloutonnes et descente stochastique"
+hsReact = "systèmes et processus de réaction modélisés en Haskell"
+Anomaly_Detection = "détection d’anomalies par étiquetage partiel des données, en Python"
+Reconnaisseur_de_Langue = "un perceptron pour l’identification de langue, écrit de zéro en C"
+Filtering_Images = "filtrage du bruit impulsionnel dans les images vidéo : l’article de 2021 et ses pages de démonstration"
+nosql-notes = "notes et exercices sur les bases NoSQL : Redis, MongoDB"
+Atlas = "une application web de découverte de films en Next.js et TypeScript, projet d’équipe"
+web-petits-trains = "un simulateur de trains dans le navigateur, en JavaScript"
+portfolio-classic = "un site portfolio multilingue en PHP et XSLT"
+
+[experience]
+role = "**Data Engineer / MLOps, alternance** · Société Générale Assurances, La Défense · 09/2023 – 08/2026"
+sas-migration = "**Migration automatisée SAS → Python** basée sur GitHub Copilot : prompt engineering, Skills réutilisables et contexte persistant, validée par une suite de tests à deux niveaux."
+s3-pipeline = "**Pipeline de migration de 500+ Go de datasets SAS vers AWS S3**, conçu et automatisé, qui les a ouverts aux équipes Data."
+vscode-extensions = "**3 extensions VS Code** développées et déployées pour la plateforme Data interne utilisée par 30+ Data Scientists et Analysts ; maintenance de 35+ extensions et de `code-server` pour 40+ utilisateurs."
+callbot-monitoring = "**Dashboard de monitoring suivant 10+ KPI opérationnels** pour le callbot Zaion, et analyse d’un an de données de production qui a identifié les principales causes d’erreurs et abouti à 3 recommandations."
+education_label = "Formation"
+education = "Diplôme d’ingénieur en informatique, Sup Galilée, 2023–2026 · Classe préparatoire intégrée, Université Sorbonne Paris Nord, 2021–2023"
+publication_label = "Publication"
+publication = "Méthode de filtrage du bruit impulsionnel dans les images vidéo, *Informatics and Mathematical Methods in Simulation*, vol. 11 (2021), n° 4 ([dépôt]({publication}))"
+
+[stack]
+area = "Domaine"
+technologies = "Technologies"
+languages = "Langages"
+data = "Data engineering"
+ml = "Machine learning"
+platform = "Plateforme et déploiement"
+quality = "Qualité et outillage"
+analysis = "Analyse et visualisation"
+
+[practices]
+protected-main = "**`main` protégée.** Une modification passe par une pull request aux commits signés et par un seul contrôle obligatoire ; les règles sont [versionnées dans le dépôt]({rulesets}) et [testées]({rulesets_test})."
+supply-chain = "**Chaîne d’approvisionnement.** Chaque GitHub Action est épinglée à un hash de commit, les jetons des workflows sont en lecture seule par défaut, [zizmor et actionlint]({hooks}) auditent les workflows, et une release porte une [attestation de provenance]({attestation})."
+reproducible = "**Environnements reproductibles.** uv avec un fichier de verrouillage versionné, et une [CI qui échoue]({ci}) quand il n’est plus à jour."
+quality-gates = "**Contrôles avant la revue.** Ruff, ty et pytest s’exécutent en [hooks pre-commit]({hooks}) puis en CI, derrière un seul contrôle obligatoire."
+written-down = "**Décisions écrites.** Un [document d’architecture]({architecture}), un [changelog]({changelog}) et des Conventional Commits."
+
+[contact]
+email = "E-mail"
+linkedin = "LinkedIn"
+telegram = "Telegram"
+cv = "CV (PDF)"

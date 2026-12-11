@@ -1,0 +1,122 @@
+import base64
+from pathlib import Path
+import re
+
+import pytest
+
+from tools import ROOT, hero, preview, readme
+from tools.languages import LANGUAGES, by_code
+from tools.preview import chosen, holds, main, page_of, render
+
+PICTURE: str = """<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="a/dark-narrow.svg">
+  <source media="(max-width: 640px)" srcset="a/light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="a/dark.svg">
+  <img src="a/light.svg" width="100%" alt="A picture">
+</picture>"""
+
+
+@pytest.fixture(scope="module")
+def page() -> str:
+    """The page of the French README of the repository."""
+    return render(language=by_code(code="fr"))
+
+
+@pytest.mark.parametrize(
+    ("theme", "layout", "file"),
+    [
+        ("light", "wide", "a/light.svg"),
+        ("dark", "wide", "a/dark.svg"),
+        ("light", "narrow", "a/light-narrow.svg"),
+        ("dark", "narrow", "a/dark-narrow.svg"),
+    ],
+)
+def test_a_picture_is_chosen_as_a_browser_chooses_it(
+    theme: str, layout: str, file: str
+) -> None:
+    assert chosen(picture=PICTURE, theme=theme, layout=layout) == file
+
+
+def test_the_first_source_whose_condition_holds_wins() -> None:
+    # the mistake the order of the sources guards against: the dark, wide picture
+    # written first is shown on a phone too
+    lines: list[str] = PICTURE.splitlines()
+    swapped: str = "\n".join([lines[0], lines[3], lines[1], lines[2], *lines[4:]])
+    assert chosen(picture=swapped, theme="dark", layout="narrow") == "a/dark.svg"
+
+
+def test_the_readme_writes_the_conditions_the_preview_knows() -> None:
+    for media, theme, layout in readme.SOURCES:
+        assert holds(media=media, theme=theme, layout=layout)
+    assert not holds(media=readme.DARK, theme="light", layout="wide")
+    assert not holds(media=readme.NARROW, theme="light", layout="wide")
+
+
+def test_an_unknown_condition_is_refused() -> None:
+    with pytest.raises(ValueError, match="does not know the condition"):
+        holds(media="(min-width: 900px)", theme="light", layout="wide")
+
+
+def test_a_picture_without_image_is_refused() -> None:
+    with pytest.raises(ValueError, match="has no <img>"):
+        chosen(picture="<picture></picture>", theme="light", layout="wide")
+
+
+def test_a_page_holds_the_four_pictures_of_its_language(page: str) -> None:
+    assert "<picture>" not in page
+    assert page.count('<img class="hero ') == len(hero.THEMES) * len(hero.LAYOUTS)
+    for theme in hero.THEMES:
+        for layout in hero.LAYOUTS:
+            file: Path = hero.path_of(by_code(code="fr"), theme, layout)
+            data: str = base64.b64encode(file.read_bytes()).decode("ascii")
+            assert (
+                f'<img class="hero {theme} {layout}" alt="Data Engineer et MLOps'
+            ) in page
+            assert f'src="data:image/svg+xml;base64,{data}">' in page
+
+
+def test_a_page_loads_nothing(page: str) -> None:
+    assert not re.search(r'\ssrc(?:set)?="(?!data:)', page)
+    for loader in ("<link", "@import", "url(", "<iframe"):
+        assert loader not in page
+
+
+def test_the_languages_link_the_other_pages(page: str) -> None:
+    assert 'href="README' not in page
+    for language in LANGUAGES:
+        link: str = f'<a href="{language.code}.html" data-readme>{language.name}</a>'
+        assert (link in page) == (language.code != "fr")
+
+
+def test_the_narrow_picture_is_shown_at_the_width_the_readme_gives(page: str) -> None:
+    assert f"@media (max-width: {readme.NARROW_WIDTH}px)" in page
+    assert f"@media (min-width: {readme.NARROW_WIDTH + 1}px)" in page
+
+
+def test_the_markdown_of_the_readme_is_rendered(page: str) -> None:
+    assert '<html lang="fr" data-theme="light">' in page
+    assert "<h2>Projets</h2>" in page
+    assert "<table>" in page
+    assert "<sub>C11 · CMake</sub>" in page
+    assert "**" not in page
+
+
+def test_main_writes_a_page_for_each_language(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    folder: Path = tmp_path / "preview"
+    monkeypatch.setattr(target=preview, name="FOLDER", value=folder)
+    assert main() == 0
+    assert sorted(path.name for path in folder.iterdir()) == [
+        "en.html",
+        "fr.html",
+        "ru.html",
+        "ua.html",
+    ]
+    assert f"wrote {folder / 'en.html'}\n" in capsys.readouterr().out
+
+
+def test_a_page_is_named_after_its_language() -> None:
+    assert page_of(language=by_code(code="ua")) == ROOT / "dist/preview/ua.html"

@@ -1,0 +1,338 @@
+# 🤝 Contributing
+
+This repository is my GitHub profile: GitHub shows its `README.md` on
+[github.com/DmytroPalahin](https://github.com/DmytroPalahin). A correction is welcome: a broken link, an
+outdated fact, a better translation, a weakness in the tooling. This file is also the manual of the
+repository: how the page is built, checked and protected.
+
+| To | Read |
+| --- | --- |
+| change the page | [Ground rules](#-ground-rules), [Changing the page](#-changing-the-page), [Issues and pull requests](#-issues-and-pull-requests) |
+| work on the tooling | [Development setup](#-development-setup), [Automation](#-automation), [Dependencies](#-dependencies) |
+| write a commit | [Commit messages](#-commit-messages) |
+| understand a refusal of GitHub | [Branch rules](#-branch-rules), [Security settings](#-security-settings) |
+| get out of an error | [Troubleshooting](#-troubleshooting) |
+
+## 🧭 Ground rules
+
+- **The READMEs are generated.** `README.md`, `README.fr.md`, `README.ru.md`, `README.ua.md` and the
+  pictures of `assets/hero/` are written by `make build` from the files of `content/`. A README changed by
+  hand fails CI: change `content/`, then build.
+- **Every language, one change.** English is the source. A change lands in `en.toml`, `fr.toml`, `ru.toml`
+  and `ua.toml` in the same pull request: the build refuses a language that lacks a sentence.
+- **Facts that can be shown.** A project, a figure or a practice of the page points to its proof: a public
+  repository, a file, a document. A private repository is never listed.
+- **Text, no badge.** The page has one picture, at its top, and no colour of its own.
+
+## 📄 Changing the page
+
+| File | What it holds |
+| --- | --- |
+| [`content/profile.toml`](content/profile.toml) | what does not depend on the language: the links, the repositories and their order, the technologies of each one, the stack, the addresses of the proofs |
+| [`content/en.toml`](content/en.toml), `fr.toml`, `ru.toml`, `ua.toml` | the sentences of a language, one entry for each thing `profile.toml` lists |
+
+```bash
+make build                                       # the four READMEs and the sixteen pictures
+make preview                                     # dist/preview/<language>.html, to read before the push
+```
+
+- Commit `content/` together with the files the build wrote.
+- `make preview` writes one page per language, with a button for the theme; narrow the window to see the
+  picture a phone gets. The pages approximate the styles of github.com: they tell whether the page is
+  readable and balanced. GitHub alone shows the final result.
+- The build writes nothing, and says why, when a language lacks a sentence or has one that `profile.toml`
+  does not list, when a repository is listed twice, when a technology is in two areas of the stack, when
+  a sentence names a proof that `[evidence]` does not have, or when a line is too long for its picture.
+- A repository moves from **More repositories** to a group of **Projects** once it has its checks and
+  its documentation: move its name in `profile.toml`, with its technologies, and its sentence from
+  `[more]` to `[projects]` in each language.
+- A sentence of **How I work** names its proof with `{name}`; `[evidence]` of `profile.toml` gives the
+  address of each name. A translation links the same proofs as the English sentence.
+- The picture of the top takes its lines from `[hero]`: the title is broken once for the wide picture
+  (`headline`) and once for the narrow one (`headline_mobile`). Sizes and colours are in
+  [`tools/hero.py`](tools/hero.py).
+- The files of Ukrainian are named `ua`, the code a reader looks for; the language is `uk` in ISO 639-1,
+  and that code is used where HTML needs it only.
+
+### Social preview
+
+The image a link to the repository shows when it is shared. It is written from `content/` like the
+pictures of the READMEs, in their colours, and drawn by Chrome:
+
+```bash
+make social                                      # dark and light
+make social THEME=dark                           # one theme
+```
+
+- Output: `social-preview/social-preview-dark.png` and `social-preview-light.png`, 2560 × 1280 px (twice the
+  1280 × 640 px GitHub recommends), under the 1 MB GitHub accepts. `make social` checks both figures, and a
+  test checks them on the committed images.
+- The page asks for the fonts of the system. On a Mac they are San Francisco: the committed images are
+  drawn on one. Build both themes on the same machine.
+- The image is uploaded by hand, GitHub has no API for it: **Settings > General > Social preview > Edit >
+  Upload an image**. The dark theme is the one in use.
+
+## 🧰 Development setup
+
+Requirements: [uv](https://docs.astral.sh/uv/), Git and GNU Make; Google Chrome or Chromium for the social
+preview only.
+
+```bash
+make setup                                       # Python environment and Git hooks
+make check                                       # the Lint and Test jobs of CI: the three lines below
+make lint                                        # every hook on every file, except the tests
+make commits                                     # the messages of the commits the branch adds to main
+make test                                        # the tests; make coverage adds what they do not reach
+make build                                       # the READMEs and their pictures, from content/
+make preview                                     # dist/preview/<language>.html
+make social                                      # social-preview/social-preview-{dark,light}.png
+make help                                        # every target
+```
+
+The architecture of the tooling is described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+### Python tooling
+
+- [uv](https://docs.astral.sh/uv/) installs the interpreter of `.python-version` and the packages of
+  `uv.lock`. The repository is not a package (`package = false` in `pyproject.toml`): `uv sync` installs
+  the dependencies only, and the tools run as `python -m tools.<name>`.
+- `python -m tools.build` needs the standard library alone. The preview renders Markdown with
+  markdown-it-py; every other package is a tool of the `dev` group.
+- Ruff formats and lints, ty checks the types, pytest runs the tests: their settings are in
+  [`pyproject.toml`](pyproject.toml), and the editor uses the same locked versions.
+
+### Pre-commit hooks
+
+`make setup` installs them. They run on the files of a commit, and on its message; `make lint` and CI run
+them on every file.
+
+| Hook | What it checks |
+| --- | --- |
+| pre-commit-hooks | YAML, TOML and JSON that parse; no merge marker, no private key, no file over 1 MB; LF endings, one newline at the end of a file, no trailing space |
+| markdownlint-cli2 | the Markdown rules of [`.markdownlint-cli2.yaml`](.markdownlint-cli2.yaml) |
+| check-jsonschema | the workflows and `dependabot.yml` against the schemas of GitHub |
+| actionlint | the syntax and the expressions of the workflows, and the shell of their `run` steps, with shellcheck |
+| ruff check, ruff format | the Python code: errors, style, formatting |
+| ty | the types |
+| pytest | the tests, when a file they read changes |
+| zizmor | the security of the workflows and of `dependabot.yml` |
+| build | the READMEs and their pictures are the ones `content/` builds |
+| commit-msg | the [message of the commit](#-commit-messages) |
+
+Ruff, ty, pytest and zizmor run with the versions of `uv.lock`; the hooks of other repositories are
+pinned by `rev` in [`.pre-commit-config.yaml`](.pre-commit-config.yaml).
+
+## 🔀 Issues and pull requests
+
+Every change starts with an [issue](https://github.com/DmytroPalahin/DmytroPalahin/issues) and reaches
+`main` through a pull request, whoever makes it:
+
+```bash
+gh issue create                                  # 1. the issue: what is wrong, what is proposed
+git switch -c fix/a-link                         # 2. a branch from an up-to-date main: <type>/<what>
+git commit -m "🐛 fix(content): repair a link"   # 3. small commits, one topic each
+git push -u origin fix/a-link                    # 4. the branch on GitHub
+gh pr create                                     # 5. the pull request, from its template: CI starts
+gh pr merge --merge --delete-branch              # 6. once CI is green: merge, delete the branch
+git switch main && git pull                      # 7. main, with the merge
+```
+
+- **New issue** on GitHub (`gh issue create --web`) offers a form for each kind of change: the content of
+  the profile, the tooling and the repository.
+- Without write access, fork the repository first (`gh repo fork --clone`) and stop at step 5: the
+  maintainer merges.
+- The pull request names the issue it closes (`Closes #123`).
+- Run `make check` before the push, then fill in the template of the pull request.
+- CI builds the preview of the READMEs for every pull request: download it from the artifacts of the run
+  to read the page before the merge.
+
+## 🤖 Automation
+
+The checks of the repository run in two places, each one a safety net for the one before: the hooks
+before a commit, then CI on a pull request.
+
+| When | What runs | Configured in |
+| --- | --- | --- |
+| Before each commit, on the files of the commit | the [pre-commit hooks](#pre-commit-hooks), once `make setup` has installed them | [`.pre-commit-config.yaml`](.pre-commit-config.yaml) |
+| On every pull request, and on each push to `main` | **Lint**: the hooks on every file, and the messages of the commits of the pull request; **Test**: the tests, with the coverage of `tools/` in the summary of the run; **Preview of the READMEs**: the generated files are up to date, and the preview is kept 14 days with the run; **CI**: one result for the whole run, [required to merge](#-branch-rules) | [`ci.yml`](.github/workflows/ci.yml) |
+| On a pull request that changes a Markdown file, and every Monday | the links and the anchors of the Markdown files, with lychee; [`.lychee.toml`](.lychee.toml) lists the few addresses it leaves out | [`links.yml`](.github/workflows/links.yml) |
+| On the 1st and the 15th of the month | Dependabot: pull requests for the GitHub Actions, the Python packages and the hooks | [`dependabot.yml`](.github/dependabot.yml) |
+
+- The local commands repeat CI: `make lint` and `make commits` are the Lint job, `make test` the Test job
+  (`make coverage` prints what CI adds to the summary), `make build-check` and `make preview` the last
+  one, and `make links` the link check (it needs [lychee](https://lychee.cli.rs/)).
+- A link between two files of the repository, or to one of their headings, is also read by a test,
+  without the network: `make test` fails on a renamed file or section before lychee requests anything.
+- Every action of the workflows is pinned to a commit hash, with its version in a comment
+  (`uses: actions/checkout@<hash> # v7.0.1`): a tag can be moved to other code, a commit cannot. `make test`
+  checks it, and GitHub refuses a run that calls an action by tag ([Security settings](#-security-settings)).
+- Each workflow starts with `permissions: {}`, and each job asks for what it needs: here, to read the
+  repository.
+- Nothing is deployed: GitHub shows the files of `main`. The READMEs and the pictures are committed, and
+  CI only checks that they are the ones `content/` builds.
+- A run that fails sends an email; the **Actions** tab shows the failing step and its output. CI and Links
+  can also be started by hand from that tab.
+
+## 🔒 Branch rules
+
+A [ruleset](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
+of GitHub protects `main`. The file [`.github/rulesets/main.json`](.github/rulesets/main.json) is the
+reference; GitHub holds a copy of it.
+
+- A change arrives through a pull request whose **CI** check passed, on a branch up to date with `main`;
+  its commits are [signed](#signed-commits); no force push, no deletion.
+- `git push` to `main` is refused, for the owner too: a commit made on `main` by mistake moves to a branch
+  with `git switch -c <branch>`.
+- **CI** is the last job of [`ci.yml`](.github/workflows/ci.yml): it passes when every other job of the run
+  passed, and it is the only required check. The other jobs can be renamed or split freely; `make test`
+  checks that the ruleset and the workflow still name the same job, and that the workflow runs on every
+  pull request.
+- **CI** must be reported by GitHub Actions (`integration_id` 15368, in the file, is its application): a
+  status of the same name sent by another tool does not count.
+- No approving review is required: the repository has one maintainer, and GitHub does not let the author
+  of a pull request approve it. The checks take the place of the review.
+- The owner can merge a pull request before its checks pass (bypass "for pull requests only"): for an
+  emergency, not as a habit.
+- A merge commit keeps the commits of the branch, "Squash and merge" makes one of them. "Rebase and merge"
+  is switched off: GitHub cannot sign the commits it rewrites.
+
+To change a rule: edit the file, merge it, then send it to GitHub (`gh` and `jq` are needed).
+
+```bash
+make rulesets                                    # update the ruleset on GitHub, or create it
+make rulesets-check                              # compare what GitHub holds with the file
+```
+
+GitHub writes every option of a rule in its copy, the ones a file leaves out too, with their default
+value. The file therefore lists them all: a line of the comparison is then a real difference.
+
+### Signed commits
+
+`main` only takes signed commits, which GitHub shows as **Verified**. Anyone can write a name and an email
+in a commit; a signature proves that the commit comes from the holder of a key.
+
+```bash
+gpg --list-secret-keys --keyid-format=long       # 1. the key: its id follows the "/" of the line "sec"
+git config --global user.signingkey <key-id>     # 2. git signs with this key
+git config --global commit.gpgsign true          # 3. every commit is signed, without -S
+gpg --armor --export <key-id>                    # 4. the public key, to add on GitHub
+git log --format='%h %G? %s' -5                  # 5. check: G is a valid signature, N is none
+```
+
+- Steps 1 to 4 are done once per machine; an SSH key can sign as well (`gpg.format ssh`). The public key
+  goes in **Settings > SSH and GPG keys**.
+- GitHub signs the commits it makes itself: the merge commit of a pull request, a "Squash and merge", the
+  commits of Dependabot.
+- A contributor without a key can still open a pull request: the maintainer signs its commits again on
+  the branch, or merges with the bypass of the owner.
+
+## 🔐 Security settings
+
+Seven settings of GitHub complete the ruleset. They are kept on GitHub only, not in a file: this table is
+their reference, and `make github-settings` applies them.
+
+| Setting | What it does | Where, in **Settings** |
+| --- | --- | --- |
+| Secret scanning | GitHub reads the repository, its history included, and opens an alert for each token or key it recognises | **Advanced Security > Secret Protection** |
+| Push protection | a `git push` that carries such a secret is refused; the message gives the commit, the file and the line | **Advanced Security > Secret Protection > Push protection** |
+| Dependabot security updates | a pull request as soon as a dependency has a known vulnerability, without waiting for the scheduled run | **Advanced Security > Dependabot security updates** |
+| Private vulnerability reporting | the form [`SECURITY.md`](SECURITY.md) sends a reporter to: the report stays private until the fix is merged | **Advanced Security > Private vulnerability reporting** |
+| Require actions to be pinned to a full-length commit SHA | GitHub refuses a run whose workflow calls an action by tag or by branch | **Actions > General > Actions permissions** |
+| Workflow permissions: Read repository contents and packages permissions | the token of a run can only read the repository, unless a job asks for more | **Actions > General > Workflow permissions** |
+| Allow GitHub Actions to create and approve pull requests: off | no workflow can open a pull request or approve one | **Actions > General > Workflow permissions** |
+
+- All seven are free for a public repository. The security updates need **Dependabot alerts**, on as well.
+- `make github-settings` also writes the description and the topics of the repository, switches the Wiki
+  and Projects off, and keeps two ways to merge: a merge commit and a squash.
+- The repository stores no secret: the workflows only use the token of their run, which expires when the
+  job ends. A pull request from a fork gets a read-only token, whatever its workflow asks for.
+- A refused push never reached GitHub: remove the secret from the file, `git commit --amend --all` when it
+  is in the last commit, then push again. A secret named by an alert is already public: revoke it at its
+  service first, then remove it.
+
+To read them:
+
+```bash
+gh api repos/DmytroPalahin/DmytroPalahin --jq .security_and_analysis
+gh api repos/DmytroPalahin/DmytroPalahin/private-vulnerability-reporting
+gh api repos/DmytroPalahin/DmytroPalahin/actions/permissions
+gh api repos/DmytroPalahin/DmytroPalahin/actions/permissions/workflow
+```
+
+## 📦 Dependencies
+
+Every dependency is pinned, and [Dependabot](.github/dependabot.yml) proposes the updates:
+
+| Kind | Pinned in | Updated by hand with |
+| --- | --- | --- |
+| Python packages: markdown-it-py, and the `dev` tools (Ruff, ty, pytest with pytest-cov, pre-commit, zizmor, shellcheck) | `pyproject.toml` (lowest versions) and `uv.lock` (exact versions and hashes) | `uv lock --upgrade` |
+| GitHub Actions | the workflows: a commit hash, with the version in a comment | the hash and the comment of each `uses:` line |
+| Hooks of other repositories: pre-commit-hooks, markdownlint-cli2, check-jsonschema, actionlint | the `rev` of `.pre-commit-config.yaml` | `uv run pre-commit autoupdate` |
+
+- Dependabot runs on the 1st and the 15th of each month and opens at most one pull request per kind. A
+  version is proposed once it is seven days old: a compromised release is usually withdrawn sooner.
+  Security updates do not wait for these dates.
+- Its commits read `👷 build(deps): …`. Merge a pull request of Dependabot once its checks are green.
+- Add or remove a Python package with `uv add <package>` or `uv remove <package>` (`--dev` for a tool): uv
+  writes `pyproject.toml` and `uv.lock`. Never edit `uv.lock` by hand.
+- CI sets `UV_LOCKED=1`: uv installs exactly the versions of `uv.lock`, and fails when the file no longer
+  matches `pyproject.toml` (`uv lock --check` says the same locally).
+- `make update` runs the two commands of the table.
+
+## 📝 Commit messages
+
+A commit subject is one emoji for the type of the change, then the type with its scope in brackets, then a
+short summary in English, in the imperative. The form is that of
+[Conventional Commits](https://www.conventionalcommits.org); the `commit-msg` hook checks it.
+
+```text
+🐛 fix(content): correct the dates of the work-study contract
+```
+
+| Emoji | Type | Use it for | Example |
+| :---: | --- | --- | --- |
+| ✨ | `feat` | a new project, section or language on the page; a new command or check | `✨ feat(content): add the fx-rates-airflow project` |
+| 🐛 | `fix` | a wrong fact, link or translation; a bug in a tool | `🐛 fix(fr): correct the name of the degree` |
+| ⚡ | `perf` | faster or lighter, same result | `⚡ perf(preview): read each picture once` |
+| ♻️ | `refactor` | restructured code, same output | `♻️ refactor(readme): split the sections into functions` |
+| ✅ | `test` | tests only | `✅ test(hero): cover a title on four lines` |
+| 📝 | `docs` | the documents of the project | `📝 docs(contributing): list the hooks` |
+| 🎨 | `style` | formatting, no change of meaning | `🎨 style(tools): wrap the comments at 88 columns` |
+| 👷 | `build`, `ci` | the `Makefile` and the dependencies; the workflows, the hooks and Dependabot | `👷 ci(workflows): upload the preview of the READMEs` |
+| 🔧 | `chore` | configuration and housekeeping | `🔧 chore(editorconfig): take the template` |
+| ⏪ | `revert` | a revert | `⏪ revert(content): restore the former title` |
+
+| Scope | What it covers |
+| --- | --- |
+| `content` | the facts of `content/profile.toml`, or the same change in the four languages |
+| `en`, `fr`, `ru`, `ua` | the sentences of one language |
+| `hero`, `readme`, `preview`, `social` | the pictures of the top, the Markdown of the READMEs, the local preview, the social preview |
+| `tools`, `tests` | the tools of `tools/`, or one of them by its name; the tests |
+| `contributing`, `architecture`, `security`, `conduct` | the documents of the project |
+| `make`, `pre-commit`, `deps`, `pyproject` | the `Makefile`, the hooks, `uv.lock` with the `dev` tools, the settings of `pyproject.toml` |
+| `git`, `editorconfig`, `markdownlint`, `lychee` | the `.gitignore` and `.gitattributes` of the repository; `.editorconfig`; the rules of markdownlint; the settings of lychee |
+| `workflows`, `dependabot`, `rulesets` | the workflows, or one of them by its name; `dependabot.yml`; the ruleset |
+| `github` | the issue forms, the template of a pull request, `CODEOWNERS` |
+
+- One topic per commit: several small commits rather than one large one. A change of `content/` goes with
+  the READMEs and the pictures it builds, in one commit.
+- One emoji per commit, the same emoji for the same type every time. A breaking change, such as a renamed
+  README that links point to, adds 💥 after the emoji and `!` after the type: `✨💥 feat(readme)!: …`.
+- The hook checks the type, the form and the length of the subject (100 characters at most), and that
+  the second line is empty. The emoji and the scope are not required by it: `fix: …` from a contributor
+  passes. The messages Git writes itself (`Merge …`, `Revert "…"`, `fixup! …`) pass too.
+- Published history is never rewritten to change a message.
+
+## 🩹 Troubleshooting
+
+| What happens | What to do |
+| --- | --- |
+| `make build-check` or CI says `out of date: README.md` | a README or a picture was edited by hand, or `content/` changed without a build: `make build`, then commit the files it wrote |
+| the build prints `error: fr.toml: [projects] has no entry '…'` | `profile.toml` lists something a language has no sentence for: add the entry to that language |
+| the build prints `… needs about 340 pixels, the narrow picture has 320` | a line of `[hero]` is too long for its picture: shorten it, or break the title on one more line |
+| a hook changed a file and stopped the commit | look at the change, `git add` it, commit again |
+| `uv` fails with `The lockfile … needs to be updated` | `pyproject.toml` changed without `uv.lock`: `uv lock`, then commit both |
+| the repository is in iCloud Drive, and the environment is slow or loses files | a folder whose name ends in `.nosync` is not synced: `uv venv .venv.nosync`, then `ln -s .venv.nosync .venv`; `.gitignore` lists both |
+| GitHub refuses a push to `main` | [the ruleset](#-branch-rules): push a branch and open a pull request |
+| a pull request cannot be merged: "Commits must have verified signatures" | [sign the commits](#signed-commits) of the branch |
+| the *Links* workflow no longer runs | GitHub pauses a scheduled workflow after 60 days without a commit: `gh workflow enable links.yml` |
