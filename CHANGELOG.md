@@ -1,0 +1,69 @@
+# 📋 Changelog
+
+What changed on the page, and in the way it is built.
+
+The page has no version: GitHub shows the files of `main`, and merging a pull request is the publication.
+An entry is therefore dated by the day of its merge and names its issue. The sections are the ones of
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/): Added, Changed, Removed, Fixed.
+
+## 2026-12-11 · The page in the look of my banner
+
+[#9](https://github.com/DmytroPalahin/DmytroPalahin/issues/9)
+
+### Added
+
+- A picture at the top of each README, drawn like my LinkedIn banner and the social preview of cv-latex:
+  a status in a capsule, the name, the roles, the main skills as capsules and a line of facts, on a card
+  with two soft lights in its corner.
+- Buttons under the picture, each a capsule: the CV of the language, LinkedIn, the email, Telegram.
+- **At a glance**: four figures on tiles, then a table of four rows (focus, education, languages,
+  interests).
+- **Stack** as one card: seven areas, a capsule per technology, with a new area for AI (LLMs, RAG, AI
+  agents, LangChain, LangGraph, MCP).
+- The state of the checks of each project, as a badge under its name, and the one of this repository at
+  the bottom of the page.
+- `tools.typeset`: the width of a text from a table of character widths, so that the build draws a
+  capsule around a word and breaks a row without a browser.
+- `tools.draw`: the two palettes and the shapes the pictures share.
+- This changelog.
+
+### Changed
+
+- The projects are a table: the name and the checks of a project, then what it is, with its stack as
+  labels under the sentence.
+- The social preview is the picture of the top of the English README, drawn at 1280 × 640 px. The build
+  refuses a top that is no longer twice as wide as it is high.
+- The technologies of a project and of a mission are labels, not a line of small text.
+- The line of languages opens the page, above the picture.
+- The description and the topics of the repository say who I am before how the page is built.
+
+### Removed
+
+- The former picture of the top: a role, a title and a line of facts, as text on a plain surface.
+- The table of the stack, and the line of contacts at the bottom: the card and the buttons replace them.
+- `social-preview/social-preview.html`: the page Chrome drew the social preview from.
+
+## 2026-12-11 · One source, four languages
+
+[#6](https://github.com/DmytroPalahin/DmytroPalahin/issues/6)
+
+### Added
+
+- `content/`: the facts of the profile in `profile.toml`, and the sentences of English, French, Russian
+  and Ukrainian in one file each. The build refuses a language that lacks a sentence.
+- `tools/`: the build of the READMEs and of their pictures, a local preview, the social preview, the
+  check of a commit message; typed, and tested at 100 % coverage.
+- The standard of my other repositories: uv with a lockfile, Ruff, ty, pytest, pre-commit hooks, a CI
+  with one required check, a weekly check of the links, Dependabot, a ruleset for `main` kept as code.
+- `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `docs/ARCHITECTURE.md`, issue forms and a
+  template of pull request.
+
+### Changed
+
+- Every public repository is on the page: the ones brought to the standard with a sentence and their
+  technologies, the others with one line.
+- The files of Ukrainian are named `ua`.
+
+### Removed
+
+- The former generator, which held the sentences of the four languages in one Python dictionary.
