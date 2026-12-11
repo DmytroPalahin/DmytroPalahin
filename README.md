@@ -1,139 +1,85 @@
-<div align="center">
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/hero/en-dark-narrow.svg">
+  <source media="(max-width: 640px)" srcset="assets/hero/en-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero/en-dark.svg">
+  <img src="assets/hero/en-light.svg" width="100%" alt="Data Engineer and MLOps in Paris. Data pipelines, developer tooling and ML systems. Three years at Société Générale Assurances; engineering degree from Sup Galilée, 2026.">
+</picture>
 
-[![Français](https://img.shields.io/badge/Langue-Français-white?style=flat-square)](README.fr.md)
-[![Русский](https://img.shields.io/badge/Язык-Русский-red?style=flat-square)](README.ru.md)
-[![Українська](https://img.shields.io/badge/Мова-Українська-yellow?style=flat-square)](README.ua.md)
+<p align="center"><sub><b>English</b> · <a href="README.fr.md">Français</a> · <a href="README.ru.md">Русский</a> · <a href="README.ua.md">Українська</a></sub></p>
 
-</div>
+I care about systems that are tested, reproducible and documented: the repositories below are built that way. My background is in applied mathematics, probability, statistics and optimisation, and I am interested in quantitative research, systematic trading and market data. I work in English, French, Ukrainian and Russian.
 
-# Dima — Dmytro Palahin
+## Projects
 
-**Data Engineer / MLOps · Paris, France**
+### Data engineering and machine learning
 
-Computer Science engineering graduate from [Sup Galilée](https://www.sup-galilee.univ-paris13.fr/)
-(class of 2026), with 3 years of completed work-study experience in **data engineering,
-machine learning and MLOps** at **Société Générale Assurances**.
+- **[phishing-email-detection-system](https://github.com/DmytroPalahin/phishing-email-detection-system)** — PhishGuard: explainable phishing email detection built for production. It parses raw MIME, HTML and voicemail, scores each message with a calibrated TF-IDF and LightGBM ensemble, and explains every verdict.<br><sub>Python · scikit-learn · LightGBM · Whisper · FastAPI · Docker · Kubernetes</sub>
+- **[fx-rates-airflow](https://github.com/DmytroPalahin/fx-rates-airflow)** — Daily FX rates from the ECB and the National Bank of Ukraine, orchestrated with Apache Airflow 3: an S3 raw layer, a Postgres warehouse, data quality checks and anomaly alerts.<br><sub>Python · Apache Airflow 3 · PostgreSQL · S3 · Docker Compose</sub>
 
-- 🛠️ I build **data pipelines, internal developer tooling and ML systems**
-- 📐 Strong background in **applied mathematics, probability, statistics and optimization**
-- 📈 Interested in **quantitative research, systematic trading and market data analysis**
-- 🌍 I work in **English**, **French**, **Ukrainian** and **Russian**
+### Tooling and documentation as code
 
----
+- **[git-cheat-sheet](https://github.com/DmytroPalahin/git-cheat-sheet)** — A modern Git reference, from the first commit to history surgery, in four languages. One Markdown source builds the website and the print-ready PDFs.<br><sub>Markdown · Python · GitHub Actions · GitHub Pages</sub>
+- **[cv-latex](https://github.com/DmytroPalahin/cv-latex)** — My CV in LaTeX, in English and French, built and checked by GitHub Actions: one page, text extraction verified with six PDF parsers, links tested every week.<br><sub>LaTeX · Python · GitHub Actions</sub>
+- **[apprenticeship-report](https://github.com/DmytroPalahin/apprenticeship-report)** — Apprenticeship report 2023–2026 in French and English: 19 missions in data engineering and MLOps at Société Générale Assurances. One structure, two editions, diagrams as code.<br><sub>LuaLaTeX · KOMA-Script · TikZ · Python · GitHub Actions</sub>
 
-## Experience
+### Algorithms and systems programming
 
-**Data Engineer / MLOps (work-study)** — Société Générale Assurances · La Défense · 09/2023 → 08/2026
+- **[aco-tsp](https://github.com/DmytroPalahin/aco-tsp)** — Ant colony optimisation for the travelling salesman problem: a tested C11 library and a command-line tool.<br><sub>C11 · CMake</sub>
+- **[battleship](https://github.com/DmytroPalahin/battleship)** — Battleship in C11 and GTK 3: MVC architecture, a dependency-free game engine and three AI levels whose strength is measured.<br><sub>C11 · GTK 3 · CMake · sanitizers</sub>
+- **[cellular-automata](https://github.com/DmytroPalahin/cellular-automata)** — Cellula: a cellular automaton engine for grids of any dimension, with a rule language, XML definitions and a Swing viewer.<br><sub>Java 21 · Maven · Swing</sub>
+- **[leet-code](https://github.com/DmytroPalahin/leet-code)** — LeetCode solutions in Python, organised by topic: one file per problem, with the statement, the solution and its unit tests.<br><sub>Python · pytest · Ruff · uv</sub>
 
-- Designed an **automated SAS → Python migration system** built on GitHub Copilot — prompt engineering, reusable Skills and persistent context (`copilot-instructions.md`), validated by a two-tier test suite *(Python · Polars · DuckDB · AWS S3)*
-- Designed and automated a **migration pipeline moving 500+ GB of SAS datasets to AWS S3**, making them available to the data teams *(Python · fsspec · smbfs · Bash)*
-- Built and shipped **3 VS Code extensions** for the internal data platform used by **30+ data scientists and analysts**; maintained **35+ extensions** and `code-server` for **40+ users** *(TypeScript · Python · Linux)*
-- Built a **monitoring dashboard tracking 10+ operational KPIs** for the Zaion callbot, and analysed **1 year of production data** to identify the main error causes → 3 improvement recommendations *(Apache Superset · PostgreSQL · pandas)*
+### Markets
 
----
+- **[sessions-indicator](https://github.com/DmytroPalahin/sessions-indicator)** — A TradingView indicator for trading sessions: ICT killzones, session and previous-day highs and lows, opening range, initial balance and a dashboard, with automatic DST.<br><sub>Pine Script v6 · Python</sub>
 
-## Education
+### More repositories
 
-**Engineering degree in Computer Science — Sup Galilée · 2023–2026 · Graduated**
+- [uvkit](https://github.com/DmytroPalahin/uvkit) — scaffolding for Python projects with uv, Ruff and pytest, in preparation
+- [logistics-center-placement](https://github.com/DmytroPalahin/logistics-center-placement) — facility location as a MILP solved with CPLEX, with greedy heuristics and stochastic descent
+- [hsReact](https://github.com/DmytroPalahin/hsReact) — reaction systems and processes modelled in Haskell
+- [Anomaly_Detection](https://github.com/DmytroPalahin/Anomaly_Detection) — anomaly detection with partial data labelling, in Python
+- [Reconnaisseur_de_Langue](https://github.com/DmytroPalahin/Reconnaisseur_de_Langue) — a perceptron for language identification, written from scratch in C
+- [Filtering_Images](https://github.com/DmytroPalahin/Filtering_Images) — impulse-noise filtering for video images: the 2021 paper and its demo pages
+- [nosql-notes](https://github.com/DmytroPalahin/nosql-notes) — notes and exercises on NoSQL databases: Redis, MongoDB
+- [Atlas](https://github.com/DmytroPalahin/Atlas) — a film discovery web app in Next.js and TypeScript, team project
+- [web-petits-trains](https://github.com/DmytroPalahin/web-petits-trains) — a train simulator in the browser, in JavaScript
+- [portfolio-classic](https://github.com/DmytroPalahin/portfolio-classic) — a multilingual portfolio website in PHP and XSLT
 
-Preparatory programme for engineering studies — Université Sorbonne Paris Nord · 2021–2023
+## Experience and education
 
----
+**Data Engineer / MLOps, work-study** · Société Générale Assurances, La Défense · 09/2023 – 08/2026
+
+- **Automated SAS → Python migration** built on GitHub Copilot: prompt engineering, reusable Skills and persistent context, validated by a two-tier test suite.<br><sub>Python · Polars · DuckDB · AWS S3</sub>
+- **Migration pipeline moving 500+ GB of SAS datasets to AWS S3**, designed and automated, which opened them to the data teams.<br><sub>Python · fsspec · smbfs · Bash</sub>
+- **3 VS Code extensions** built and shipped for the internal data platform used by 30+ data scientists and analysts; maintained 35+ extensions and `code-server` for 40+ users.<br><sub>TypeScript · Python · Linux</sub>
+- **Monitoring dashboard tracking 10+ operational KPIs** for the Zaion callbot, and an analysis of one year of production data that identified the main error causes and led to 3 recommendations.<br><sub>Apache Superset · PostgreSQL · pandas</sub>
+
+**Education** — Engineering degree in Computer Science, Sup Galilée, 2023–2026 · Preparatory programme for engineering studies, Université Sorbonne Paris Nord, 2021–2023
+
+**Publication** — Impulse noise filtering method for video images, *Informatics and Mathematical Methods in Simulation*, Vol. 11 (2021), No. 4 ([repository](https://github.com/DmytroPalahin/Filtering_Images))
 
 ## Stack
 
-**Practical skills**
+| Area | Technologies |
+| --- | --- |
+| Languages | Python · SQL · C · C++ · TypeScript · JavaScript · Java · Julia · Haskell · Bash · MATLAB · LaTeX · Pine Script |
+| Data engineering | Apache Spark · PySpark · Apache Airflow · dbt · Kafka · Polars · DuckDB · pandas · NumPy · PostgreSQL · MySQL · BigQuery · Oracle · AWS S3 |
+| Machine learning | scikit-learn · LightGBM · XGBoost · TensorFlow · Keras · MLflow |
+| Platform and delivery | AWS · Docker · Kubernetes · FastAPI · Linux · GitHub Actions · Jenkins |
+| Quality and tooling | uv · Ruff · ty · pytest · pre-commit · zizmor · Make · CMake · Git · GitHub Copilot |
+| Analysis and visualisation | Apache Superset · Plotly · Matplotlib · seaborn · Jupyter |
 
-ETL/ELT pipelines and data ingestion · data lakes · data quality and validation · automated testing · CI/CD · monitoring and reporting · NLP (TF-IDF, LSTM) · prompt engineering and reusable GitHub Copilot Skills
+## How I work
 
-**Languages**
+My recent repositories follow one standard; git-cheat-sheet shows it in full:
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
-![C](https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black)
-![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![Julia](https://img.shields.io/badge/Julia-9558B2?style=flat-square&logo=julia&logoColor=white)
-![Haskell](https://img.shields.io/badge/Haskell-5D4F85?style=flat-square&logo=haskell&logoColor=white)
-![MATLAB](https://img.shields.io/badge/MATLAB-0076A8?style=flat-square)
-![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
-![LaTeX](https://img.shields.io/badge/LaTeX-008080?style=flat-square&logo=latex&logoColor=white)
-
-**Data engineering**
-
-![Apache Spark](https://img.shields.io/badge/Apache%20Spark-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
-![PySpark](https://img.shields.io/badge/PySpark-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
-![Airflow](https://img.shields.io/badge/Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white)
-![dbt](https://img.shields.io/badge/dbt-FF694B?style=flat-square&logo=dbt&logoColor=white)
-![Kafka](https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
-![Polars](https://img.shields.io/badge/Polars-CD792C?style=flat-square&logo=polars&logoColor=white)
-![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black)
-![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![BigQuery](https://img.shields.io/badge/BigQuery-669DF6?style=flat-square&logo=googlebigquery&logoColor=white)
-![Oracle](https://img.shields.io/badge/Oracle-F80000?style=flat-square)
-![AWS S3](https://img.shields.io/badge/AWS%20S3-569A31?style=flat-square&logo=amazons3&logoColor=white)
-
-**Machine learning**
-
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
-![Keras](https://img.shields.io/badge/Keras-D00000?style=flat-square&logo=keras&logoColor=white)
-![LightGBM](https://img.shields.io/badge/LightGBM-9ACD32?style=flat-square)
-![XGBoost](https://img.shields.io/badge/XGBoost-337AB7?style=flat-square)
-![MLflow](https://img.shields.io/badge/MLflow-0194E2?style=flat-square&logo=mlflow&logoColor=white)
-
-**Cloud, DevOps & tooling**
-
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
-![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-![uv](https://img.shields.io/badge/uv-DE5FE9?style=flat-square&logo=uv&logoColor=white)
-![Ruff](https://img.shields.io/badge/Ruff-D7FF64?style=flat-square&logo=ruff&logoColor=black)
-![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
-![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-000000?style=flat-square&logo=githubcopilot&logoColor=white)
-![Jira](https://img.shields.io/badge/Jira-0052CC?style=flat-square&logo=jira&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white)
-
-**Analysis & visualization**
-
-![Superset](https://img.shields.io/badge/Superset-20A6C9?style=flat-square&logo=apachesuperset&logoColor=white)
-![Plotly](https://img.shields.io/badge/Plotly-3F4F75?style=flat-square&logo=plotly&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat-square)
-![seaborn](https://img.shields.io/badge/seaborn-4C72B0?style=flat-square)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)
-
----
-
-## Selected work
-
-| Project | What it is | Stack | Year |
-| --- | --- | --- | --- |
-| Phishing Email Detection | Phishing email classifier trained on **76,677 emails** from 5 real-world datasets — full NLP pipeline (TF-IDF, URL extraction) with a LightGBM + Naive Bayes + LSTM ensemble | Python · LightGBM · Naive Bayes · LSTM | 2026 |
-| [uvkit](https://github.com/DmytroPalahin/uvkit) | CLI that scaffolds Python projects from a `uv` + Ruff + pytest template | Python · uv · Ruff · pytest | 2026 |
-| Logistics Center Placement | Facility location problem modelled as a MILP and solved with CPLEX plus heuristic methods | Python · Julia · CPLEX | 2025 |
-| Reaction System | Representation of reaction systems and processes in functional programming | Haskell | 2024 |
-| [Traveling Salesman Problem](https://github.com/DmytroPalahin/Probleme_du_Voyageur_de_Commerce) | Ant colony optimization applied to the travelling salesman problem | C · Reinforcement Learning | 2023 |
-| [Language Recognizer](https://github.com/DmytroPalahin/Reconnaisseur_de_Langue) | Perceptron neural network for language identification, written from scratch | C | — |
-| [Anomaly Detection](https://github.com/DmytroPalahin/Anomaly_Detection) | Anomaly detection using partial data labeling methods | Python · scikit-learn | 2021 |
-| Research publication | Impulse noise filtering method for video images — *Informatics and Mathematical Methods in Simulation*, Vol. 11 (2021), No. 4 | Mathematical algorithms | 2021 |
-
-<sub>Some of these are coursework or work projects without a public repository — the ones that do have code are linked.</sub>
-
----
+- **Protected `main`.** A change arrives through a pull request with signed commits and one required check; the rules are [kept as code](https://github.com/DmytroPalahin/git-cheat-sheet/tree/main/.github/rulesets) and [tested](https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/tests/test_rulesets.py).
+- **Supply chain.** Every GitHub Action is pinned to a commit hash, workflow tokens are read-only by default, [zizmor and actionlint](https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/.pre-commit-config.yaml) audit the workflows, and a release carries a [build-provenance attestation](https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/SECURITY.md#verifying-a-release).
+- **Reproducible environments.** uv with a committed lockfile, and [CI that fails](https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/.github/workflows/ci.yml) when the lockfile is out of date.
+- **Checks before review.** Ruff, ty and pytest run as [pre-commit hooks](https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/.pre-commit-config.yaml) and again in CI, behind a single required check.
+- **Decisions written down.** An [architecture document](https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/docs/ARCHITECTURE.md), a [changelog](https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/CHANGELOG.md) and Conventional Commits.
 
 ## Contact
 
-[![Email](https://img.shields.io/badge/Email-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:dmytro.palahin@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dmytro-palahin/)
-[![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=flat-square&logo=telegram&logoColor=white)](https://t.me/dmitry_plhn)
-
-<sub>This profile is checked in CI — see [`.github/workflows`](.github/workflows) and [SETUP.md](SETUP.md).</sub>
+[Email](mailto:dmytro.palahin@gmail.com) · [LinkedIn](https://www.linkedin.com/in/dmytro-palahin/) · [Telegram](https://t.me/dmitry_plhn) · [CV (PDF)](https://github.com/DmytroPalahin/cv-latex/raw/main/src/en/cv-dmytro-palahin-en.pdf)
