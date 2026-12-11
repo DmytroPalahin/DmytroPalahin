@@ -1,6 +1,6 @@
 """Write the READMEs and their pictures from the files of content/.
 
-    python -m tools.build            write the READMEs and the pictures of assets/hero/
+    python -m tools.build            write the READMEs and the pictures of assets/
     python -m tools.build --check    write nothing: say which files are out of date
 
 The READMEs and the pictures are generated and committed: GitHub shows the files of
@@ -15,14 +15,23 @@ import argparse
 import sys
 from typing import TYPE_CHECKING
 
-from tools import ROOT, content, hero, readme
-from tools.languages import LANGUAGES
+from tools import ASSETS, ROOT, buttons, content, glance, hero, readme, social, stack
+from tools.draw import LAYOUTS, THEMES, path_of
+from tools.languages import DEFAULT, LANGUAGES
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
     from pathlib import Path
 
     from tools.content import Profile, Texts
+
+# the pictures a language has, each in every theme and every layout: the module
+# that draws it, and the table of the language it reads
+PICTURES = (
+    (hero, "hero"),
+    (glance, "highlights"),
+    (stack, "stack"),
+)
 
 
 def outputs(profile: Profile, texts: dict[str, Texts]) -> dict[Path, str]:
@@ -33,21 +42,47 @@ def outputs(profile: Profile, texts: dict[str, Texts]) -> dict[Path, str]:
         files[language.readme] = readme.render(
             language=language, profile=profile, texts=entries
         )
-        for theme in hero.THEMES:
-            for layout in hero.LAYOUTS:
-                files[hero.path_of(language, theme, layout)] = hero.render(
-                    hero=entries["hero"], theme=theme, layout=layout
-                )
+        for module, table in PICTURES:
+            for theme in THEMES:
+                for layout in LAYOUTS:
+                    files[path_of(module.KIND, language.code, theme, layout)] = (
+                        module.render(
+                            profile=profile,
+                            entries=entries[table],
+                            theme=theme,
+                            layout=layout,
+                        )
+                    )
+    for button in profile.buttons:
+        for theme in THEMES:
+            files[path_of(buttons.KIND, button.link, theme)] = buttons.render(
+                button=button, theme=theme
+            )
+    for theme in THEMES:
+        files[social.source_of(theme=theme)] = social.render(
+            profile=profile, entries=texts[DEFAULT.code]["hero"], theme=theme
+        )
     return files
 
 
 def problems(profile: Profile, texts: dict[str, Texts]) -> list[str]:
-    """What stops the build: entries that disagree, lines too long for their picture."""
+    """What stops the build: entries that disagree, words too wide for their picture."""
     found: list[str] = content.problems(profile=profile, texts=texts)
+    if found:
+        # a picture is measured from entries that are all there
+        return found
     for code, entries in texts.items():
-        if "hero" in entries:
-            found.extend(hero.problems(code=code, hero=entries["hero"]))
+        for module, table in PICTURES:
+            found.extend(
+                module.problems(code=code, profile=profile, entries=entries[table])
+            )
+    found.extend(social.shape_problems(profile=profile, entries=texts[DEFAULT.code]))
     return found
+
+
+def leftovers(files: dict[Path, str]) -> list[Path]:
+    """The pictures of assets/ that the build no longer writes."""
+    return [path for path in sorted(ASSETS.rglob("*.svg")) if path not in files]
 
 
 def stale(files: dict[Path, str]) -> list[Path]:
@@ -57,16 +92,12 @@ def stale(files: dict[Path, str]) -> list[Path]:
         for path, text in files.items()
         if not path.is_file() or path.read_text(encoding="utf-8") != text
     ]
-    leftovers: list[Path] = [
-        path for path in sorted(hero.FOLDER.glob("*.svg")) if path not in files
-    ]
-    return [*outdated, *leftovers]
+    return [*outdated, *leftovers(files=files)]
 
 
 def write(files: dict[Path, str]) -> None:
-    for path in sorted(hero.FOLDER.glob("*.svg")):
-        if path not in files:
-            path.unlink()
+    for path in leftovers(files=files):
+        path.unlink()
     for path, text in files.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
