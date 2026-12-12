@@ -43,22 +43,23 @@ make preview                                     # dist/preview/<language>.html,
   readable and balanced. GitHub alone shows the final result.
 - The build writes nothing, and says why, when a language lacks a sentence or has one that `profile.toml`
   does not list, when a repository is listed twice, when a technology is in two areas of the stack, when
-  a sentence names a proof that `[evidence]` does not have, or when a line, a figure or a capsule is too
+  a sentence names a proof that `[evidence]` does not have, or when a line, a word or a capsule is too
   wide for its picture.
 - A repository moves from **More repositories** to a group of **Projects** once it has its checks and
   its documentation: move its name in `profile.toml`, with its technologies, and its sentence from
   `[more]` to `[projects]` in each language.
 - A sentence of `[text]` or `[experience]` names its proof with `{name}`; `[evidence]` of `profile.toml`
   gives the address of each name. A translation links the same proofs as the English sentence.
-- **At a glance** says who I am: its tiles and its rows do not repeat the experience. A row is a few
-  words, not a sentence.
+- **At a glance** says who I am in one paragraph, and does not repeat the experience: `statement` of
+  `[glance]`. The words between two asterisks are drawn in ink, the others in gray: mark what a reader
+  must keep, a few words at a time, and put an asterisk before or after a word, never inside it.
 - The pictures take their words from four places. Sizes are in the module of each picture, colours in
   [`tools/draw.py`](tools/draw.py).
 
   | Picture | Its words |
   | --- | --- |
   | the top | `name`, `roles` and `skills` of `profile.toml`; `[hero]` of a language: the status, the place, the line of facts |
-  | the figures | `highlights` of `profile.toml`; `[highlights]` of a language: a figure and the line under it |
+  | at a glance | `[glance]` of a language: `statement`, the paragraph and its bright words |
   | the stack | `[[stack]]` of `profile.toml`: the technologies of each area; `[stack]` of a language: the name of an area |
   | a button | `[[buttons]]` of `profile.toml`: a word and a key of `[links]`; the CV is the one of the language |
 
@@ -325,7 +326,7 @@ short summary in English, in the imperative. The form is that of
 | --- | --- |
 | `content` | the facts of `content/profile.toml`, or the same change in the four languages |
 | `en`, `fr`, `ru`, `ua` | the sentences of one language |
-| `hero`, `glance`, `stack`, `buttons`, `draw`, `typeset` | a picture of the page: the top, the figures, the stack, a button; the shapes and the colours they share; the measure of a text |
+| `hero`, `glance`, `stack`, `buttons`, `draw`, `typeset` | a picture of the page: the top, the paragraph at a glance, the stack, a button; the shapes and the colours they share; the measure of a text |
 | `readme`, `preview`, `social` | the Markdown of the READMEs, the local preview, the social preview |
 | `tools`, `tests` | the tools of `tools/`, or one of them by its name; the tests |
 | `contributing`, `architecture`, `changelog`, `security`, `conduct` | the documents of the project |
@@ -349,7 +350,7 @@ short summary in English, in the imperative. The form is that of
 | --- | --- |
 | `make build-check` or CI says `out of date: README.md` | a README or a picture was edited by hand, or `content/` changed without a build: `make build`, then commit the files it wrote |
 | the build prints `error: fr.toml: [projects] has no entry '…'` | `profile.toml` lists something a language has no sentence for: add the entry to that language |
-| the build prints `… needs 349 pixels, the narrow picture has 320` | a line, a figure or a capsule is too wide for its picture: shorten the entry the message names |
+| the build prints `… needs 349 pixels, the narrow picture has 320` | a line, a word or a capsule is too wide for its picture: shorten the entry the message names |
 | the build prints `social preview: the wide picture of the top is 880 x 462 pixels` | the facts of `[hero]` in `en.toml` no longer fit one row: shorten them, the top is also the [social preview](#social-preview) |
 | a hook changed a file and stopped the commit | look at the change, `git add` it, commit again |
 | `uv` fails with `The lockfile … needs to be updated` | `pyproject.toml` changed without `uv.lock`: `uv lock`, then commit both |
