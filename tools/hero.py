@@ -1,7 +1,8 @@
-"""The picture at the top of a README: who I am, as my banner says it.
+"""The picture at the top of a README: who I am, as a product page says it.
 
-A status in a capsule, the name, the roles, the skills as capsules, a line of
-facts: the composition of the social preview of cv-latex. Each language has four
+A status, the name in small type, then the roles as the headline: large, a
+sentence each, in the grays of a metal. Under them a line of facts and a line of
+skills, and a thin light at the foot of the card. Each language has four
 pictures: a light and a dark theme, each in a wide layout and in a narrow one for
 a phone. The README chooses between them with <picture>; see `tools.readme`.
 
@@ -12,31 +13,30 @@ corners, it is the social preview of the repository; see `tools.social`.
 from __future__ import annotations
 
 from dataclasses import dataclass
-import math
 from typing import TYPE_CHECKING, Any
 
-from tools.draw import (
-    BASELINE,
-    PALETTES,
-    Glow,
-    Pill,
-    Run,
-    capsule,
-    card,
-    disc,
-    document,
-    pill_row,
-    rich,
-    text,
-)
+from tools.draw import PALETTES, Run, card, disc, document, metal, number, rich, text
 from tools.typeset import Type, balanced, joined, width_of
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
     from tools.content import Profile
     from tools.draw import Palette
 
 KIND = "hero"
 SEPARATOR = " · "
+# a role of the headline is a sentence
+STOP = "."
+# the dot of the status and its halo, as parts of the size of the type; the room
+# the dot takes before the words
+DOT = 0.28
+HALO = 0.54
+DOT_ROOM = 1.6
+# the names of the gradients of a picture
+METAL = "metal"
+BEAM = "beam"
+BEAM_HALO = "beam-halo"
 
 
 @dataclass(frozen=True)
@@ -47,25 +47,28 @@ class Shape:
     radius: int
     # the room that stays free on each side of the widest line
     margin: int
-    # from the top to the capsule of the status
+    # from the top to the baseline of the status
     top: int
     status: Type
-    status_height: int
     name: Type
-    # from the capsule of the status to the baseline of the name, then from one
-    # baseline to the next
+    # from one baseline to the next: the name under the status, the first row of
+    # the headline under the name, a row under another
     name_drop: int
-    roles: Type
-    roles_drop: int
-    pill: Pill
-    # from the baseline of the roles to the first row of capsules
-    pills_drop: int
+    headline: Type
+    headline_drop: int
+    headline_leading: int
     facts: Type
-    # from the last row to the first baseline of the facts, then between two of them
     facts_drop: int
     facts_leading: int
+    skills: Type
+    skills_drop: int
+    skills_leading: int
     bottom: int
-    glows: tuple[Glow, ...]
+    # the light at the foot of the card: how wide, how far above the bottom edge,
+    # and the height of its halo
+    beam: int
+    beam_rise: int
+    beam_halo: int
 
 
 # A README is about 850 pixels wide on a computer and 360 on a phone: at these widths
@@ -75,97 +78,115 @@ SHAPES: dict[str, Shape] = {
         width=880,
         radius=28,
         margin=56,
-        top=58,
-        status=Type(size=14.5, weight=500),
-        status_height=30,
-        # the name is a title, not a poster: the roles under it say what to remember
-        name=Type(size=48, weight=600, tracking=-0.02),
-        name_drop=72,
-        roles=Type(size=28, weight=600, tracking=-0.01),
-        roles_drop=46,
-        pill=Pill(
-            kind=Type(size=15.5, weight=500), height=32, pad=15, gap=9, row_gap=8
-        ),
-        pills_drop=48,
+        top=74,
+        status=Type(size=13, weight=500),
+        # the name is a label: the roles under it are what a reader keeps
+        name=Type(size=24, weight=600, tracking=-0.012),
+        name_drop=42,
+        headline=Type(size=66, weight=600, tracking=-0.028),
+        headline_drop=84,
+        headline_leading=74,
         facts=Type(size=15, weight=400),
-        facts_drop=50,
+        facts_drop=56,
         facts_leading=22,
-        bottom=64,
-        glows=(
-            Glow(left=30, below=30, radius=330, colour=0),
-            Glow(left=250, below=110, radius=300, colour=1, strength=0.8),
-        ),
+        skills=Type(size=14, weight=400),
+        skills_drop=28,
+        skills_leading=20,
+        bottom=82,
+        beam=380,
+        beam_rise=32,
+        beam_halo=44,
     ),
     "narrow": Shape(
         width=360,
         radius=22,
         margin=20,
-        top=34,
-        status=Type(size=12.5, weight=500),
-        status_height=26,
-        name=Type(size=30, weight=600, tracking=-0.02),
-        name_drop=46,
-        roles=Type(size=16, weight=600),
-        roles_drop=29,
-        pill=Pill(kind=Type(size=13, weight=500), height=27, pad=12, gap=7, row_gap=7),
-        pills_drop=28,
+        top=46,
+        status=Type(size=12, weight=500),
+        name=Type(size=19, weight=600, tracking=-0.01),
+        name_drop=30,
+        headline=Type(size=40, weight=600, tracking=-0.028),
+        headline_drop=56,
+        headline_leading=46,
         facts=Type(size=12.5, weight=400),
-        facts_drop=38,
+        facts_drop=40,
         facts_leading=18,
-        bottom=36,
-        glows=(
-            Glow(left=10, below=20, radius=230, colour=0),
-            Glow(left=150, below=80, radius=210, colour=1, strength=0.8),
-        ),
+        skills=Type(size=12.5, weight=400),
+        skills_drop=26,
+        skills_leading=18,
+        bottom=58,
+        beam=200,
+        beam_rise=26,
+        beam_halo=32,
     ),
 }
 
 
 @dataclass(frozen=True)
 class Plan:
-    """Where the blocks of a picture are, once the rows are known."""
+    """Where the lines of a picture are, once they are broken."""
 
-    rows: tuple[tuple[str, ...], ...]
+    headline: tuple[str, ...]
     facts: tuple[str, ...]
+    skills: tuple[str, ...]
     name_y: int
-    roles_y: int
-    pills_y: int
+    headline_y: int
     facts_y: int
+    skills_y: int
     height: int
 
 
-def status_width(entries: dict[str, Any], shape: Shape) -> int:
-    """The width of the capsule of the status: a dot, the status, the place."""
-    words: str = entries["status"] + SEPARATOR + entries["place"]
-    # the room of the dot and the two ends of the capsule follow its height
-    return math.ceil(
-        width_of(line=words, kind=shape.status) + 1.7 * shape.status_height
+def sentences_of(profile: Profile) -> list[str]:
+    """The roles as the headline writes them: a sentence each."""
+    return [role + STOP for role in profile.roles]
+
+
+def spread(items: Sequence[str], separator: str, kind: Type, room: float) -> list[str]:
+    """Items on as few lines as the room allows, the lines of about one width."""
+    rows: list[list[int]] = balanced(
+        widths=[width_of(line=item, kind=kind) for item in items],
+        gap=width_of(line=separator, kind=kind),
+        room=room,
     )
+    return [separator.join(items[position] for position in row) for row in rows]
+
+
+def status_width(entries: dict[str, Any], shape: Shape) -> float:
+    """The width of the status: a dot, the status, the place."""
+    words: str = entries["status"] + SEPARATOR + entries["place"]
+    return DOT_ROOM * shape.status.size + width_of(line=words, kind=shape.status)
 
 
 def plan_of(profile: Profile, entries: dict[str, Any], layout: str) -> Plan:
     shape: Shape = SHAPES[layout]
     room: int = shape.width - 2 * shape.margin
-    rows: list[list[int]] = balanced(
-        widths=[shape.pill.width_of(word) for word in profile.pills],
-        gap=shape.pill.gap,
+    headline: list[str] = spread(
+        items=sentences_of(profile=profile),
+        separator=" ",
+        kind=shape.headline,
         room=room,
     )
     facts: list[str] = joined(
         items=entries["facts"], separator=SEPARATOR, kind=shape.facts, room=room
     )
-    name_y: int = shape.top + shape.status_height + shape.name_drop
-    roles_y: int = name_y + shape.roles_drop
-    pills_y: int = roles_y + shape.pills_drop
-    facts_y: int = pills_y + shape.pill.height_of(rows=len(rows)) + shape.facts_drop
+    skills: list[str] = spread(
+        items=profile.skills, separator=SEPARATOR, kind=shape.skills, room=room
+    )
+    name_y: int = shape.top + shape.name_drop
+    headline_y: int = name_y + shape.headline_drop
+    facts_y: int = (
+        headline_y + (len(headline) - 1) * shape.headline_leading + shape.facts_drop
+    )
+    skills_y: int = facts_y + (len(facts) - 1) * shape.facts_leading + shape.skills_drop
     return Plan(
-        rows=tuple(tuple(profile.pills[position] for position in row) for row in rows),
+        headline=tuple(headline),
         facts=tuple(facts),
+        skills=tuple(skills),
         name_y=name_y,
-        roles_y=roles_y,
-        pills_y=pills_y,
+        headline_y=headline_y,
         facts_y=facts_y,
-        height=facts_y + (len(facts) - 1) * shape.facts_leading + shape.bottom,
+        skills_y=skills_y,
+        height=skills_y + (len(skills) - 1) * shape.skills_leading + shape.bottom,
     )
 
 
@@ -182,7 +203,7 @@ def label_of(profile: Profile, entries: dict[str, Any]) -> str:
         ", ".join(profile.roles),
         f"{entries['status']}, {entries['place']}",
         "; ".join(entries["facts"]),
-        ", ".join(profile.pills),
+        ", ".join(profile.skills),
     ]
     return ". ".join(sentences) + "."
 
@@ -194,10 +215,9 @@ def problems(code: str, profile: Profile, entries: dict[str, Any]) -> list[str]:
         room: int = shape.width - 2 * shape.margin
         lines: list[tuple[str, str, float]] = [
             ("the name", profile.name, width_of(line=profile.name, kind=shape.name)),
-            (
-                "the roles",
-                SEPARATOR.join(profile.roles),
-                width_of(line=SEPARATOR.join(profile.roles), kind=shape.roles),
+            *(
+                ("the role", sentence, width_of(line=sentence, kind=shape.headline))
+                for sentence in sentences_of(profile=profile)
             ),
             (
                 f"{code}.toml: [hero] status and place",
@@ -213,8 +233,8 @@ def problems(code: str, profile: Profile, entries: dict[str, Any]) -> list[str]:
                 for fact in entries["facts"]
             ),
             *(
-                ("the capsule", word, shape.pill.width_of(word))
-                for word in profile.pills
+                ("the skill", word, width_of(line=word, kind=shape.skills))
+                for word in profile.skills
             ),
         ]
         found.extend(
@@ -226,56 +246,83 @@ def problems(code: str, profile: Profile, entries: dict[str, Any]) -> list[str]:
     return found
 
 
-def status(entries: dict[str, Any], shape: Shape, palette: Palette) -> list[str]:
-    """The capsule at the top: a green dot, the status, then the place in gray."""
-    height: int = shape.status_height
-    width: int = status_width(entries=entries, shape=shape)
-    left: float = (shape.width - width) / 2
-    middle: float = shape.top + height / 2
-    dot: float = left + 0.6 * height
+def gradients(shape: Shape, plan: Plan, palette: Palette) -> list[str]:
+    """What the headline and the light are filled with."""
+    top: float = plan.headline_y - shape.headline.size
+    bottom: float = plan.headline_y + (len(plan.headline) - 1) * shape.headline_leading
+    fading: str = (
+        f'<stop offset="0" stop-color="{palette.beam}" stop-opacity="0"/>'
+        f'<stop offset="0.5" stop-color="{palette.beam}"/>'
+        f'<stop offset="1" stop-color="{palette.beam}" stop-opacity="0"/>'
+    )
+    glowing: str = (
+        f'<stop offset="0" stop-color="{palette.beam}"/>'
+        f'<stop offset="1" stop-color="{palette.beam}" stop-opacity="0"/>'
+    )
     return [
-        capsule(x=left, y=shape.top, width=width, height=height, palette=palette),
+        "<defs>",
+        # the light crosses the headline from its top left to its bottom right
+        metal(
+            key=METAL,
+            palette=palette,
+            start=(shape.margin, top),
+            end=(shape.width - shape.margin, bottom),
+        ),
+        f'<linearGradient id="{BEAM}">{fading}</linearGradient>',
+        f'<radialGradient id="{BEAM_HALO}">{glowing}</radialGradient>',
+        "</defs>",
+    ]
+
+
+def beam(shape: Shape, plan: Plan, palette: Palette) -> list[str]:
+    """The light at the foot of the card: a hairline that fades at its two ends, in
+    a halo."""
+    middle: float = shape.width / 2
+    y: float = plan.height - shape.beam_rise
+    halo: str = (
+        f'<ellipse cx="{number(middle)}" cy="{number(y)}" rx="{number(shape.beam / 2)}"'
+        f' ry="{number(shape.beam_halo / 2)}" fill="url(#{BEAM_HALO})"'
+        f' opacity="{palette.beam_opacity / 5:.2f}"/>'
+    )
+    hairline: str = (
+        f'<rect x="{number(middle - shape.beam / 2)}" y="{number(y - 0.5)}"'
+        f' width="{shape.beam}" height="1" fill="url(#{BEAM})"'
+        f' opacity="{palette.beam_opacity:.2f}"/>'
+    )
+    return [halo, hairline]
+
+
+def status(entries: dict[str, Any], shape: Shape, palette: Palette) -> list[str]:
+    """The first line: a green dot, the status, then the place in gray."""
+    size: float = shape.status.size
+    left: float = (shape.width - status_width(entries=entries, shape=shape)) / 2
+    dot: float = left + HALO * size
+    middle: float = shape.top - 0.34 * size
+    return [
         # the dot of a status that is live, in its halo
-        disc(x=dot, y=middle, radius=0.27 * height, fill=palette.live, opacity=0.28),
-        disc(x=dot, y=middle, radius=0.15 * height, fill=palette.live),
+        disc(x=dot, y=middle, radius=HALO * size, fill=palette.live, opacity=0.24),
+        disc(x=dot, y=middle, radius=DOT * size, fill=palette.live),
         rich(
             runs=[
                 Run(words=entries["status"], fill=palette.ink),
                 Run(words=SEPARATOR + entries["place"], fill=palette.muted),
             ],
-            x=left + 1.1 * height,
-            y=middle + BASELINE * shape.status.size,
+            x=left + DOT_ROOM * size,
+            y=shape.top,
             kind=shape.status,
             anchor="start",
         ),
     ]
 
 
-def roles(profile: Profile, shape: Shape, palette: Palette, y: float) -> str:
-    """The roles on one line, with a gray dot between two of them."""
-    runs: list[Run] = []
-    for role in profile.roles:
-        if runs:
-            runs.append(Run(words=SEPARATOR, fill=palette.muted))
-        runs.append(Run(words=role, fill=palette.ink))
-    return rich(runs=runs, x=shape.width / 2, y=y, kind=shape.roles, anchor="middle")
-
-
-def pills(plan: Plan, shape: Shape, palette: Palette) -> list[str]:
-    """The rows of capsules, each row in the middle of the picture."""
-    pill: Pill = shape.pill
-    shapes: list[str] = []
-    for number, row in enumerate(plan.rows):
-        shapes.extend(
-            pill_row(
-                words=row,
-                pill=pill,
-                palette=palette,
-                x=(shape.width - pill.row_width(row)) // 2,
-                y=plan.pills_y + number * (pill.height + pill.row_gap),
-            )
-        )
-    return shapes
+def lines(
+    words: Sequence[str], y: float, leading: float, kind: Type, fill: str, shape: Shape
+) -> list[str]:
+    """Lines one under the other, each in the middle of the picture."""
+    return [
+        text(line=line, x=shape.width / 2, y=y + number * leading, kind=kind, fill=fill)
+        for number, line in enumerate(words)
+    ]
 
 
 def render(
@@ -293,34 +340,46 @@ def render(
     palette: Palette = PALETTES[theme]
     shape: Shape = SHAPES[layout]
     plan: Plan = plan_of(profile=profile, entries=entries, layout=layout)
-    middle: float = shape.width / 2
     body: list[str] = [
+        *gradients(shape=shape, plan=plan, palette=palette),
         *card(
             width=shape.width,
             height=plan.height,
             radius=0 if square else shape.radius,
             palette=palette,
-            glows=shape.glows,
         ),
+        *beam(shape=shape, plan=plan, palette=palette),
         *status(entries=entries, shape=shape, palette=palette),
         text(
             line=profile.name,
-            x=middle,
+            x=shape.width / 2,
             y=plan.name_y,
             kind=shape.name,
             fill=palette.ink,
         ),
-        roles(profile=profile, shape=shape, palette=palette, y=plan.roles_y),
-        *pills(plan=plan, shape=shape, palette=palette),
-        *(
-            text(
-                line=line,
-                x=middle,
-                y=plan.facts_y + number * shape.facts_leading,
-                kind=shape.facts,
-                fill=palette.muted,
-            )
-            for number, line in enumerate(plan.facts)
+        *lines(
+            words=plan.headline,
+            y=plan.headline_y,
+            leading=shape.headline_leading,
+            kind=shape.headline,
+            fill=f"url(#{METAL})",
+            shape=shape,
+        ),
+        *lines(
+            words=plan.facts,
+            y=plan.facts_y,
+            leading=shape.facts_leading,
+            kind=shape.facts,
+            fill=palette.muted,
+            shape=shape,
+        ),
+        *lines(
+            words=plan.skills,
+            y=plan.skills_y,
+            leading=shape.skills_leading,
+            kind=shape.skills,
+            fill=palette.faint,
+            shape=shape,
         ),
     ]
     return document(
