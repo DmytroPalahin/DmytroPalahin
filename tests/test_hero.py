@@ -6,7 +6,17 @@ import pytest
 from tests.pictures import SVG, boxes, parsed, spans, title, written
 from tools.content import Profile, Texts, load_all_texts, load_profile
 from tools.draw import LAYOUTS, PALETTES, THEMES
-from tools.hero import SHAPES, Plan, label_of, plan_of, problems, render, size_of
+from tools.hero import (
+    METAL,
+    SHAPES,
+    Plan,
+    label_of,
+    plan_of,
+    problems,
+    render,
+    sentences_of,
+    size_of,
+)
 from tools.languages import DEFAULT
 
 
@@ -66,11 +76,27 @@ def test_a_picture_says_who_i_am_from_the_top(
         assert written(svg=svg) == [
             f"{entries['status']} · {entries['place']}",
             profile.name,
-            " · ".join(profile.roles),
-            *profile.pills,
+            *plan.headline,
             *plan.facts,
+            *plan.skills,
         ]
         assert " · ".join(plan.facts) == " · ".join(entries["facts"])
+        assert " · ".join(plan.skills) == " · ".join(profile.skills)
+
+
+def test_the_roles_are_the_headline_a_sentence_each(
+    profile: Profile, english: dict[str, Any]
+) -> None:
+    assert sentences_of(profile=profile) == [
+        "Data Engineer.",
+        "AI Engineer.",
+        "Analytics.",
+    ]
+    wide: Plan = plan_of(profile=profile, entries=english, layout="wide")
+    narrow: Plan = plan_of(profile=profile, entries=english, layout="narrow")
+    # two rows of about one width, not a last word alone
+    assert wide.headline == ("Data Engineer.", "AI Engineer. Analytics.")
+    assert narrow.headline == ("Data Engineer.", "AI Engineer.", "Analytics.")
 
 
 def test_the_facts_share_a_line_where_they_fit(
@@ -82,16 +108,15 @@ def test_the_facts_share_a_line_where_they_fit(
     assert narrow.facts == tuple(english["facts"])
 
 
-def test_the_capsules_are_spread_over_their_rows(
+def test_the_skills_are_spread_over_their_lines(
     profile: Profile, english: dict[str, Any]
 ) -> None:
     wide: Plan = plan_of(profile=profile, entries=english, layout="wide")
     narrow: Plan = plan_of(profile=profile, entries=english, layout="narrow")
-    assert len(narrow.rows) > len(wide.rows)
-    for plan in (wide, narrow):
-        assert tuple(word for row in plan.rows for word in row) == profile.pills
-        # no capsule is left alone on the last row
-        assert min(len(row) for row in plan.rows) > 1
+    assert wide.skills == (" · ".join(profile.skills),)
+    assert len(narrow.skills) > 1
+    # no skill is left alone on the last line
+    assert min(line.count(" · ") for line in narrow.skills) > 0
 
 
 @pytest.mark.parametrize("layout", LAYOUTS)
@@ -126,11 +151,55 @@ def test_a_picture_is_drawn_in_the_colours_of_its_theme(
         node.text: node.attrib["fill"] for node in root.iter(f"{SVG}text")
     }
     assert fills[profile.name] == PALETTES[theme].ink
+    assert fills[english["status"]] == PALETTES[theme].ink
     assert fills[f"· {english['place']}"] == PALETTES[theme].muted
-    # the dot between two roles is gray, the roles are not
-    assert fills["·"] == PALETTES[theme].muted
-    assert fills[profile.roles[0]] == PALETTES[theme].ink
+    assert fills[" · ".join(english["facts"])] == PALETTES[theme].muted
+    assert fills[" · ".join(profile.skills)] == PALETTES[theme].faint
     assert f'fill="{PALETTES[theme].live}"' in svg
+
+
+@pytest.mark.parametrize("layout", LAYOUTS)
+@pytest.mark.parametrize("theme", THEMES)
+def test_the_headline_has_the_grays_of_a_metal(
+    theme: str, layout: str, profile: Profile, english: dict[str, Any]
+) -> None:
+    svg: str = render(profile=profile, entries=english, theme=theme, layout=layout)
+    root = parsed(svg=svg)
+    plan: Plan = plan_of(profile=profile, entries=english, layout=layout)
+    fills: dict[str | None, str] = {
+        node.text: node.attrib["fill"] for node in root.iter(f"{SVG}text")
+    }
+    assert {fills[line] for line in plan.headline} == {f"url(#{METAL})"}
+    (gradient,) = (
+        node for node in root.iter(f"{SVG}linearGradient") if node.attrib["id"] == METAL
+    )
+    assert [stop.attrib["stop-color"] for stop in gradient] == [
+        colour for _, colour in PALETTES[theme].metal
+    ]
+    # one gradient for the rows: from above the first one to the baseline of the last
+    shape = SHAPES[layout]
+    assert float(gradient.attrib["y1"]) == plan.headline_y - shape.headline.size
+    assert float(gradient.attrib["y2"]) == (
+        plan.headline_y + (len(plan.headline) - 1) * shape.headline_leading
+    )
+
+
+@pytest.mark.parametrize("layout", LAYOUTS)
+def test_a_light_fades_at_the_foot_of_the_card(
+    layout: str, profile: Profile, english: dict[str, Any]
+) -> None:
+    svg: str = render(profile=profile, entries=english, theme="dark", layout=layout)
+    shape = SHAPES[layout]
+    width, height = size_of(profile=profile, entries=english, layout=layout)
+    _, hairline = boxes(svg=svg)
+    left, top, right, bottom = hairline
+    assert (right - left, bottom - top) == (shape.beam, 1)
+    # in the middle of the card, under the last line
+    assert (left + right) / 2 == width / 2
+    assert (top + bottom) / 2 == height - shape.beam_rise
+    halo = parsed(svg=svg).find(f".//{SVG}ellipse")
+    assert halo is not None
+    assert float(halo.attrib["cy"]) + float(halo.attrib["ry"]) <= height
 
 
 def test_the_title_says_every_word_of_the_picture(
@@ -142,7 +211,7 @@ def test_the_title_says_every_word_of_the_picture(
     words: list[str] = [
         profile.name,
         *profile.roles,
-        *profile.pills,
+        *profile.skills,
         english["status"],
         english["place"],
         *english["facts"],
@@ -176,12 +245,12 @@ def test_a_name_too_long_for_its_pictures_is_reported(
 ) -> None:
     long: Profile = replace(profile, name="Dmytro Oleksandrovych Palahin-Kovalenko")
     found: list[str] = problems(code="en", profile=long, entries=english)
-    assert len(found) == len(LAYOUTS)
-    assert found[0].startswith(
+    # the name is small type: it is the narrow picture that it leaves first
+    (reported,) = found
+    assert reported.startswith(
         "the name: 'Dmytro Oleksandrovych Palahin-Kovalenko' needs "
     )
-    assert found[0].endswith(" pixels, the wide picture has 768")
-    assert found[1].endswith(" pixels, the narrow picture has 320")
+    assert reported.endswith(" pixels, the narrow picture has 320")
 
 
 def test_a_line_of_a_language_too_long_is_reported_with_its_file(
@@ -213,21 +282,26 @@ def test_a_status_too_long_is_reported(
     assert found[-1].endswith(" pixels, the narrow picture has 320")
 
 
-def test_roles_or_a_capsule_too_wide_are_reported(
+def test_a_role_or_a_skill_too_wide_is_reported(
     profile: Profile, english: dict[str, Any]
 ) -> None:
     crowded: Profile = replace(
         profile,
-        roles=(*profile.roles, "Machine Learning Engineer", "Platform Engineer"),
+        roles=(*profile.roles, "ML Engineer", "Platform Engineer"),
     )
     found: list[str] = problems(code="en", profile=crowded, entries=english)
-    assert len(found) == len(LAYOUTS)
-    assert all(line.startswith("the roles: 'Data Engineer · ") for line in found)
+    # a role more is a row more, not a line too wide
+    assert found == []
 
-    capsule: str = "Everything a modern data platform runs on in production"
-    wordy: Profile = replace(profile, pills=(*profile.pills, capsule))
-    reported: str = (
-        f"the capsule: '{capsule}' needs {SHAPES['narrow'].pill.width_of(capsule)}"
-        " pixels, the narrow picture has 320"
-    )
-    assert problems(code="en", profile=wordy, entries=english) == [reported]
+    role: str = "Machine Learning Platform Engineer"
+    long: Profile = replace(profile, roles=(*profile.roles, role))
+    found = problems(code="en", profile=long, entries=english)
+    assert len(found) == len(LAYOUTS)
+    assert all(line.startswith(f"the role: '{role}.' needs ") for line in found)
+
+    skill: str = "Everything a modern data platform runs on in production"
+    wordy: Profile = replace(profile, skills=(*profile.skills, skill))
+    found = problems(code="en", profile=wordy, entries=english)
+    assert len(found) == 1
+    assert found[0].startswith(f"the skill: '{skill}' needs ")
+    assert found[0].endswith(" pixels, the narrow picture has 320")
