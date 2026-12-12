@@ -5,11 +5,10 @@
 status = "Open to opportunities"
 place = "Paris"
 # the facts of the last line: on one line where they fit, else one under the other
-facts = ["Sup Galilée engineer", "3-year apprenticeship at Société Générale Assurances"]
+facts = ["Computer Science Engineer", "Sup Galilée School of Engineering", "3 years at Société Générale Assurances"]
 
 [text]
 intro = "From data migration to tooling for data teams, the same standard: rigorous validation, technical autonomy and attention to business needs."
-practices = "My recent repositories follow one standard; git-cheat-sheet shows it in full:"
 footer = "This page is written from data files by tested code: [how it is built]({this_page})."
 
 [headings]
@@ -18,21 +17,19 @@ stack = "Stack"
 projects = "Projects"
 more = "More repositories"
 experience = "Experience"
-practices = "How I work"
 
 [highlights]
 # a tile of the picture of the figures: a figure, then the line under it
-years = { figure = "3 years", caption = "as Data Engineer / MLOps at Société Générale Assurances" }
-migration = { figure = "500+ GB", caption = "of SAS datasets moved to AWS S3 by a pipeline I automated" }
-extensions = { figure = "30+", caption = "data scientists and analysts use the VS Code extensions I built" }
+studies = { figure = "5 years", caption = "of mathematics and computer science, up to the engineering degree" }
+languages = { figure = "4", caption = "languages — English C1, French C1, Ukrainian, Russian" }
 projects = { figure = "10", caption = "public projects with tests, documentation and CI" }
+awards = { figure = "3", caption = "awards, among them laureate of the Georges Besse Foundation" }
 
 [glance]
-# the rows of the table under the picture of the figures
-focus = { label = "Focus", value = "Data pipelines and migrations · AI agents and LLM tooling · analytics and data quality" }
-education = { label = "Education", value = "Diplôme d’ingénieur in Computer Science (Master’s level), Sup Galilée, 2023–2026 · Integrated preparatory programme, Université Sorbonne Paris Nord, 2021–2023" }
-languages = { label = "Languages", value = "English C1 · French C1 · Ukrainian native · Russian bilingual" }
-interests = { label = "Interests", value = "Applied mathematics and optimisation · quantitative research · systematic trading and market data" }
+# the rows of the table under the picture of the figures: a few words each
+focus = { label = "Focus", value = "Data pipelines · AI agents · Analytics" }
+education = { label = "Education", value = "Diplôme d’ingénieur in Computer Science, Master’s level · Sup Galilée · 2026" }
+interests = { label = "Interests", value = "Optimisation · Quantitative research · Systematic trading" }
 
 [table]
 # the header of the table of the projects
@@ -71,10 +68,14 @@ portfolio-classic = "a multilingual portfolio website in PHP and XSLT"
 
 [experience]
 role = "**Data Engineer / MLOps, apprenticeship** · Société Générale Assurances, La Défense · 09/2023 – 08/2026"
-sas-migration = "**Automated SAS → Python migration** built on GitHub Copilot: prompt engineering, reusable Skills and persistent context, validated by a two-tier test suite."
-s3-pipeline = "**Migration pipeline moving 500+ GB of SAS datasets to AWS S3**, designed and automated, which opened them to the data teams."
-vscode-extensions = "**3 VS Code extensions** built and shipped for the internal data platform used by 30+ data scientists and analysts; maintained 35+ extensions and `code-server` for 40+ users."
-callbot-monitoring = "**Monitoring dashboard tracking 10+ operational KPIs** for the Zaion callbot, and an analysis of one year of production data that identified the main error causes and led to 3 recommendations."
+summary = "19 missions in three years at the Data Lab: tooling for the data platform, data analysis, data engineering and the move from SAS to Python. The [apprenticeship report]({report}) describes each one."
+sas-migration = "**SAS → Python migration system built on AI agents (GitHub Copilot)**: a 5-step workflow, specialised Skills, persistent context, a module that replaces the SAS macros and two levels of tests."
+s3-pipeline = "**Migration pipeline for 500+ GB of SAS datasets**, from SMB network shares to AWS S3: 4 Python libraries benchmarked, streaming multipart upload for files over 5 GB."
+sas-inventory = "**Automated inventory of 500+ SAS programs**: execution metadata, commit history, dependency mapping and a migration priority score, presented to managers."
+callbot-evaluation = "**Evaluation of the Zaion callbot on one year of data**: record matching without a common identifier, a confusion matrix (about 80% of call reasons recognised), a decision tree on the recognition errors and 3 recommendations."
+callbot-monitoring = "**Apache Superset dashboard that monitors the callbot**: 10+ operational KPIs, computed in SQL on PostgreSQL JSONB data."
+vscode-extensions = "**3 VS Code extensions** used every day by 30+ data scientists and analysts, among them live CPU, RAM and GPU monitoring and the time left before a JupyterHub session is cleaned up."
+platform = "**`code-server` and 35+ internal extensions maintained for 40+ users** through version upgrades: compatibility tests, installation scripts, and Ruff with BasedPyright in place of Flake8 and Pyright (analysis about 10× faster)."
 publication_label = "Publication"
 publication = "Impulse noise filtering method for video images, *Informatics and Mathematical Methods in Simulation*, Vol. 11 (2021), No. 4 ([repository]({publication}))"
 
@@ -86,10 +87,4 @@ cloud = "Cloud and databases"
 platform = "Platform and delivery"
 quality = "Quality and tooling"
 analytics = "Analytics"
-
-[practices]
-protected-main = "**Protected `main`.** A change arrives through a pull request with signed commits and one required check; the rules are [kept as code]({rulesets}) and [tested]({rulesets_test})."
-supply-chain = "**Supply chain.** Every GitHub Action is pinned to a commit hash, workflow tokens are read-only by default, [zizmor and actionlint]({hooks}) audit the workflows, and a release carries a [build-provenance attestation]({attestation})."
-reproducible = "**Reproducible environments.** uv with a committed lockfile, and [CI that fails]({ci}) when the lockfile is out of date."
-quality-gates = "**Checks before review.** Ruff, ty and pytest run as [pre-commit hooks]({hooks}) and again in CI, behind a single required check."
-written-down = "**Decisions written down.** An [architecture document]({architecture}), a [changelog]({changelog}) and Conventional Commits."
+foundations = "Computer science and mathematics"

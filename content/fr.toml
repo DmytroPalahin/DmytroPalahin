@@ -4,11 +4,10 @@
 [hero]
 status = "Ouvert aux opportunités"
 place = "Paris"
-facts = ["Ingénieur Sup Galilée", "3 ans d’alternance à Société Générale Assurances"]
+facts = ["Computer Science Engineer", "École d’ingénieurs Sup Galilée", "3 ans chez Société Générale Assurances"]
 
 [text]
 intro = "De la migration de données à l’outillage des équipes, une même exigence : rigueur de validation, autonomie technique et sens du besoin métier."
-practices = "Mes dépôts récents suivent un même standard ; git-cheat-sheet le montre en entier :"
 footer = "Cette page est écrite à partir de fichiers de données par du code testé : [comment elle est construite]({this_page})."
 
 [headings]
@@ -17,19 +16,17 @@ stack = "Stack"
 projects = "Projets"
 more = "Autres dépôts"
 experience = "Expérience"
-practices = "Ma façon de travailler"
 
 [highlights]
-years = { figure = "3 ans", caption = "Data Engineer / MLOps chez Société Générale Assurances" }
-migration = { figure = "500+ Go", caption = "de datasets SAS migrés vers AWS S3 par un pipeline que j’ai automatisé" }
-extensions = { figure = "30+", caption = "Data Scientists et Analysts utilisent les extensions VS Code que j’ai développées" }
+studies = { figure = "Bac+5", caption = "en mathématiques et informatique, jusqu’au diplôme d’ingénieur" }
+languages = { figure = "4", caption = "langues — français C1, anglais C1, ukrainien, russe" }
 projects = { figure = "10", caption = "projets publics avec tests, documentation et CI" }
+awards = { figure = "3", caption = "distinctions, dont lauréat de la Fondation Georges Besse" }
 
 [glance]
-focus = { label = "Domaines", value = "Pipelines et migrations de données · agents IA et outillage LLM · analytics et qualité des données" }
-education = { label = "Formation", value = "Diplôme d’ingénieur en informatique, Sup Galilée, 2023–2026 · Classe préparatoire intégrée, Université Sorbonne Paris Nord, 2021–2023" }
-languages = { label = "Langues", value = "Français C1 · Anglais C1 · Ukrainien natif · Russe bilingue" }
-interests = { label = "Centres d’intérêt", value = "Mathématiques appliquées et optimisation · recherche quantitative · trading systématique et données de marché" }
+focus = { label = "Domaines", value = "Pipelines de données · Agents IA · Analytics" }
+education = { label = "Formation", value = "Diplôme d’ingénieur en informatique · Sup Galilée · 2026" }
+interests = { label = "Centres d’intérêt", value = "Optimisation · Recherche quantitative · Trading systématique" }
 
 [table]
 project = "Projet"
@@ -67,10 +64,14 @@ portfolio-classic = "un site portfolio multilingue en PHP et XSLT"
 
 [experience]
 role = "**Data Engineer / MLOps, alternance** · Société Générale Assurances, La Défense · 09/2023 – 08/2026"
-sas-migration = "**Migration automatisée SAS → Python** basée sur GitHub Copilot : prompt engineering, Skills réutilisables et contexte persistant, validée par une suite de tests à deux niveaux."
-s3-pipeline = "**Pipeline de migration de 500+ Go de datasets SAS vers AWS S3**, conçu et automatisé, qui les a ouverts aux équipes Data."
-vscode-extensions = "**3 extensions VS Code** développées et déployées pour la plateforme Data interne utilisée par 30+ Data Scientists et Analysts ; maintenance de 35+ extensions et de `code-server` pour 40+ utilisateurs."
-callbot-monitoring = "**Dashboard de monitoring suivant 10+ KPI opérationnels** pour le callbot Zaion, et analyse d’un an de données de production qui a identifié les principales causes d’erreurs et abouti à 3 recommandations."
+summary = "19 missions en trois ans au Data Lab : outillage de la plateforme Data, analyse de données, data engineering et passage de SAS à Python. Le [rapport d’alternance]({report}) décrit chacune."
+sas-migration = "**Système de migration SAS → Python par agents IA (GitHub Copilot)** : workflow en 5 étapes, Skills spécialisées, contexte persistant, module remplaçant les macros SAS et tests à deux niveaux."
+s3-pipeline = "**Pipeline de migration de 500+ Go de datasets SAS**, des partages réseau SMB vers AWS S3 : 4 bibliothèques Python comparées, upload multipart en streaming pour les fichiers de plus de 5 Go."
+sas-inventory = "**Inventaire automatisé de 500+ programmes SAS** : métadonnées d’exécution, historique des commits, cartographie des dépendances et score de priorité de migration, présentés aux managers."
+callbot-evaluation = "**Évaluation du callbot Zaion sur un an de données** : rapprochement d’enregistrements sans identifiant commun, matrice de confusion (environ 80 % des motifs d’appel reconnus), arbre de décision sur les erreurs de reconnaissance et 3 recommandations."
+callbot-monitoring = "**Dashboard Apache Superset de suivi du callbot** : 10+ KPI opérationnels, calculés en SQL sur des données JSONB de PostgreSQL."
+vscode-extensions = "**3 extensions VS Code** utilisées chaque jour par 30+ Data Scientists et Data Analysts, dont le suivi en temps réel du CPU, de la RAM et du GPU et le temps restant avant le nettoyage d’une session JupyterHub."
+platform = "**`code-server` et 35+ extensions internes maintenus pour 40+ utilisateurs** au fil des montées de version : tests de compatibilité, scripts d’installation, et Ruff avec BasedPyright à la place de Flake8 et Pyright (analyse environ 10 fois plus rapide)."
 publication_label = "Publication"
 publication = "Méthode de filtrage du bruit impulsionnel dans les images vidéo, *Informatics and Mathematical Methods in Simulation*, vol. 11 (2021), n° 4 ([dépôt]({publication}))"
 
@@ -82,10 +83,4 @@ cloud = "Cloud et bases de données"
 platform = "Plateforme et déploiement"
 quality = "Qualité et outillage"
 analytics = "Analytics"
-
-[practices]
-protected-main = "**`main` protégée.** Une modification passe par une pull request aux commits signés et par un seul contrôle obligatoire ; les règles sont [versionnées dans le dépôt]({rulesets}) et [testées]({rulesets_test})."
-supply-chain = "**Chaîne d’approvisionnement.** Chaque GitHub Action est épinglée à un hash de commit, les jetons des workflows sont en lecture seule par défaut, [zizmor et actionlint]({hooks}) auditent les workflows, et une release porte une [attestation de provenance]({attestation})."
-reproducible = "**Environnements reproductibles.** uv avec un fichier de verrouillage versionné, et une [CI qui échoue]({ci}) quand il n’est plus à jour."
-quality-gates = "**Contrôles avant la revue.** Ruff, ty et pytest s’exécutent en [hooks pre-commit]({hooks}) puis en CI, derrière un seul contrôle obligatoire."
-written-down = "**Décisions écrites.** Un [document d’architecture]({architecture}), un [changelog]({changelog}) et des Conventional Commits."
+foundations = "Informatique et mathématiques"
