@@ -14,7 +14,6 @@ from tools.hero import (
     plan_of,
     problems,
     render,
-    sentences_of,
     size_of,
 )
 from tools.languages import DEFAULT
@@ -84,19 +83,23 @@ def test_a_picture_says_who_i_am_from_the_top(
         assert " · ".join(plan.skills) == " · ".join(profile.skills)
 
 
-def test_the_roles_are_the_headline_a_sentence_each(
-    profile: Profile, english: dict[str, Any]
+@pytest.mark.parametrize("layout", LAYOUTS)
+def test_the_roles_are_the_headline_one_to_a_row(
+    layout: str, profile: Profile, english: dict[str, Any]
 ) -> None:
-    assert sentences_of(profile=profile) == [
-        "Data Engineer.",
-        "AI Engineer.",
-        "Analytics.",
-    ]
-    wide: Plan = plan_of(profile=profile, entries=english, layout="wide")
-    narrow: Plan = plan_of(profile=profile, entries=english, layout="narrow")
-    # two rows of about one width, not a last word alone
-    assert wide.headline == ("Data Engineer.", "AI Engineer. Analytics.")
-    assert narrow.headline == ("Data Engineer.", "AI Engineer.", "Analytics.")
+    plan: Plan = plan_of(profile=profile, entries=english, layout=layout)
+    # as profile.toml writes them: a role is not a sentence, it has no period
+    assert plan.headline == ("Data Engineer", "AI Engineer", "Analytics")
+    assert plan.headline == profile.roles
+
+
+def test_a_role_more_is_a_row_more(profile: Profile, english: dict[str, Any]) -> None:
+    longer: Profile = replace(profile, roles=(*profile.roles, "ML Engineer"))
+    shape = SHAPES["narrow"]
+    before: Plan = plan_of(profile=profile, entries=english, layout="narrow")
+    after: Plan = plan_of(profile=longer, entries=english, layout="narrow")
+    assert after.headline == longer.roles
+    assert after.height - before.height == shape.headline_leading
 
 
 def test_the_facts_share_a_line_where_they_fit(
@@ -297,7 +300,7 @@ def test_a_role_or_a_skill_too_wide_is_reported(
     long: Profile = replace(profile, roles=(*profile.roles, role))
     found = problems(code="en", profile=long, entries=english)
     assert len(found) == len(LAYOUTS)
-    assert all(line.startswith(f"the role: '{role}.' needs ") for line in found)
+    assert all(line.startswith(f"the role: '{role}' needs ") for line in found)
 
     skill: str = "Everything a modern data platform runs on in production"
     wordy: Profile = replace(profile, skills=(*profile.skills, skill))
