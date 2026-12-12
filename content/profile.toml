@@ -19,6 +19,11 @@ skills = [
     "Docker", "Kubernetes", "MLOps", "LLMs", "RAG", "AI Agents",
 ]
 
+# ---- at a glance ----
+# The facts under the sentence of the block, in their order. A language names each one and
+# gives its words: a table [glance.<fact>] of its file.
+glance = ["place", "mode", "degree", "languages"]
+
 # ---- more repositories ----
 # Every other public repository, one line each. No private repository is listed. A
 # repository leaves this list for a group of projects once it has its checks and its
