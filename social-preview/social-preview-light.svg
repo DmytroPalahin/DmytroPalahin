@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="1280" height="640" role="img">
-<title>Dmytro Palahin. Data Engineer, AI Engineer, Analytics. Open to opportunities, Paris. Sup Galilée engineer; 3-year apprenticeship at Société Générale Assurances. Python, SQL, AWS S3, Azure, Airflow, dbt, Git, Docker, Kubernetes, MLOps, LLMs, RAG, AI Agents.</title>
+<title>Dmytro Palahin. Data Engineer, AI Engineer, Analytics. Open to opportunities, Paris. Computer Science Engineer; Sup Galilée School of Engineering; 3 years at Société Générale Assurances. Python, SQL, AWS S3, Azure, Airflow, dbt, Git, Docker, Kubernetes, MLOps, LLMs, RAG, AI Agents.</title>
 <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif">
 <defs>
 <radialGradient id="card-glow-0"><stop offset="0" stop-color="#b9d0ff"/><stop offset="1" stop-color="#b9d0ff" stop-opacity="0"/></radialGradient>
@@ -11,38 +11,38 @@
 <circle cx="850" cy="470" r="330" fill="url(#card-glow-0)" opacity="0.55"/>
 <circle cx="630" cy="550" r="300" fill="url(#card-glow-1)" opacity="0.44"/>
 </g>
-<rect x="319.5" y="52.5" width="241" height="29" rx="14.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
-<circle cx="337" cy="67" r="8.1" fill="#34c759" opacity="0.28"/>
-<circle cx="337" cy="67" r="4.5" fill="#34c759" opacity="1.00"/>
-<text x="352" y="72.1" font-size="14.5" font-weight="500" text-anchor="start" textLength="190.3"><tspan fill="#1d1d1f">Open to opportunities</tspan><tspan fill="#6e6e73"> · Paris</tspan></text>
-<text x="440" y="166" font-size="66" font-weight="600" text-anchor="middle" textLength="431.4"><tspan fill="#1d1d1f">Dmytro Palahin</tspan></text>
-<text x="440" y="220" font-size="30" font-weight="600" text-anchor="middle" textLength="503.1"><tspan fill="#1d1d1f">Data Engineer</tspan><tspan fill="#6e6e73"> · </tspan><tspan fill="#1d1d1f">AI Engineer</tspan><tspan fill="#6e6e73"> · </tspan><tspan fill="#1d1d1f">Analytics</tspan></text>
-<rect x="165.5" y="266.5" width="81" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
-<text x="206" y="287.4" font-size="15.5" font-weight="500" text-anchor="middle" textLength="51"><tspan fill="#1d1d1f">Python</tspan></text>
-<rect x="256.5" y="266.5" width="61" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
-<text x="287" y="287.4" font-size="15.5" font-weight="500" text-anchor="middle" textLength="31.3"><tspan fill="#1d1d1f">SQL</tspan></text>
-<rect x="327.5" y="266.5" width="90" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
-<text x="372.5" y="287.4" font-size="15.5" font-weight="500" text-anchor="middle" textLength="60.3"><tspan fill="#1d1d1f">AWS S3</tspan></text>
-<rect x="427.5" y="266.5" width="72" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
-<text x="463.5" y="287.4" font-size="15.5" font-weight="500" text-anchor="middle" textLength="42.3"><tspan fill="#1d1d1f">Azure</tspan></text>
-<rect x="509.5" y="266.5" width="80" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
-<text x="549.5" y="287.4" font-size="15.5" font-weight="500" text-anchor="middle" textLength="50.5"><tspan fill="#1d1d1f">Airflow</tspan></text>
-<rect x="599.5" y="266.5" width="54" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
-<text x="626.5" y="287.4" font-size="15.5" font-weight="500" text-anchor="middle" textLength="24.3"><tspan fill="#1d1d1f">dbt</tspan></text>
-<rect x="663.5" y="266.5" width="50" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
-<text x="688.5" y="287.4" font-size="15.5" font-weight="500" text-anchor="middle" textLength="20.9"><tspan fill="#1d1d1f">Git</tspan></text>
-<rect x="161.5" y="306.5" width="81" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
-<text x="202" y="327.4" font-size="15.5" font-weight="500" text-anchor="middle" textLength="51.8"><tspan fill="#1d1d1f">Docker</tspan></text>
-<rect x="252.5" y="306.5" width="113" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
-<text x="309" y="327.4" font-size="15.5" font-weight="500" text-anchor="middle" textLength="83.1"><tspan fill="#1d1d1f">Kubernetes</tspan></text>
-<rect x="375.5" y="306.5" width="82" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
-<text x="416.5" y="327.4" font-size="15.5" font-weight="500" text-anchor="middle" textLength="52.7"><tspan fill="#1d1d1f">MLOps</tspan></text>
-<rect x="467.5" y="306.5" width="69" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
-<text x="502" y="327.4" font-size="15.5" font-weight="500" text-anchor="middle" textLength="39.8"><tspan fill="#1d1d1f">LLMs</tspan></text>
-<rect x="546.5" y="306.5" width="63" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
-<text x="578" y="327.4" font-size="15.5" font-weight="500" text-anchor="middle" textLength="33.1"><tspan fill="#1d1d1f">RAG</tspan></text>
-<rect x="619.5" y="306.5" width="99" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
-<text x="669" y="327.4" font-size="15.5" font-weight="500" text-anchor="middle" textLength="69.8"><tspan fill="#1d1d1f">AI Agents</tspan></text>
-<text x="440" y="384" font-size="15" font-weight="400" text-anchor="middle" textLength="522"><tspan fill="#6e6e73">Sup Galilée engineer · 3-year apprenticeship at Société Générale Assurances</tspan></text>
+<rect x="319.5" y="58.5" width="241" height="29" rx="14.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
+<circle cx="337" cy="73" r="8.1" fill="#34c759" opacity="0.28"/>
+<circle cx="337" cy="73" r="4.5" fill="#34c759" opacity="1.00"/>
+<g><text x="352" y="78.1" font-size="14.5" font-weight="500" fill="#1d1d1f" textLength="146.9">Open to opportunities</text><text x="502" y="78.1" font-size="14.5" font-weight="500" fill="#6e6e73" textLength="40.2">· Paris</text></g>
+<text x="282" y="160" font-size="48" font-weight="600" fill="#1d1d1f" textLength="316">Dmytro Palahin</text>
+<g><text x="204.6" y="206" font-size="28" font-weight="600" fill="#1d1d1f" textLength="176.5">Data Engineer</text><text x="386.8" y="206" font-size="28" font-weight="600" fill="#6e6e73" textLength="6.4">·</text><text x="398.9" y="206" font-size="28" font-weight="600" fill="#1d1d1f" textLength="142.9">AI Engineer</text><text x="547.6" y="206" font-size="28" font-weight="600" fill="#6e6e73" textLength="6.4">·</text><text x="559.7" y="206" font-size="28" font-weight="600" fill="#1d1d1f" textLength="115.7">Analytics</text></g>
+<rect x="165.5" y="254.5" width="81" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
+<text x="180.5" y="275.4" font-size="15.5" font-weight="500" fill="#1d1d1f" textLength="51">Python</text>
+<rect x="256.5" y="254.5" width="61" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
+<text x="271.3" y="275.4" font-size="15.5" font-weight="500" fill="#1d1d1f" textLength="31.3">SQL</text>
+<rect x="327.5" y="254.5" width="90" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
+<text x="342.3" y="275.4" font-size="15.5" font-weight="500" fill="#1d1d1f" textLength="60.3">AWS S3</text>
+<rect x="427.5" y="254.5" width="72" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
+<text x="442.4" y="275.4" font-size="15.5" font-weight="500" fill="#1d1d1f" textLength="42.3">Azure</text>
+<rect x="509.5" y="254.5" width="80" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
+<text x="524.3" y="275.4" font-size="15.5" font-weight="500" fill="#1d1d1f" textLength="50.5">Airflow</text>
+<rect x="599.5" y="254.5" width="54" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
+<text x="614.4" y="275.4" font-size="15.5" font-weight="500" fill="#1d1d1f" textLength="24.3">dbt</text>
+<rect x="663.5" y="254.5" width="50" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
+<text x="678.1" y="275.4" font-size="15.5" font-weight="500" fill="#1d1d1f" textLength="20.9">Git</text>
+<rect x="161.5" y="294.5" width="81" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
+<text x="176.1" y="315.4" font-size="15.5" font-weight="500" fill="#1d1d1f" textLength="51.8">Docker</text>
+<rect x="252.5" y="294.5" width="113" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
+<text x="267.4" y="315.4" font-size="15.5" font-weight="500" fill="#1d1d1f" textLength="83.1">Kubernetes</text>
+<rect x="375.5" y="294.5" width="82" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
+<text x="390.1" y="315.4" font-size="15.5" font-weight="500" fill="#1d1d1f" textLength="52.7">MLOps</text>
+<rect x="467.5" y="294.5" width="69" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
+<text x="482.1" y="315.4" font-size="15.5" font-weight="500" fill="#1d1d1f" textLength="39.8">LLMs</text>
+<rect x="546.5" y="294.5" width="63" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
+<text x="561.5" y="315.4" font-size="15.5" font-weight="500" fill="#1d1d1f" textLength="33.1">RAG</text>
+<rect x="619.5" y="294.5" width="99" height="31" rx="15.5" fill="#ffffff" fill-opacity="0.65" stroke="#d2d2d7"/>
+<text x="634.1" y="315.4" font-size="15.5" font-weight="500" fill="#1d1d1f" textLength="69.8">AI Agents</text>
+<text x="84.9" y="376" font-size="15" font-weight="400" fill="#6e6e73" textLength="710.2">Computer Science Engineer · Sup Galilée School of Engineering · 3 years at Société Générale Assurances</text>
 </g>
 </svg>
