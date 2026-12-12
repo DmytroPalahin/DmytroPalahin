@@ -43,8 +43,8 @@ make preview                                     # dist/preview/<language>.html,
   readable and balanced. GitHub alone shows the final result.
 - The build writes nothing, and says why, when a language lacks a sentence or has one that `profile.toml`
   does not list, when a repository is listed twice, when a technology is in two areas of the stack, when
-  a sentence names a proof that `[evidence]` does not have, or when a line, a word or a capsule is too
-  wide for its picture.
+  a sentence names a proof that `[evidence]` does not have, or when a line or a word is too wide for
+  its picture.
 - A repository moves from **More repositories** to a group of **Projects** once it has its checks and
   its documentation: move its name in `profile.toml`, with its technologies, and its sentence from
   `[more]` to `[projects]` in each language.
@@ -63,8 +63,8 @@ make preview                                     # dist/preview/<language>.html,
   | the stack | `[[stack]]` of `profile.toml`: the technologies of each area; `[stack]` of a language: the name of an area |
   | a button | `[[buttons]]` of `profile.toml`: a word and a key of `[links]`; the CV is the one of the language |
 
-- A new technology goes into one area of `[[stack]]`: the build draws its capsule and breaks the rows
-  again. The table of widths ([`tools/advances.json`](tools/advances.json)) covers Latin and Cyrillic
+- A new technology goes into one area of `[[stack]]`: the build writes it after the others and breaks
+  the lines again. The table of widths ([`tools/advances.json`](tools/advances.json)) covers Latin and Cyrillic
   letters; a character it does not have counts as a wide one, and a test names it.
 - The files of Ukrainian are named `ua`, the code a reader looks for; the language is `uk` in ISO 639-1,
   and that code is used where HTML needs it only.
@@ -350,7 +350,7 @@ short summary in English, in the imperative. The form is that of
 | --- | --- |
 | `make build-check` or CI says `out of date: README.md` | a README or a picture was edited by hand, or `content/` changed without a build: `make build`, then commit the files it wrote |
 | the build prints `error: fr.toml: [projects] has no entry '…'` | `profile.toml` lists something a language has no sentence for: add the entry to that language |
-| the build prints `… needs 349 pixels, the narrow picture has 320` | a line, a word or a capsule is too wide for its picture: shorten the entry the message names |
+| the build prints `… needs 349 pixels, the narrow picture has 320` | a line or a word is too wide for its picture: shorten the entry the message names |
 | the build prints `social preview: the wide picture of the top is 880 x 462 pixels` | the facts of `[hero]` in `en.toml` no longer fit one row: shorten them, the top is also the [social preview](#social-preview) |
 | a hook changed a file and stopped the commit | look at the change, `git add` it, commit again |
 | `uv` fails with `The lockfile … needs to be updated` | `pyproject.toml` changed without `uv.lock`: `uv lock`, then commit both |
