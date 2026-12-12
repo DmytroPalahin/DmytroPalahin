@@ -12,9 +12,9 @@
 </p>
 
 <p>
-<a href="https://github.com/DmytroPalahin/cv-latex/raw/main/src/en/cv-dmytro-palahin-en.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/cv-dark.svg"><img src="assets/buttons/cv-light.svg" height="40" alt="CV · PDF"></picture></a>
-<a href="https://www.linkedin.com/in/dmytro-palahin/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/linkedin-dark.svg"><img src="assets/buttons/linkedin-light.svg" height="40" alt="LinkedIn"></picture></a>
-<a href="mailto:dmytro.palahin@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/email-dark.svg"><img src="assets/buttons/email-light.svg" height="40" alt="Email"></picture></a>
+<a href="https://github.com/DmytroPalahin/cv-latex/raw/main/src/en/cv-dmytro-palahin-en.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/cv-dark.svg"><img src="assets/buttons/cv-light.svg" height="42" alt="Download CV"></picture></a>
+<a href="https://www.linkedin.com/in/dmytro-palahin/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/linkedin-dark.svg"><img src="assets/buttons/linkedin-light.svg" height="42" alt="LinkedIn"></picture></a>
+<a href="mailto:dmytro.palahin@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/email-dark.svg"><img src="assets/buttons/email-light.svg" height="42" alt="Email"></picture></a>
 </p>
 
 Від міграції даних до інструментів для дата-команд — один стандарт: сувора валідація, технічна самостійність і увага до потреб бізнесу.
