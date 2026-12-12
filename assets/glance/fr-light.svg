@@ -1,54 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 169" width="880" height="169" role="img">
-<title>3 ans: Data Engineer / MLOps chez Société Générale Assurances. 500+ Go: de datasets SAS migrés vers AWS S3 par un pipeline que j’ai automatisé. 30+: Data Scientists et Analysts utilisent les extensions VS Code que j’ai développées. 10: projets publics avec tests, documentation et CI.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 150" width="880" height="150" role="img">
+<title>Bac+5: en mathématiques et informatique, jusqu’au diplôme d’ingénieur. 4: langues — français C1, anglais C1, ukrainien, russe. 10: projets publics avec tests, documentation et CI. 3: distinctions, dont lauréat de la Fondation Georges Besse.</title>
 <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif">
 <defs>
 <radialGradient id="tile-0-glow-0"><stop offset="0" stop-color="#b9d0ff"/><stop offset="1" stop-color="#b9d0ff" stop-opacity="0"/></radialGradient>
-<clipPath id="tile-0"><rect x="0" y="0" width="208" height="169" rx="22"/></clipPath>
+<clipPath id="tile-0"><rect x="0" y="0" width="208" height="150" rx="22"/></clipPath>
 </defs>
-<rect x="0" y="0" width="208" height="169" rx="22" fill="#f5f5f7"/>
+<rect x="0" y="0" width="208" height="150" rx="22" fill="#f5f5f7"/>
 <g clip-path="url(#tile-0)">
-<circle cx="208" cy="189" r="150" fill="url(#tile-0-glow-0)" opacity="0.39"/>
+<circle cx="208" cy="170" r="150" fill="url(#tile-0-glow-0)" opacity="0.39"/>
 </g>
-<text x="22" y="58" font-size="34" font-weight="600" text-anchor="start" textLength="80.9"><tspan fill="#1d1d1f">3 ans</tspan></text>
-<text x="22" y="86" font-size="13.5" font-weight="400" text-anchor="start" textLength="142.6"><tspan fill="#6e6e73">Data Engineer / MLOps</tspan></text>
-<text x="22" y="105" font-size="13.5" font-weight="400" text-anchor="start" textLength="138.8"><tspan fill="#6e6e73">chez Société Générale</tspan></text>
-<text x="22" y="124" font-size="13.5" font-weight="400" text-anchor="start" textLength="73.1"><tspan fill="#6e6e73">Assurances</tspan></text>
+<text x="22" y="58" font-size="34" font-weight="600" fill="#1d1d1f" textLength="99.5">Bac+5</text>
+<text x="22" y="86" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="130.4">en mathématiques et</text>
+<text x="22" y="105" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="137.2">informatique, jusqu’au</text>
+<text x="22" y="124" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="121.9">diplôme d’ingénieur</text>
 <defs>
 <radialGradient id="tile-1-glow-0"><stop offset="0" stop-color="#b9d0ff"/><stop offset="1" stop-color="#b9d0ff" stop-opacity="0"/></radialGradient>
-<clipPath id="tile-1"><rect x="224" y="0" width="208" height="169" rx="22"/></clipPath>
+<clipPath id="tile-1"><rect x="224" y="0" width="208" height="150" rx="22"/></clipPath>
 </defs>
-<rect x="224" y="0" width="208" height="169" rx="22" fill="#f5f5f7"/>
+<rect x="224" y="0" width="208" height="150" rx="22" fill="#f5f5f7"/>
 <g clip-path="url(#tile-1)">
-<circle cx="432" cy="189" r="150" fill="url(#tile-1-glow-0)" opacity="0.39"/>
+<circle cx="432" cy="170" r="150" fill="url(#tile-1-glow-0)" opacity="0.39"/>
 </g>
-<text x="246" y="58" font-size="34" font-weight="600" text-anchor="start" textLength="136.1"><tspan fill="#1d1d1f">500+ Go</tspan></text>
-<text x="246" y="86" font-size="13.5" font-weight="400" text-anchor="start" textLength="147.5"><tspan fill="#6e6e73">de datasets SAS migrés</tspan></text>
-<text x="246" y="105" font-size="13.5" font-weight="400" text-anchor="start" textLength="123.1"><tspan fill="#6e6e73">vers AWS S3 par un</tspan></text>
-<text x="246" y="124" font-size="13.5" font-weight="400" text-anchor="start" textLength="94.9"><tspan fill="#6e6e73">pipeline que j’ai</tspan></text>
-<text x="246" y="143" font-size="13.5" font-weight="400" text-anchor="start" textLength="69.3"><tspan fill="#6e6e73">automatisé</tspan></text>
+<text x="246" y="58" font-size="34" font-weight="600" fill="#1d1d1f" textLength="21.5">4</text>
+<text x="246" y="86" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="139.1">langues — français C1,</text>
+<text x="246" y="105" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="129.7">anglais C1, ukrainien,</text>
+<text x="246" y="124" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="34">russe</text>
 <defs>
 <radialGradient id="tile-2-glow-0"><stop offset="0" stop-color="#b9d0ff"/><stop offset="1" stop-color="#b9d0ff" stop-opacity="0"/></radialGradient>
-<clipPath id="tile-2"><rect x="448" y="0" width="208" height="169" rx="22"/></clipPath>
+<clipPath id="tile-2"><rect x="448" y="0" width="208" height="150" rx="22"/></clipPath>
 </defs>
-<rect x="448" y="0" width="208" height="169" rx="22" fill="#f5f5f7"/>
+<rect x="448" y="0" width="208" height="150" rx="22" fill="#f5f5f7"/>
 <g clip-path="url(#tile-2)">
-<circle cx="656" cy="189" r="150" fill="url(#tile-2-glow-0)" opacity="0.39"/>
+<circle cx="656" cy="170" r="150" fill="url(#tile-2-glow-0)" opacity="0.39"/>
 </g>
-<text x="470" y="58" font-size="34" font-weight="600" text-anchor="start" textLength="64.2"><tspan fill="#1d1d1f">30+</tspan></text>
-<text x="470" y="86" font-size="13.5" font-weight="400" text-anchor="start" textLength="108.3"><tspan fill="#6e6e73">Data Scientists et</tspan></text>
-<text x="470" y="105" font-size="13.5" font-weight="400" text-anchor="start" textLength="125.8"><tspan fill="#6e6e73">Analysts utilisent les</tspan></text>
-<text x="470" y="124" font-size="13.5" font-weight="400" text-anchor="start" textLength="151.2"><tspan fill="#6e6e73">extensions VS Code que</tspan></text>
-<text x="470" y="143" font-size="13.5" font-weight="400" text-anchor="start" textLength="99.7"><tspan fill="#6e6e73">j’ai développées</tspan></text>
+<text x="470" y="58" font-size="34" font-weight="600" fill="#1d1d1f" textLength="37.4">10</text>
+<text x="470" y="86" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="160">projets publics avec tests,</text>
+<text x="470" y="105" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="125.5">documentation et CI</text>
 <defs>
 <radialGradient id="tile-3-glow-0"><stop offset="0" stop-color="#b9d0ff"/><stop offset="1" stop-color="#b9d0ff" stop-opacity="0"/></radialGradient>
-<clipPath id="tile-3"><rect x="672" y="0" width="208" height="169" rx="22"/></clipPath>
+<clipPath id="tile-3"><rect x="672" y="0" width="208" height="150" rx="22"/></clipPath>
 </defs>
-<rect x="672" y="0" width="208" height="169" rx="22" fill="#f5f5f7"/>
+<rect x="672" y="0" width="208" height="150" rx="22" fill="#f5f5f7"/>
 <g clip-path="url(#tile-3)">
-<circle cx="880" cy="189" r="150" fill="url(#tile-3-glow-0)" opacity="0.39"/>
+<circle cx="880" cy="170" r="150" fill="url(#tile-3-glow-0)" opacity="0.39"/>
 </g>
-<text x="694" y="58" font-size="34" font-weight="600" text-anchor="start" textLength="37.4"><tspan fill="#1d1d1f">10</tspan></text>
-<text x="694" y="86" font-size="13.5" font-weight="400" text-anchor="start" textLength="160"><tspan fill="#6e6e73">projets publics avec tests,</tspan></text>
-<text x="694" y="105" font-size="13.5" font-weight="400" text-anchor="start" textLength="125.5"><tspan fill="#6e6e73">documentation et CI</tspan></text>
+<text x="694" y="58" font-size="34" font-weight="600" fill="#1d1d1f" textLength="21">3</text>
+<text x="694" y="86" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="151.9">distinctions, dont lauréat</text>
+<text x="694" y="105" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="150.6">de la Fondation Georges</text>
+<text x="694" y="124" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="37.9">Besse</text>
 </g>
 </svg>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 150" width="880" height="150" role="img">
-<title>3 years: as Data Engineer / MLOps at Société Générale Assurances. 500+ GB: of SAS datasets moved to AWS S3 by a pipeline I automated. 30+: data scientists and analysts use the VS Code extensions I built. 10: public projects with tests, documentation and CI.</title>
+<title>5 years: of mathematics and computer science, up to the engineering degree. 4: languages — English C1, French C1, Ukrainian, Russian. 10: public projects with tests, documentation and CI. 3: awards, among them laureate of the Georges Besse Foundation.</title>
 <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif">
 <defs>
 <radialGradient id="tile-0-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
@@ -9,10 +9,10 @@
 <g clip-path="url(#tile-0)">
 <circle cx="208" cy="170" r="150" fill="url(#tile-0-glow-0)" opacity="0.29"/>
 </g>
-<text x="22" y="58" font-size="34" font-weight="600" text-anchor="start" textLength="108.8"><tspan fill="#f5f5f7">3 years</tspan></text>
-<text x="22" y="86" font-size="13.5" font-weight="400" text-anchor="start" textLength="159.9"><tspan fill="#98989d">as Data Engineer / MLOps</tspan></text>
-<text x="22" y="105" font-size="13.5" font-weight="400" text-anchor="start" textLength="120.9"><tspan fill="#98989d">at Société Générale</tspan></text>
-<text x="22" y="124" font-size="13.5" font-weight="400" text-anchor="start" textLength="73.1"><tspan fill="#98989d">Assurances</tspan></text>
+<text x="22" y="58" font-size="34" font-weight="600" fill="#f5f5f7" textLength="108.6">5 years</text>
+<text x="22" y="86" font-size="13.5" font-weight="400" fill="#98989d" textLength="122.7">of mathematics and</text>
+<text x="22" y="105" font-size="13.5" font-weight="400" fill="#98989d" textLength="148.3">computer science, up to</text>
+<text x="22" y="124" font-size="13.5" font-weight="400" fill="#98989d" textLength="143.2">the engineering degree</text>
 <defs>
 <radialGradient id="tile-1-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
 <clipPath id="tile-1"><rect x="224" y="0" width="208" height="150" rx="22"/></clipPath>
@@ -21,10 +21,10 @@
 <g clip-path="url(#tile-1)">
 <circle cx="432" cy="170" r="150" fill="url(#tile-1-glow-0)" opacity="0.29"/>
 </g>
-<text x="246" y="58" font-size="34" font-weight="600" text-anchor="start" textLength="138.7"><tspan fill="#f5f5f7">500+ GB</tspan></text>
-<text x="246" y="86" font-size="13.5" font-weight="400" text-anchor="start" textLength="159.9"><tspan fill="#98989d">of SAS datasets moved to</tspan></text>
-<text x="246" y="105" font-size="13.5" font-weight="400" text-anchor="start" textLength="138.7"><tspan fill="#98989d">AWS S3 by a pipeline I</tspan></text>
-<text x="246" y="124" font-size="13.5" font-weight="400" text-anchor="start" textLength="67.4"><tspan fill="#98989d">automated</tspan></text>
+<text x="246" y="58" font-size="34" font-weight="600" fill="#f5f5f7" textLength="21.5">4</text>
+<text x="246" y="86" font-size="13.5" font-weight="400" fill="#98989d" textLength="150.3">languages — English C1,</text>
+<text x="246" y="105" font-size="13.5" font-weight="400" fill="#98989d" textLength="131">French C1, Ukrainian,</text>
+<text x="246" y="124" font-size="13.5" font-weight="400" fill="#98989d" textLength="49">Russian</text>
 <defs>
 <radialGradient id="tile-2-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
 <clipPath id="tile-2"><rect x="448" y="0" width="208" height="150" rx="22"/></clipPath>
@@ -33,10 +33,9 @@
 <g clip-path="url(#tile-2)">
 <circle cx="656" cy="170" r="150" fill="url(#tile-2-glow-0)" opacity="0.29"/>
 </g>
-<text x="470" y="58" font-size="34" font-weight="600" text-anchor="start" textLength="64.2"><tspan fill="#f5f5f7">30+</tspan></text>
-<text x="470" y="86" font-size="13.5" font-weight="400" text-anchor="start" textLength="116.1"><tspan fill="#98989d">data scientists and</tspan></text>
-<text x="470" y="105" font-size="13.5" font-weight="400" text-anchor="start" textLength="157.4"><tspan fill="#98989d">analysts use the VS Code</tspan></text>
-<text x="470" y="124" font-size="13.5" font-weight="400" text-anchor="start" textLength="103.4"><tspan fill="#98989d">extensions I built</tspan></text>
+<text x="470" y="58" font-size="34" font-weight="600" fill="#f5f5f7" textLength="37.4">10</text>
+<text x="470" y="86" font-size="13.5" font-weight="400" fill="#98989d" textLength="157.2">public projects with tests,</text>
+<text x="470" y="105" font-size="13.5" font-weight="400" fill="#98989d" textLength="136.7">documentation and CI</text>
 <defs>
 <radialGradient id="tile-3-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
 <clipPath id="tile-3"><rect x="672" y="0" width="208" height="150" rx="22"/></clipPath>
@@ -45,8 +44,9 @@
 <g clip-path="url(#tile-3)">
 <circle cx="880" cy="170" r="150" fill="url(#tile-3-glow-0)" opacity="0.29"/>
 </g>
-<text x="694" y="58" font-size="34" font-weight="600" text-anchor="start" textLength="37.4"><tspan fill="#f5f5f7">10</tspan></text>
-<text x="694" y="86" font-size="13.5" font-weight="400" text-anchor="start" textLength="157.2"><tspan fill="#98989d">public projects with tests,</tspan></text>
-<text x="694" y="105" font-size="13.5" font-weight="400" text-anchor="start" textLength="136.7"><tspan fill="#98989d">documentation and CI</tspan></text>
+<text x="694" y="58" font-size="34" font-weight="600" fill="#f5f5f7" textLength="21">3</text>
+<text x="694" y="86" font-size="13.5" font-weight="400" fill="#98989d" textLength="129.6">awards, among them</text>
+<text x="694" y="105" font-size="13.5" font-weight="400" fill="#98989d" textLength="144.8">laureate of the Georges</text>
+<text x="694" y="124" font-size="13.5" font-weight="400" fill="#98989d" textLength="111.1">Besse Foundation</text>
 </g>
 </svg>
