@@ -21,9 +21,10 @@ pills = [
 ]
 
 # ---- at a glance ----
-# The tiles of the picture of the figures, then the rows of the table under it.
-highlights = ["years", "migration", "extensions", "projects"]
-glance = ["focus", "education", "languages", "interests"]
+# The tiles of the picture of the figures, then the rows of the table under it. They say who
+# I am; what I did in a company is under "experience".
+highlights = ["studies", "languages", "projects", "awards"]
+glance = ["focus", "education", "interests"]
 
 # ---- more repositories ----
 # Every other public repository, one line each. No private repository is listed. A
@@ -42,21 +43,9 @@ more = [
     "portfolio-classic",
 ]
 
-# ---- how I work ----
-# The practices, in the order of the page. A sentence names its proof with {name}: the
-# address of each name is in the last table of this file.
-practices = [
-    "protected-main",
-    "supply-chain",
-    "reproducible",
-    "quality-gates",
-    "written-down",
-]
-
 [links]
 email = "dmytro.palahin@gmail.com"
 linkedin = "https://www.linkedin.com/in/dmytro-palahin/"
-telegram = "https://t.me/dmitry_plhn"
 
 # The CV of cv-latex exists in English and in French: a language without its own PDF links
 # the English one.
@@ -82,25 +71,18 @@ label = "LinkedIn"
 link = "email"
 label = "Email"
 
-[[buttons]]
-link = "telegram"
-label = "Telegram"
-
 # ---- projects ----
 # The repositories brought up to the standard, by group and in the order of the page.
-# `checks` is the workflow whose badge the table shows: the one a pull request must pass.
 
 [[groups]]
 key = "data"
 
 [[groups.projects]]
 repo = "phishing-email-detection-system"
-checks = "ci.yml"
 stack = ["Python", "scikit-learn", "LightGBM", "Whisper", "FastAPI", "Docker", "Kubernetes"]
 
 [[groups.projects]]
 repo = "fx-rates-airflow"
-checks = "ci.yml"
 stack = ["Python", "Apache Airflow 3", "PostgreSQL", "S3", "Docker Compose"]
 
 [[groups]]
@@ -108,17 +90,14 @@ key = "docs"
 
 [[groups.projects]]
 repo = "git-cheat-sheet"
-checks = "ci.yml"
 stack = ["Markdown", "Python", "GitHub Actions", "GitHub Pages"]
 
 [[groups.projects]]
 repo = "cv-latex"
-checks = "latex.yml"
 stack = ["LaTeX", "Python", "GitHub Actions"]
 
 [[groups.projects]]
 repo = "apprenticeship-report"
-checks = "ci.yml"
 stack = ["LuaLaTeX", "KOMA-Script", "TikZ", "Python", "GitHub Actions"]
 
 [[groups]]
@@ -126,22 +105,18 @@ key = "algorithms"
 
 [[groups.projects]]
 repo = "aco-tsp"
-checks = "ci.yml"
 stack = ["C11", "CMake"]
 
 [[groups.projects]]
 repo = "battleship"
-checks = "ci.yml"
 stack = ["C11", "GTK 3", "CMake", "sanitizers"]
 
 [[groups.projects]]
 repo = "cellular-automata"
-checks = "ci.yml"
 stack = ["Java 21", "Maven", "Swing"]
 
 [[groups.projects]]
 repo = "leet-code"
-checks = "ci.yml"
 stack = ["Python", "pytest", "Ruff", "uv"]
 
 [[groups]]
@@ -149,82 +124,109 @@ key = "markets"
 
 [[groups.projects]]
 repo = "sessions-indicator"
-checks = "ci.yml"
 stack = ["Pine Script v6", "Python"]
 
 # ---- experience ----
-# The missions of the apprenticeship, with the technologies of each one.
+# The missions of the apprenticeship, as my CV lists them, with the technologies of each one.
 
 [[missions]]
 key = "sas-migration"
-stack = ["Python", "Polars", "DuckDB", "pytest", "GitHub Copilot", "AWS S3"]
+stack = ["Python", "Polars", "DuckDB", "Parquet", "pytest", "GitHub Copilot", "AWS S3"]
 
 [[missions]]
 key = "s3-pipeline"
-stack = ["Python", "boto3", "fsspec", "smbprotocol", "Bash"]
+stack = ["Python", "boto3", "fsspec", "s3fs", "smbprotocol", "Linux", "Bash"]
 
 [[missions]]
-key = "vscode-extensions"
-stack = ["TypeScript", "Python", "JupyterHub", "Linux"]
+key = "sas-inventory"
+stack = ["Python", "pandas", "GitPython", "openpyxl", "Matplotlib", "seaborn", "GitLab"]
+
+[[missions]]
+key = "callbot-evaluation"
+stack = ["Python", "pandas", "NumPy", "scikit-learn", "Plotly", "Jupyter"]
 
 [[missions]]
 key = "callbot-monitoring"
-stack = ["Apache Superset", "PostgreSQL", "pandas", "scikit-learn"]
+stack = ["Apache Superset", "PostgreSQL", "SQL"]
+
+[[missions]]
+key = "vscode-extensions"
+stack = ["TypeScript", "Python", "psutil", "JupyterHub API", "VS Code API"]
+
+[[missions]]
+key = "platform"
+stack = ["Linux", "Bash", "code-server", "JupyterHub", "Ruff", "BasedPyright"]
 
 # ---- stack ----
-# One row of the picture per area, as the skills of my CV group them. A technology is
-# written once, in the area it serves most.
+# One row of the picture per area. What is listed comes from my CV, from the missions of the
+# apprenticeship report, from the courses of the engineering school and from the public
+# repositories. A technology is written once, in the area it serves most.
 
 [[stack]]
 key = "languages"
 items = [
-    "Python", "SQL", "TypeScript", "JavaScript", "Java", "C", "C++", "Bash", "Julia",
-    "Haskell", "MATLAB", "LaTeX", "Pine Script",
+    "Python", "SQL", "TypeScript", "JavaScript", "Java", "C", "C++", "Bash", "SAS", "Julia",
+    "Haskell", "MATLAB", "PHP", "HTML", "CSS", "XSLT", "LaTeX", "Pine Script",
 ]
 
 [[stack]]
 key = "data"
 items = [
     "Apache Spark", "PySpark", "Apache Airflow", "Kedro", "dbt", "Kafka", "Polars", "DuckDB",
-    "pandas", "NumPy", "SAS", "ETL / ELT",
+    "pandas", "NumPy", "Parquet", "boto3", "fsspec", "ETL / ELT", "Data Modelling",
+    "Data Warehousing", "Data Migration", "Data Quality",
 ]
 
 [[stack]]
 key = "ai"
 items = [
-    "LLMs", "RAG", "AI Agents", "LangChain", "LangGraph", "MCP", "GitHub Copilot", "NLP",
-    "scikit-learn", "LightGBM", "XGBoost", "TensorFlow", "Keras", "PyTorch", "MLflow",
+    "LLMs", "RAG", "AI Agents", "Generative AI", "LangChain", "LangGraph", "MCP",
+    "GitHub Copilot", "Prompt Engineering", "NLP", "Whisper", "Deep Learning", "TensorFlow",
+    "Keras", "PyTorch", "scikit-learn", "LightGBM", "XGBoost", "MLflow",
+    "Feature Engineering", "Model Evaluation", "Data Mining",
 ]
 
 [[stack]]
 key = "cloud"
 items = [
-    "AWS S3", "Azure", "Azure OpenAI", "BigQuery", "PostgreSQL", "MySQL", "Oracle", "NoSQL",
+    "AWS S3", "Azure", "Azure OpenAI", "BigQuery", "PostgreSQL", "MySQL", "Oracle", "MongoDB",
+    "Cassandra", "Redis", "Elasticsearch",
 ]
 
 [[stack]]
 key = "platform"
 items = [
-    "Docker", "Kubernetes", "FastAPI", "Linux", "Git", "GitHub Actions", "Jenkins", "CI/CD",
+    "Docker", "Docker Compose", "Kubernetes", "FastAPI", "Flask", "REST APIs", "Linux", "Git",
+    "GitHub Actions", "GitLab", "Jenkins", "CI/CD", "JupyterHub", "code-server", "VS Code API",
+    "Jira",
 ]
 
 [[stack]]
 key = "quality"
-items = ["uv", "Ruff", "ty", "pytest", "pre-commit", "zizmor", "Make", "CMake"]
+items = [
+    "uv", "Ruff", "ty", "BasedPyright", "pytest", "pre-commit", "zizmor", "Make", "CMake",
+    "Maven", "Conda", "Automated Testing",
+]
 
 [[stack]]
 key = "analytics"
-items = ["Apache Superset", "Tableau", "Plotly", "Matplotlib", "seaborn", "Jupyter"]
+items = [
+    "Apache Superset", "Tableau", "Plotly", "Matplotlib", "seaborn", "Jupyter", "Excel",
+    "Monitoring", "Reporting",
+]
+
+[[stack]]
+key = "foundations"
+items = [
+    "Algorithms", "Graph Algorithms", "Dynamic Programming", "Metaheuristics",
+    "Combinatorial Optimisation", "MILP", "CPLEX", "Parallel & Distributed Algorithms",
+    "Probability & Statistics", "Linear Algebra", "Scientific Computing", "Software Engineering",
+    "UML", "Design Patterns", "Cloud Computing", "UNIX Systems",
+]
 
 # ---- evidence ----
-# The address behind each {name} of a sentence of the tables text, practices and experience.
+# The address behind each {name} of a sentence of the tables text and experience.
 [evidence]
-rulesets = "https://github.com/DmytroPalahin/git-cheat-sheet/tree/main/.github/rulesets"
-rulesets_test = "https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/tests/test_rulesets.py"
-hooks = "https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/.pre-commit-config.yaml"
-attestation = "https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/SECURITY.md#verifying-a-release"
-ci = "https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/.github/workflows/ci.yml"
-architecture = "https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/docs/ARCHITECTURE.md"
-changelog = "https://github.com/DmytroPalahin/git-cheat-sheet/blob/main/CHANGELOG.md"
+report = "https://github.com/DmytroPalahin/apprenticeship-report"
 publication = "https://github.com/DmytroPalahin/Filtering_Images"
 this_page = "docs/ARCHITECTURE.md"
