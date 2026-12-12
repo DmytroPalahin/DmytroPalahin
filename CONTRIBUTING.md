@@ -413,6 +413,8 @@ git push origin vX.Y.Z
 - The notes of the release are the section of `CHANGELOG.md` whose heading names the tag
   (`## [v1.0.0] - 2026-12-12` for `v1.0.0`). Without that section the Release workflow fails, and nothing
   is published.
+- The notes carry each paragraph and each entry on one line: GitHub shows a release with a line break
+  wherever its notes have one, and `CHANGELOG.md` wraps its lines like every document here.
 - The release holds `social-preview-dark.png` and `social-preview-light.png`, the top of the page as
   that version draws it: run `make social` before the release when the top changed.
 - The workflow publishes with `gh release create`, the GitHub CLI of the runner, and reads the notes

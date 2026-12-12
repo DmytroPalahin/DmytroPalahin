@@ -44,8 +44,9 @@ my other ones. The issues [#6](https://github.com/DmytroPalahin/DmytroPalahin/is
   `main` changes through a signed pull request whose checks passed, and a tag `v*` is never moved or
   deleted.
 - Releases: a tag `vX.Y.Z` on `main` runs the checks, then publishes a release with the notes of its
-  section of this file and the two images of the social preview. `tools.changelog` reads the section,
-  and a test checks the form of the file.
+  section of this file and the two images of the social preview. `tools.changelog` reads the section
+  and gives each of its paragraphs on one line, since a release breaks a line where its notes do; a
+  test checks the form of the file.
 - `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `docs/ARCHITECTURE.md`, this changelog, issue
   forms and a template of pull request.
 
