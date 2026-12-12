@@ -10,7 +10,7 @@ repository: how the page is built, checked and protected.
 | change the page | [Ground rules](#-ground-rules), [Changing the page](#-changing-the-page), [Issues and pull requests](#-issues-and-pull-requests) |
 | work on the tooling | [Development setup](#-development-setup), [Automation](#-automation), [Dependencies](#-dependencies) |
 | write a commit | [Commit messages](#-commit-messages) |
-| understand a refusal of GitHub | [Branch rules](#-branch-rules), [Security settings](#-security-settings) |
+| understand a refusal of GitHub | [Branch and tag rules](#-branch-and-tag-rules), [Security settings](#-security-settings) |
 | get out of an error | [Troubleshooting](#-troubleshooting) |
 
 ## 🧭 Ground rules
@@ -175,7 +175,7 @@ before a commit, then CI on a pull request.
 | When | What runs | Configured in |
 | --- | --- | --- |
 | Before each commit, on the files of the commit | the [pre-commit hooks](#pre-commit-hooks), once `make setup` has installed them | [`.pre-commit-config.yaml`](.pre-commit-config.yaml) |
-| On every pull request, and on each push to `main` | **Lint**: the hooks on every file, and the messages of the commits of the pull request; **Test**: the tests, with the coverage of `tools/` in the summary of the run; **Preview of the READMEs**: the generated files are up to date, and the preview is kept 14 days with the run; **CI**: one result for the whole run, [required to merge](#-branch-rules) | [`ci.yml`](.github/workflows/ci.yml) |
+| On every pull request, and on each push to `main` | **Lint**: the hooks on every file, and the messages of the commits of the pull request; **Test**: the tests, with the coverage of `tools/` in the summary of the run; **Preview of the READMEs**: the generated files are up to date, and the preview is kept 14 days with the run; **CI**: one result for the whole run, [required to merge](#-branch-and-tag-rules) | [`ci.yml`](.github/workflows/ci.yml) |
 | On a pull request that changes a Markdown file, and every Monday | the links and the anchors of the Markdown files, with lychee; [`.lychee.toml`](.lychee.toml) lists the few addresses it leaves out | [`links.yml`](.github/workflows/links.yml) |
 | On the 1st and the 15th of the month | Dependabot: pull requests for the GitHub Actions, the Python packages and the hooks | [`dependabot.yml`](.github/dependabot.yml) |
 
@@ -194,14 +194,17 @@ before a commit, then CI on a pull request.
 - A run that fails sends an email; the **Actions** tab shows the failing step and its output. CI and Links
   can also be started by hand from that tab.
 
-## 🔒 Branch rules
+## 🔒 Branch and tag rules
 
-A [ruleset](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
-of GitHub protects `main`. The file [`.github/rulesets/main.json`](.github/rulesets/main.json) is the
-reference; GitHub holds a copy of it.
+Two [rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
+of GitHub protect the repository. The files of [`.github/rulesets/`](.github/rulesets) are the
+reference; GitHub holds a copy of each.
 
-- A change arrives through a pull request whose **CI** check passed, on a branch up to date with `main`;
-  its commits are [signed](#signed-commits); no force push, no deletion.
+| Ruleset | Applies to | What it enforces |
+| --- | --- | --- |
+| [`main.json`](.github/rulesets/main.json) | `main` | a change arrives through a pull request whose **CI** check passed, on a branch up to date with `main`; its commits are [signed](#signed-commits); no force push, no deletion |
+| [`release-tags.json`](.github/rulesets/release-tags.json) | the tags `v*` | a tag is never moved or deleted, by the owner either |
+
 - `git push` to `main` is refused, for the owner too: a commit made on `main` by mistake moves to a branch
   with `git switch -c <branch>`.
 - **CI** is the last job of [`ci.yml`](.github/workflows/ci.yml): it passes when every other job of the run
@@ -216,12 +219,14 @@ reference; GitHub holds a copy of it.
   emergency, not as a habit.
 - A merge commit keeps the commits of the branch, "Squash and merge" makes one of them. "Rebase and merge"
   is switched off: GitHub cannot sign the commits it rewrites.
+- A tag `v*` names one commit for good. One that points to the wrong commit is not moved: a new tag
+  takes the next number. Check `git log -1` before `git tag`.
 
 To change a rule: edit the file, merge it, then send it to GitHub (`gh` and `jq` are needed).
 
 ```bash
-make rulesets                                    # update the ruleset on GitHub, or create it
-make rulesets-check                              # compare what GitHub holds with the file
+make rulesets                                    # update each ruleset on GitHub, or create it
+make rulesets-check                              # compare what GitHub holds with the files
 ```
 
 GitHub writes every option of a rule in its copy, the ones a file leaves out too, with their default
@@ -333,7 +338,7 @@ short summary in English, in the imperative. The form is that of
 | `contributing`, `architecture`, `changelog`, `security`, `conduct` | the documents of the project |
 | `make`, `pre-commit`, `deps`, `pyproject` | the `Makefile`, the hooks, `uv.lock` with the `dev` tools, the settings of `pyproject.toml` |
 | `git`, `editorconfig`, `markdownlint`, `lychee` | the `.gitignore` and `.gitattributes` of the repository; `.editorconfig`; the rules of markdownlint; the settings of lychee |
-| `workflows`, `dependabot`, `rulesets` | the workflows, or one of them by its name; `dependabot.yml`; the ruleset |
+| `workflows`, `dependabot`, `rulesets` | the workflows, or one of them by its name; `dependabot.yml`; the rulesets |
 | `github` | the issue forms, the template of a pull request, `CODEOWNERS` |
 
 - One topic per commit: several small commits rather than one large one. A change of `content/` goes with
@@ -356,6 +361,7 @@ short summary in English, in the imperative. The form is that of
 | a hook changed a file and stopped the commit | look at the change, `git add` it, commit again |
 | `uv` fails with `The lockfile … needs to be updated` | `pyproject.toml` changed without `uv.lock`: `uv lock`, then commit both |
 | the repository is in iCloud Drive, and the environment is slow or loses files | a folder whose name ends in `.nosync` is not synced: `uv venv .venv.nosync`, then `ln -s .venv.nosync .venv`; `.gitignore` lists both |
-| GitHub refuses a push to `main` | [the ruleset](#-branch-rules): push a branch and open a pull request |
+| GitHub refuses a push to `main` | [the ruleset of `main`](#-branch-and-tag-rules): push a branch and open a pull request |
+| GitHub refuses to move or to delete a tag `v*` | [the ruleset of the tags](#-branch-and-tag-rules): a tag stays where it is, the fix takes the next number |
 | a pull request cannot be merged: "Commits must have verified signatures" | [sign the commits](#signed-commits) of the branch |
 | the *Links* workflow no longer runs | GitHub pauses a scheduled workflow after 60 days without a commit: `gh workflow enable links.yml` |
