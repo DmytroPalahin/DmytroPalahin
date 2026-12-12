@@ -21,9 +21,8 @@ manual: the commands, the rules of the repository, the settings of GitHub.
 
 ### Non-goals
 
-- **No releases.** The page has one version, the one on `main`. [CHANGELOG.md](../CHANGELOG.md) dates
-  what changed, by pull request.
-- **No deployment.** GitHub shows the files of `main`: nothing is built or published by a workflow.
+- **No deployment.** GitHub shows the files of `main`: no workflow builds or deploys the page. A
+  release names a state of it, with its notes, and puts nothing on it.
 - **No live data about me.** Contribution graphs, counters and "last activity" widgets are left out on
   purpose: they date, they fail with the service that draws them, and they say little about the work.
 
@@ -44,6 +43,7 @@ tools/
   preview.py            the READMEs as local pages, to read before a push
   social.py chrome.py   the social preview: the picture of the top, drawn by Chrome into an image
   commit_msg.py         the check of a commit message
+  changelog.py          the sections of CHANGELOG.md, and the notes of a release
   slug.py               the anchors GitHub gives to headings, for the test of the links
 tests/                  one file per tool, and the files that no tool owns: workflows, rulesets, links
 README.md README.fr.md README.ru.md README.ua.md    generated
@@ -51,7 +51,7 @@ assets/hero/ assets/glance/ assets/stack/           generated: <language>-<theme
 assets/buttons/         generated: <link>-<theme>[-narrow].svg
 social-preview/         generated: the picture and the image of the social preview, by theme
 docs/ARCHITECTURE.md    this file
-CHANGELOG.md            what changed, by pull request
+CHANGELOG.md            what changed, by version
 .github/                workflows, Dependabot, rulesets, issue forms, template of a pull request
 ```
 
@@ -182,6 +182,7 @@ there, a file of sentences in `content/`, and a build.
 | `problems` of `tools.hero`, `tools.glance`, `tools.stack` | a line or a word too wide for its picture; a fact at a glance without its words |
 | `tools.social.shape_problems` | a top that is no longer twice as wide as it is high |
 | `make build-check` | a generated file that is not the one `content/` builds |
+| `tools.changelog.problems`, called by a test | a heading of `CHANGELOG.md` that a release could not read, a version out of its order, a group with another name |
 | Ruff, ty | style, likely bugs, types; the rules are in `pyproject.toml` |
 | pytest | the tools; the links between the documents; the workflows, the rulesets and the hooks, read as files |
 | markdownlint, check-jsonschema, actionlint, zizmor | the Markdown, the workflows and their security |
@@ -195,10 +196,14 @@ before a commit that changes a file they read.
 
 | Workflow | Runs | Jobs |
 | --- | --- | --- |
-| [`ci.yml`](../.github/workflows/ci.yml) | on every pull request and on `main` | **Lint** (the hooks, the commit messages), **Test** (pytest with coverage), **Preview of the READMEs** (the build check, and the preview as an artifact), **CI** (one result for the run) |
+| [`ci.yml`](../.github/workflows/ci.yml) | on every pull request and on `main`; called by `release.yml` | **Lint** (the hooks, the commit messages), **Test** (pytest with coverage), **Preview of the READMEs** (the build check, and the preview as an artifact), **CI** (one result for the run) |
+| [`release.yml`](../.github/workflows/release.yml) | on a version tag `vX.Y.Z` | **Checks** (the jobs of `ci.yml`, on the tagged commit), then **Publish the release** (the notes of the version and two images, published with `gh`) |
 | [`links.yml`](../.github/workflows/links.yml) | on a pull request that changes Markdown, and every Monday | lychee on every link |
 
-There is no delivery step: merging into `main` is the publication. The ruleset of `main` requires the
+Merging into `main` is the publication of the page: no step delivers it. A tag `vX.Y.Z` on `main` then
+names that state: `release.yml` runs the checks on the tagged commit and, once they all passed, publishes a
+release with the section of `CHANGELOG.md` as its notes; see
+[Changelog and releases](../CONTRIBUTING.md#-changelog-and-releases). The ruleset of `main` requires the
 **CI** job, signed commits and a pull request, and a second ruleset keeps a tag `v*` on its commit; see
 [Branch and tag rules](../CONTRIBUTING.md#-branch-and-tag-rules).
 
@@ -249,3 +254,9 @@ There is no delivery step: merging into `main` is the publication. The ruleset o
   keep the build without dependency.
 - **One picture for the page and for a shared link.** The social preview is the top of the README, not a
   second design to keep in step.
+- **Versions for a page that is never shipped.** The page is the files of `main`, and a release changes
+  nothing on it. A version is still worth its tag: it dates a state of the page, its release keeps the
+  picture of the top as it was, and its notes say in one place what a row of pull requests changed.
+  The path is the one of my other repositories: a section of `CHANGELOG.md`, a tag, a job that
+  publishes. That job reads the notes with the standard library and publishes with `gh`: the only
+  token that can write runs no code from elsewhere.
