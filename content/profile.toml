@@ -12,10 +12,9 @@ name = "Dmytro Palahin"
 # belongs to that table.
 
 # ---- the picture of the top ----
-# As my LinkedIn banner and the social preview of cv-latex write them: the roles on one
-# line, the skills as capsules.
+# The roles are its headline, a sentence each; the skills are its last line.
 roles = ["Data Engineer", "AI Engineer", "Analytics"]
-pills = [
+skills = [
     "Python", "SQL", "AWS S3", "Azure", "Airflow", "dbt", "Git",
     "Docker", "Kubernetes", "MLOps", "LLMs", "RAG", "AI Agents",
 ]

@@ -84,7 +84,7 @@ class Profile:
     github: str
     name: str
     roles: tuple[str, ...]
-    pills: tuple[str, ...]
+    skills: tuple[str, ...]
     highlights: tuple[str, ...]
     glance: tuple[str, ...]
     links: dict[str, str]
@@ -141,7 +141,7 @@ def load_profile(path: Path = PROFILE) -> Profile:
         github=data["github"],
         name=data["name"],
         roles=tuple(data["roles"]),
-        pills=tuple(data["pills"]),
+        skills=tuple(data["skills"]),
         highlights=tuple(data["highlights"]),
         glance=tuple(data["glance"]),
         links=data["links"],

@@ -4,7 +4,7 @@
 [hero]
 status = "Open to opportunities"
 place = "Paris"
-# the facts of the last line: on one line where they fit, else one under the other
+# the facts under the headline: on one line where they fit, else one under the other
 facts = ["Computer Science Engineer", "Sup Galilée School of Engineering", "3 years at Société Générale Assurances"]
 
 [text]
