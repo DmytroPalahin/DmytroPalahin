@@ -80,17 +80,23 @@ def test_a_picture_is_named_after_its_theme_and_its_layout() -> None:
     )
 
 
-def test_a_line_has_the_width_the_table_computes() -> None:
+def test_a_line_is_written_from_its_left_end_at_its_computed_width() -> None:
+    width: float = width_of(line="Data Engineer", kind=KIND)
     line: str = text(line="Data Engineer", x=200, y=40, kind=KIND, fill="#111111")
     (node,) = parsed(svg=drawn(line)).iter(f"{SVG}text")
+    # placed by its middle: half of its width is on each side of 200
     assert node.attrib == {
-        "x": "200",
+        "x": number(200 - width / 2),
         "y": "40",
         "font-size": "14",
         "font-weight": "500",
-        "text-anchor": "middle",
-        "textLength": number(width_of(line="Data Engineer", kind=KIND)),
+        "fill": "#111111",
+        "textLength": number(width),
     }
+    left: str = text(
+        line="Data Engineer", x=200, y=40, kind=KIND, fill="#111111", anchor="start"
+    )
+    assert 'x="200"' in left
 
 
 def test_a_line_is_escaped() -> None:
@@ -99,7 +105,8 @@ def test_a_line_is_escaped() -> None:
     assert written(svg=drawn(line)) == ["R&D <team>"]
 
 
-def test_a_line_of_two_colours_is_measured_as_one() -> None:
+def test_a_line_of_two_colours_is_one_text_per_colour() -> None:
+    # Safari gives the `textLength` of a line to each <tspan> inside it
     line: str = rich(
         runs=[Run(words="Open", fill="#111111"), Run(words=" · Paris", fill="#777777")],
         x=20,
@@ -107,12 +114,42 @@ def test_a_line_of_two_colours_is_measured_as_one() -> None:
         kind=KIND,
         anchor="start",
     )
-    (node,) = parsed(svg=drawn(line)).iter(f"{SVG}text")
-    assert [(span.text, span.attrib["fill"]) for span in node] == [
-        ("Open", "#111111"),
-        (" · Paris", "#777777"),
-    ]
-    assert node.attrib["textLength"] == number(width_of(line="Open · Paris", kind=KIND))
+    svg: str = drawn(line)
+    assert "<tspan" not in svg
+    assert written(svg=svg) == ["Open · Paris"]
+    first, second = parsed(svg=svg).iter(f"{SVG}text")
+    assert (first.text, first.attrib["fill"]) == ("Open", "#111111")
+    assert (second.text, second.attrib["fill"]) == ("· Paris", "#777777")
+    assert first.attrib["textLength"] == number(width_of(line="Open", kind=KIND))
+    assert second.attrib["textLength"] == number(width_of(line="· Paris", kind=KIND))
+    # the space before the second colour is room, not a character of its <text>
+    assert float(second.attrib["x"]) == pytest.approx(
+        20 + width_of(line="Open ", kind=KIND), abs=0.1
+    )
+    ((left, right),) = spans(svg=svg)
+    assert left == 20
+    assert right == pytest.approx(
+        20 + width_of(line="Open · Paris", kind=KIND), abs=0.2
+    )
+
+
+def test_a_colour_of_spaces_alone_only_moves_what_follows() -> None:
+    line: str = rich(
+        runs=[
+            Run(words="Open", fill="#111111"),
+            Run(words="  ", fill="#777777"),
+            Run(words="Paris", fill="#111111"),
+        ],
+        x=0,
+        y=40,
+        kind=KIND,
+        anchor="start",
+    )
+    first, second = parsed(svg=drawn(line)).iter(f"{SVG}text")
+    assert (first.text, second.text) == ("Open", "Paris")
+    assert float(second.attrib["x"]) == pytest.approx(
+        width_of(line="Open  ", kind=KIND), abs=0.1
+    )
 
 
 def test_the_hairline_of_a_capsule_stays_inside_its_box() -> None:
