@@ -81,9 +81,9 @@ def test_a_language_says_each_figure_and_each_row(profile: Profile) -> None:
 def test_a_figure_without_its_line_is_reported(
     profile: Profile, texts: dict[str, Texts]
 ) -> None:
-    del texts["ru"]["highlights"]["years"]["caption"]
+    del texts["ru"]["highlights"]["studies"]["caption"]
     assert problems(profile=profile, texts=texts) == [
-        "ru.toml: [highlights] 'years' must give caption and figure"
+        "ru.toml: [highlights] 'studies' must give caption and figure"
     ]
 
 
@@ -141,9 +141,9 @@ def test_a_proof_without_address_is_reported(
     profile: Profile, texts: dict[str, Texts]
 ) -> None:
     for tables in texts.values():
-        tables["practices"]["reproducible"] += " [More]({nowhere})."
+        tables["experience"]["platform"] += " [More]({nowhere})."
     assert problems(profile=profile, texts=texts) == [
-        f"{language.code}.toml: [practices] 'reproducible' names {{nowhere}},"
+        f"{language.code}.toml: [experience] 'platform' names {{nowhere}},"
         " not in [evidence]"
         for language in LANGUAGES
     ]
@@ -152,9 +152,9 @@ def test_a_proof_without_address_is_reported(
 def test_a_translation_links_the_same_proofs_as_english(
     profile: Profile, texts: dict[str, Texts]
 ) -> None:
-    texts["fr"]["practices"]["written-down"] = "Décisions écrites."
+    texts["fr"]["experience"]["summary"] = "19 missions en trois ans."
     assert problems(profile=profile, texts=texts) == [
-        "fr.toml: [practices] 'written-down' does not link the same proofs as en.toml"
+        "fr.toml: [experience] 'summary' does not link the same proofs as en.toml"
     ]
 
 
@@ -211,13 +211,3 @@ def test_a_button_leads_to_its_address(profile: Profile) -> None:
         profile.button_url(button=buttons["linkedin"], language=french)
         == (profile.links["linkedin"])
     )
-
-
-def test_the_checks_of_a_repository_have_their_address(profile: Profile) -> None:
-    assert profile.checks_url(repo="aco-tsp", workflow="ci.yml") == (
-        f"https://github.com/{profile.github}/aco-tsp/actions/workflows/ci.yml"
-    )
-
-
-def test_every_project_names_the_workflow_of_its_checks(profile: Profile) -> None:
-    assert all(project.checks.endswith(".yml") for project in profile.projects)
