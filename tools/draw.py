@@ -60,6 +60,12 @@ class Palette:
     # the thin light at the foot of a card
     beam: str
     beam_opacity: float
+    # the one action of the page, and the word written on it
+    accent: str
+    on_accent: str
+    # a link drawn without a card, on the page of GitHub in this theme
+    link: str
+    page: str
 
 
 # the grays of Apple; the lights of a corner are the ones of my LinkedIn banner
@@ -84,6 +90,10 @@ PALETTES: dict[str, Palette] = {
         ),
         beam="#1d1d1f",
         beam_opacity=0.45,
+        accent="#0071e3",
+        on_accent="#ffffff",
+        link="#0066cc",
+        page="#ffffff",
     ),
     "dark": Palette(
         canvas="#000000",
@@ -105,6 +115,10 @@ PALETTES: dict[str, Palette] = {
         ),
         beam="#ffffff",
         beam_opacity=0.85,
+        accent="#0071e3",
+        on_accent="#ffffff",
+        link="#2997ff",
+        page="#0d1117",
     ),
 }
 

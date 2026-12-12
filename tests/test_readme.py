@@ -142,7 +142,7 @@ def test_a_button_is_a_link_around_its_picture(
                 f'<a href="{profile.button_url(button=button, language=language)}">'
                 '<picture><source media="(prefers-color-scheme: dark)"'
                 f' srcset="assets/buttons/{button.link}-dark.svg">'
-                f'<img src="assets/buttons/{button.link}-light.svg" height="40"'
+                f'<img src="assets/buttons/{button.link}-light.svg" height="42"'
                 f' alt="{button.label}"></picture></a>\n'
             ) in pages[language.code]
 

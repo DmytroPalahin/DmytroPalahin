@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 40" width="102" height="40" role="img">
-<title>CV · PDF</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 146 42" width="146" height="42" role="img">
+<title>Download CV</title>
 <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif">
-<rect width="102" height="40" rx="20" fill="#f5f5f7"/>
-<text x="20.4" y="25.2" font-size="15" font-weight="500" fill="#000000" textLength="61.3">CV · PDF</text>
+<rect width="146" height="42" rx="21" fill="#0071e3"/>
+<text x="22.2" y="26.6" font-size="16" font-weight="500" fill="#ffffff" textLength="101.6">Download CV</text>
 </g>
 </svg>

@@ -92,7 +92,7 @@ only be a picture. The page has four kinds of them, in one look.
 | the top | `tools.hero` | a status, the name, the roles as a headline, a line of facts, a line of skills |
 | the figures | `tools.glance` | a few figures, each on its tile with a line under it |
 | the stack | `tools.stack` | one card: an area per row, a capsule per technology |
-| a button | `tools.buttons` | a capsule around a word: the CV, LinkedIn, the email |
+| a button | `tools.buttons` | the CV as a blue capsule; LinkedIn and the email as a blue word and a chevron |
 
 - **One look, written once.** `tools.draw` holds the two palettes, the grays of Apple, and the shapes
   every picture is made of: a card and its lights, a capsule with a hairline, a line of text, the grays
@@ -108,7 +108,11 @@ only be a picture. The page has four kinds of them, in one look.
   `prefers-color-scheme` and `max-width` conditions, then an `<img>` for the light, wide one. GitHub keeps
   these attributes.
 - **Its own background.** A client that ignores the theme of the reader shows the light picture on a dark
-  page; the text stays readable on the card the picture draws.
+  page; the text stays readable on the card the picture draws. A link under the top is the one shape
+  without a card: its blue is chosen against the page of GitHub in its theme.
+- **One action, then links.** Three capsules of one weight say nothing of what to press. The CV is the
+  action of the page, the only blue box; LinkedIn and the email are links, as a product page writes
+  them.
 - **The fonts of the system.** GitHub serves the SVG of a repository with a policy that blocks web fonts
   and scripts: a picture loads nothing, and names the same fonts as the page around it.
 - **A text is measured without a browser.** A capsule is drawn around a word, and a row is broken where

@@ -6,6 +6,15 @@ The page has no version: GitHub shows the files of `main`, and merging a pull re
 An entry is therefore dated by the day of its merge and names its issue. The sections are the ones of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): Added, Changed, Removed, Fixed.
 
+## 2026-12-12 · One button, two links
+
+[#15](https://github.com/DmytroPalahin/DmytroPalahin/issues/15)
+
+### Changed
+
+- The CV is the one button of the page: a blue capsule that says *Download CV*.
+- LinkedIn and the email are links, a blue word and a chevron, no longer two capsules with a hairline.
+
 ## 2026-12-12 · The top as a product page
 
 [#13](https://github.com/DmytroPalahin/DmytroPalahin/issues/13)
