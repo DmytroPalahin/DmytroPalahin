@@ -37,7 +37,7 @@ tools/
   languages.py          the languages: code, name, README, file of sentences
   content.py            reads content/ into typed records, and lists what the files disagree on
   typeset.py            the width of a text and the breaking of a line, from advances.json
-  draw.py               the two palettes and the shapes of a picture: a card, a capsule, a line
+  draw.py               the two palettes and the shapes of a picture: a card, a line, a metal
   hero.py glance.py stack.py buttons.py    the pictures of a README, as SVG
   readme.py             the Markdown of a README
   build.py              writes the READMEs and the pictures; --check compares instead
@@ -72,8 +72,8 @@ content/<lang>.toml  ─┴─> tools.content ──> problems? ── yes ─�
 2. **Check.** `problems` compares them: every repository, mission and area of
    `profile.toml` has its entry in each language, and no language has one more; no repository, technology
    or button is listed twice; every `{name}` of a sentence has an address in `[evidence]`, and a
-   translation links the same proofs as English. The modules of the pictures add the lines, the words
-   and the capsules too wide for their picture. One problem stops the build.
+   translation links the same proofs as English. The modules of the pictures add the lines and the
+   words too wide for their picture. One problem stops the build.
 3. **Write.** `tools.build.outputs` returns every generated file with its content: four READMEs,
    fifty-four pictures and the two pictures of the social preview. `make build` writes them, and removes a
    picture that is no longer built. `make build-check` writes nothing and names the files that differ.
@@ -84,19 +84,18 @@ fails a hook, a test and a job of CI.
 
 ### The pictures
 
-GitHub removes the styles of a README: a rounded card, a capsule, large type or a light in a corner can
-only be a picture. The page has four kinds of them, in one look.
+GitHub removes the styles of a README: a rounded card, large type, a headline in the grays of a metal
+or a blue button can only be a picture. The page has four kinds of them, in one look.
 
 | Picture | Module | What it shows |
 | --- | --- | --- |
 | the top | `tools.hero` | a status, the name, the roles as a headline, a line of facts, a line of skills |
 | at a glance | `tools.glance` | one paragraph of large type: its words that matter in ink, the others in gray |
-| the stack | `tools.stack` | one card: an area per row, a capsule per technology |
+| the stack | `tools.stack` | one card: an area per row, its name in ink, its technologies as gray text |
 | a button | `tools.buttons` | the CV as a blue capsule; LinkedIn and the email as a blue word and a chevron |
 
 - **One look, written once.** `tools.draw` holds the two palettes, the grays of Apple, and the shapes
-  every picture is made of: a card and its lights, a capsule with a hairline, a line of text, the grays
-  of a metal across a headline.
+  every picture is made of: a card, a line of text, the grays of a metal across a headline.
 - **A headline, not a frame.** The top has no capsule and no border: the name is small, the roles are
   the largest type of the page, a sentence each, and one gradient crosses their rows so that the light
   falls on them as on one piece. A thin light at the foot of the card is all the decoration.
@@ -115,8 +114,8 @@ only be a picture. The page has four kinds of them, in one look.
   them.
 - **The fonts of the system.** GitHub serves the SVG of a repository with a policy that blocks web fonts
   and scripts: a picture loads nothing, and names the same fonts as the page around it.
-- **A text is measured without a browser.** A capsule is drawn around a word, and a row is broken where
-  the next capsule no longer fits: the build needs the width of a text. `tools/advances.json` holds the
+- **A text is measured without a browser.** A line is broken where the next word no longer fits, and
+  placed by its middle: the build needs the width of a text. `tools/advances.json` holds the
   width of each character, measured once in the system font of a Mac, and `tools.typeset.width_of` adds
   them up. A reader has other fonts, so each line carries the width computed for it (`textLength`): the
   browser spreads the letters over it, and the layout is the same on every system. The badges of
@@ -126,8 +125,8 @@ only be a picture. The page has four kinds of them, in one look.
   `textLength` of a line to each `<tspan>` inside it, and a line placed by its middle then leaves its
   place: the roles once did. A picture is therefore looked at in WebKit too (`qlmanage -t` draws an SVG
   with it on a Mac).
-- **A line fits before it is drawn.** Each module has its `problems`: the build refuses a line, a word
-  or a capsule that would leave its picture, and names the entry of `content/` to shorten.
+- **A line fits before it is drawn.** Each module has its `problems`: the build refuses a line or a
+  word that would leave its picture, and names the entry of `content/` to shorten.
 - **Every word is said twice.** The `<title>` of a picture and the `alt` of its `<img>` carry all the
   words it draws: a screen reader, and a search, read the page as a reader sees it.
 
@@ -168,7 +167,7 @@ there, a file of sentences in `content/`, and a build.
 | Gate | What it stops |
 | --- | --- |
 | `tools.content.problems` | a missing or an extra sentence; a repository, a technology or a button listed twice; a proof without address |
-| `problems` of `tools.hero`, `tools.glance`, `tools.stack` | a line, a word or a capsule too wide for its picture; a bright word left open |
+| `problems` of `tools.hero`, `tools.glance`, `tools.stack` | a line or a word too wide for its picture; a bright word left open |
 | `tools.social.shape_problems` | a top that is no longer twice as wide as it is high |
 | `make build-check` | a generated file that is not the one `content/` builds |
 | Ruff, ty | style, likely bugs, types; the rules are in `pyproject.toml` |
@@ -198,11 +197,15 @@ There is no delivery step: merging into `main` is the publication. The ruleset o
 - **Facts apart from sentences.** `profile.toml` decides what is shown and in which order; a language
   cannot add or drop a project. The check is then a comparison of keys.
 - **Pictures drawn here, no badge.** A row of badges from a service takes the place of the content, has
-  the colours of each brand and fails with the service. The technologies are capsules the build draws, in
+  the colours of each brand and fails with the service. The technologies are words the build writes, in
   the colours of the page. The page first had one badge per project, the state of its checks: it was the
   only thing in another look, and the page of the project says it one click away.
-- **A name, not a logo.** A capsule holds the name of a technology. A logo would be a file to download
+- **A name, not a logo.** The stack writes the name of a technology. A logo would be a file to download
   and a trademark to follow, and forty of them would have forty colours.
+- **Specifications, not capsules.** The stack first had a capsule per technology. A hundred and twenty
+  boxes are read as a texture, not as words. A product page gives its specifications as text: the name
+  of an area in ink, what it holds in gray, a hairline between two areas. The capsules and the lights of
+  a corner left `tools.draw` with their last picture.
 - **Who I am, then what I did.** The paragraph at a glance is about me: where I am, the degree, the
   languages, what I build. The apprenticeship is told once, under *Experience*, with the missions of my
   CV.

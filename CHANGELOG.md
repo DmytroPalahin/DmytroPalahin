@@ -6,6 +6,20 @@ The page has no version: GitHub shows the files of `main`, and merging a pull re
 An entry is therefore dated by the day of its merge and names its issue. The sections are the ones of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): Added, Changed, Removed, Fixed.
 
+## 2026-12-12 · The stack as specifications
+
+[#19](https://github.com/DmytroPalahin/DmytroPalahin/issues/19)
+
+### Changed
+
+- **Stack** is written as a product page gives its specifications: the name of an area in ink, its
+  technologies as gray text, a hairline between two areas. On a phone the name is above its technologies.
+
+### Removed
+
+- The 122 capsules of the stack and the two lights of its card: with them the capsules and the lights
+  leave `tools/draw.py`. The page is now in one look from its top to its stack.
+
 ## 2026-12-12 · At a glance, in one paragraph
 
 [#17](https://github.com/DmytroPalahin/DmytroPalahin/issues/17)

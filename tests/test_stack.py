@@ -5,9 +5,19 @@ import pytest
 
 from tests.pictures import SVG, boxes, parsed, spans, title, written
 from tools.content import Area, Profile, Texts, load_all_texts, load_profile
-from tools.draw import LAYOUTS, THEMES
+from tools.draw import LAYOUTS, PALETTES, THEMES
 from tools.languages import DEFAULT
-from tools.stack import SHAPES, Block, Shape, label_of, problems, render, size_of
+from tools.stack import (
+    SHAPES,
+    Block,
+    Shape,
+    block_of,
+    label_of,
+    listed,
+    problems,
+    render,
+    size_of,
+)
 
 
 @pytest.fixture(scope="module")
@@ -42,8 +52,9 @@ def test_a_picture_writes_each_area_then_its_technologies(
         svg: str = render(profile=profile, entries=entries, theme=theme, layout=layout)
         width, height = size_of(profile=profile, entries=entries, layout=layout)
         assert parsed(svg=svg).attrib["viewBox"] == f"0 0 {width} {height}"
+        # a name, then its technologies as a sentence lists them
         assert " ".join(written(svg=svg)) == " ".join(
-            f"{entries[area.key]} {' '.join(area.items)}" for area in profile.stack
+            f"{entries[area.key]} {', '.join(area.items)}" for area in profile.stack
         )
 
 
@@ -63,8 +74,25 @@ def test_two_areas_are_parted_by_a_hairline(
     assert heights == sorted(heights)
 
 
+def test_the_technologies_of_an_area_are_one_list_over_its_lines(
+    profile: Profile, english: dict[str, Any]
+) -> None:
+    first: Area = profile.stack[0]
+    assert listed(area=first) == [
+        *(f"{item}," for item in first.items[:-1]),
+        first.items[-1],
+    ]
+    assert listed(area=Area(key="one", items=("Python",))) == ["Python"]
+    block: Block = block_of(area=first, entries=english, shape=SHAPES["narrow"])
+    assert len(block.lines) > 1
+    # a line broken after a comma: the next one goes on with the list
+    assert all(line.endswith(",") for line in block.lines[:-1])
+    assert not block.lines[-1].endswith(",")
+    assert " ".join(block.lines) == ", ".join(first.items)
+
+
 @pytest.mark.parametrize("layout", LAYOUTS)
-def test_every_technology_has_its_capsule_inside_the_card(
+def test_every_line_stays_inside_the_card(
     layout: str, profile: Profile, texts: dict[str, Texts]
 ) -> None:
     shape: Shape = SHAPES[layout]
@@ -73,17 +101,45 @@ def test_every_technology_has_its_capsule_inside_the_card(
             profile=profile, entries=tables["stack"], theme="dark", layout=layout
         )
         width, height = size_of(profile=profile, entries=tables["stack"], layout=layout)
-        # the card itself is as wide as the picture
-        capsules: list[tuple[float, float, float, float]] = [
-            box for box in boxes(svg=svg) if box[2] - box[0] < width
-        ]
-        assert len(capsules) == sum(len(area.items) for area in profile.stack), code
-        for left, top, right, bottom in capsules:
-            # in the wide picture the names have the column on the left
-            assert shape.pad + shape.column <= left, code
+        for left, right in spans(svg=svg):
+            assert shape.pad <= left, code
             assert right <= width - shape.pad, code
-            assert shape.pad <= top, code
-            assert bottom <= height - shape.pad, code
+        # no capsule: the card is the only box
+        assert boxes(svg=svg) == [(0, 0, width, height)], code
+        for node in parsed(svg=svg).iter(f"{SVG}text"):
+            assert shape.pad < float(node.attrib["y"]) < height - shape.pad, code
+
+
+@pytest.mark.parametrize("theme", THEMES)
+def test_a_name_is_in_ink_and_its_technologies_in_gray(
+    theme: str, profile: Profile, english: dict[str, Any]
+) -> None:
+    shape: Shape = SHAPES["wide"]
+    root = parsed(
+        svg=render(profile=profile, entries=english, theme=theme, layout="wide")
+    )
+    for node in root.iter(f"{SVG}text"):
+        # the names have the column on the left, the technologies the room on the right
+        beside: bool = float(node.attrib["x"]) == shape.pad + shape.column
+        assert float(node.attrib["x"]) in (shape.pad, shape.pad + shape.column)
+        assert node.attrib["fill"] == (
+            PALETTES[theme].muted if beside else PALETTES[theme].ink
+        )
+
+
+def test_a_name_and_its_first_technologies_stand_on_one_line(
+    profile: Profile, english: dict[str, Any]
+) -> None:
+    shape: Shape = SHAPES["wide"]
+    root = parsed(
+        svg=render(profile=profile, entries=english, theme="light", layout="wide")
+    )
+    first: Area = profile.stack[0]
+    block: Block = block_of(area=first, entries=english, shape=shape)
+    baselines: dict[str | None, str] = {
+        node.text: node.attrib["y"] for node in root.iter(f"{SVG}text")
+    }
+    assert baselines[block.label[0]] == baselines[block.lines[0]]
 
 
 def test_the_name_of_an_area_begins_at_the_edge_of_the_card(
@@ -98,22 +154,22 @@ def test_the_name_of_an_area_begins_at_the_edge_of_the_card(
         assert starts.count(shape.pad) >= len(profile.stack)
 
 
-def test_a_name_beside_its_capsules_adds_no_height() -> None:
+def test_a_name_beside_its_technologies_adds_no_height() -> None:
     shape: Shape = SHAPES["wide"]
-    one_row: Block = Block(label=("AI and machine", "learning"), rows=(("LLMs",),))
-    assert one_row.pills_top(shape) == 0
-    # a name of two lines is higher than one row of capsules
-    assert one_row.height(shape) == 2 * shape.label_leading
-    two_rows: Block = Block(label=("Languages",), rows=(("Python",), ("SQL",)))
-    assert two_rows.height(shape) == shape.pill.height_of(rows=2)
+    one_line: Block = Block(label=("AI and machine", "learning"), lines=("LLMs",))
+    assert one_line.items_top(shape) == 0
+    # a name of two lines is higher than one line of technologies
+    assert one_line.height(shape) == 2 * shape.label_leading
+    two_lines: Block = Block(label=("Languages",), lines=("Python,", "SQL"))
+    assert two_lines.height(shape) == 2 * shape.leading
 
 
-def test_a_name_above_its_capsules_adds_its_lines() -> None:
+def test_a_name_above_its_technologies_adds_its_lines() -> None:
     shape: Shape = SHAPES["narrow"]
-    block: Block = Block(label=("Languages",), rows=(("Python",), ("SQL",)))
-    assert block.pills_top(shape) == shape.label_leading + shape.label_gap
+    block: Block = Block(label=("Languages",), lines=("Python,", "SQL"))
+    assert block.items_top(shape) == shape.label_leading + shape.label_gap
     assert block.height(shape) == (
-        shape.label_leading + shape.label_gap + shape.pill.height_of(rows=2)
+        shape.label_leading + shape.label_gap + 2 * shape.leading
     )
 
 
@@ -133,8 +189,8 @@ def test_a_technology_too_long_for_the_card_is_reported(
 ) -> None:
     first: Area = profile.stack[0]
     long: str = (
-        "A technology whose name is far too long to be written in one capsule of"
-        " the narrow picture, or of the wide one, whatever the size of its type"
+        "A technology whose name is far too long to be written on one line of the"
+        " narrow picture, or of the wide one, whatever the size of its type"
     )
     changed: Profile = replace(
         profile, stack=(replace(first, items=(long,)), *profile.stack[1:])
@@ -142,10 +198,14 @@ def test_a_technology_too_long_for_the_card_is_reported(
     found: list[str] = problems(code="en", profile=changed, entries=english)
     assert len(found) == len(LAYOUTS)
     assert found[0].startswith(
-        f"profile.toml: [[stack]] {first.key}: the capsule 'A technology whose name"
+        f"profile.toml: [[stack]] {first.key}: 'A technology whose name"
     )
-    assert found[0].endswith(" pixels, the wide picture has 612")
-    assert found[1].endswith(" pixels, the narrow picture has 320")
+    assert found[0].endswith(
+        f" pixels, a line of the wide picture has {SHAPES['wide'].room}"
+    )
+    assert found[1].endswith(
+        f" pixels, a line of the narrow picture has {SHAPES['narrow'].room}"
+    )
 
 
 def test_a_word_too_long_for_the_name_of_an_area_is_reported(
@@ -157,5 +217,9 @@ def test_a_word_too_long_for_the_name_of_an_area_is_reported(
     found: list[str] = problems(code="fr", profile=profile, entries=entries)
     assert len(found) == len(LAYOUTS)
     assert found[0].startswith("fr.toml: [stack] cloud: 'Infrastructures-infonuagiques")
-    assert found[0].endswith(" the name of an area has 160 in the wide picture")
-    assert found[1].endswith(" the name of an area has 320 in the narrow picture")
+    assert found[0].endswith(
+        f" the name of an area has {SHAPES['wide'].label_room} in the wide picture"
+    )
+    assert found[1].endswith(
+        f" the name of an area has {SHAPES['narrow'].label_room} in the narrow picture"
+    )

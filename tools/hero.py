@@ -342,7 +342,7 @@ def render(
     plan: Plan = plan_of(profile=profile, entries=entries, layout=layout)
     body: list[str] = [
         *gradients(shape=shape, plan=plan, palette=palette),
-        *card(
+        card(
             width=shape.width,
             height=plan.height,
             radius=0 if square else shape.radius,

@@ -1,277 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1154" width="880" height="1154" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 972" width="880" height="972" role="img">
 <title>Langages: Python, SQL, TypeScript, JavaScript, Java, C, C++, Bash, SAS, Julia, Haskell, MATLAB, PHP, HTML, CSS, XSLT, LaTeX, Pine Script. Data engineering: Apache Spark, PySpark, Apache Airflow, Kedro, dbt, Kafka, Polars, DuckDB, pandas, NumPy, Parquet, boto3, fsspec, ETL / ELT, Data Modelling, Data Warehousing, Data Migration, Data Quality. IA et machine learning: LLMs, RAG, AI Agents, Generative AI, LangChain, LangGraph, MCP, GitHub Copilot, Prompt Engineering, NLP, Whisper, Deep Learning, TensorFlow, Keras, PyTorch, scikit-learn, LightGBM, XGBoost, MLflow, Feature Engineering, Model Evaluation, Data Mining. Cloud et bases de données: AWS S3, Azure, Azure OpenAI, BigQuery, PostgreSQL, MySQL, Oracle, MongoDB, Cassandra, Redis, Elasticsearch. Plateforme et déploiement: Docker, Docker Compose, Kubernetes, FastAPI, Flask, REST APIs, Linux, Git, GitHub Actions, GitLab, Jenkins, CI/CD, JupyterHub, code-server, VS Code API, Jira. Qualité et outillage: uv, Ruff, ty, BasedPyright, pytest, pre-commit, zizmor, Make, CMake, Maven, Conda, Automated Testing. Analytics: Apache Superset, Tableau, Plotly, Matplotlib, seaborn, Jupyter, Excel, Monitoring, Reporting. Informatique et mathématiques: Algorithms, Graph Algorithms, Dynamic Programming, Metaheuristics, Combinatorial Optimisation, MILP, CPLEX, Parallel &amp; Distributed Algorithms, Probability &amp; Statistics, Linear Algebra, Scientific Computing, Software Engineering, UML, Design Patterns, Cloud Computing, UNIX Systems.</title>
 <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif">
-<defs>
-<radialGradient id="card-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
-<radialGradient id="card-glow-1"><stop offset="0" stop-color="#6d3fd9"/><stop offset="1" stop-color="#6d3fd9" stop-opacity="0"/></radialGradient>
-<clipPath id="card"><rect x="0" y="0" width="880" height="1154" rx="28"/></clipPath>
-</defs>
-<rect x="0" y="0" width="880" height="1154" rx="28" fill="#000000"/>
-<g clip-path="url(#card)">
-<circle cx="850" cy="1184" r="330" fill="url(#card-glow-0)" opacity="0.34"/>
-<circle cx="630" cy="1264" r="300" fill="url(#card-glow-1)" opacity="0.25"/>
-</g>
-<text x="36" y="56.1" font-size="14.5" font-weight="600" fill="#f5f5f7" textLength="67.9">Langages</text>
-<rect x="232.5" y="36.5" width="72" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.3" y="55.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="46.5">Python</text>
-<rect x="313.5" y="36.5" width="54" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="326.2" y="55.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="28.5">SQL</text>
-<rect x="376.5" y="36.5" width="97" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="389" y="55.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="71.9">TypeScript</text>
-<rect x="482.5" y="36.5" width="95" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="495.1" y="55.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="69.9">JavaScript</text>
-<rect x="586.5" y="36.5" width="57" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="599.4" y="55.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="31.1">Java</text>
-<rect x="652.5" y="36.5" width="36" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="665.2" y="55.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="10.6">C</text>
-<rect x="697.5" y="36.5" width="55" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="710.3" y="55.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="29.4">C++</text>
-<rect x="761.5" y="36.5" width="58" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="774" y="55.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="33">Bash</text>
-<rect x="232.5" y="74.5" width="54" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.3" y="93.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="28.4">SAS</text>
-<rect x="295.5" y="74.5" width="56" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="308.2" y="93.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="30.6">Julia</text>
-<rect x="360.5" y="74.5" width="74" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="373.4" y="93.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="48.2">Haskell</text>
-<rect x="443.5" y="74.5" width="85" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="456.5" y="93.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="59">MATLAB</text>
-<rect x="537.5" y="74.5" width="54" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="550.1" y="93.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="28.7">PHP</text>
-<rect x="600.5" y="74.5" width="66" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="613.2" y="93.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="40.6">HTML</text>
-<rect x="675.5" y="74.5" width="54" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="688" y="93.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="29">CSS</text>
-<rect x="738.5" y="74.5" width="62" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="751.4" y="93.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="36.1">XSLT</text>
-<rect x="232.5" y="112.5" width="68" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.1" y="131.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="42.8">LaTeX</text>
-<rect x="309.5" y="112.5" width="96" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="322.3" y="131.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="70.4">Pine Script</text>
-<line x1="36" y1="156" x2="844" y2="156" stroke="#3a3a3c" stroke-opacity="0.7"/>
-<text x="36" y="190.1" font-size="14.5" font-weight="600" fill="#f5f5f7" textLength="117.5">Data engineering</text>
-<rect x="232.5" y="170.5" width="117" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245" y="189.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="92">Apache Spark</text>
-<rect x="358.5" y="170.5" width="80" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="371" y="189.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="54.9">PySpark</text>
-<rect x="447.5" y="170.5" width="125" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="460.2" y="189.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="99.7">Apache Airflow</text>
-<rect x="581.5" y="170.5" width="65" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="594.4" y="189.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="39.3">Kedro</text>
-<rect x="655.5" y="170.5" width="48" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="668.4" y="189.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="22.1">dbt</text>
-<rect x="712.5" y="170.5" width="63" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="725.2" y="189.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="37.6">Kafka</text>
-<rect x="232.5" y="208.5" width="66" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.1" y="227.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="40.7">Polars</text>
-<rect x="307.5" y="208.5" width="79" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="320" y="227.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="54">DuckDB</text>
-<rect x="395.5" y="208.5" width="74" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="408.2" y="227.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="48.5">pandas</text>
-<rect x="478.5" y="208.5" width="74" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="491.4" y="227.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="48.1">NumPy</text>
-<rect x="561.5" y="208.5" width="77" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="574.3" y="227.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="51.5">Parquet</text>
-<rect x="647.5" y="208.5" width="65" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="660.4" y="227.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="39.2">boto3</text>
-<rect x="721.5" y="208.5" width="69" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="734" y="227.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="43.9">fsspec</text>
-<rect x="232.5" y="246.5" width="87" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.2" y="265.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="61.5">ETL / ELT</text>
-<rect x="328.5" y="246.5" width="124" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="341.3" y="265.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="98.5">Data Modelling</text>
-<rect x="461.5" y="246.5" width="147" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="474.2" y="265.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="121.6">Data Warehousing</text>
-<rect x="617.5" y="246.5" width="122" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="630.4" y="265.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="96.3">Data Migration</text>
-<rect x="232.5" y="284.5" width="106" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.2" y="303.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="80.5">Data Quality</text>
-<line x1="36" y1="328" x2="844" y2="328" stroke="#3a3a3c" stroke-opacity="0.7"/>
-<text x="36" y="362.1" font-size="14.5" font-weight="600" fill="#f5f5f7" textLength="152.1">IA et machine learning</text>
-<rect x="232.5" y="342.5" width="62" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.4" y="361.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="36.3">LLMs</text>
-<rect x="303.5" y="342.5" width="56" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="316.5" y="361.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="30.1">RAG</text>
-<rect x="368.5" y="342.5" width="89" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="381.2" y="361.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="63.6">AI Agents</text>
-<rect x="466.5" y="342.5" width="114" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="479.4" y="361.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="88.3">Generative AI</text>
-<rect x="589.5" y="342.5" width="97" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="602.4" y="361.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="71.2">LangChain</text>
-<rect x="695.5" y="342.5" width="99" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="708.3" y="361.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="73.4">LangGraph</text>
-<rect x="232.5" y="380.5" width="58" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.3" y="399.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="32.3">MCP</text>
-<rect x="299.5" y="380.5" width="122" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="312" y="399.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="96.9">GitHub Copilot</text>
-<rect x="430.5" y="380.5" width="155" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="443.4" y="399.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="129.2">Prompt Engineering</text>
-<rect x="594.5" y="380.5" width="53" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="607.1" y="399.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="27.8">NLP</text>
-<rect x="656.5" y="380.5" width="80" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="669.1" y="399.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="54.9">Whisper</text>
-<rect x="232.5" y="418.5" width="121" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.3" y="437.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="95.3">Deep Learning</text>
-<rect x="362.5" y="418.5" width="102" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="375.1" y="437.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="76.7">TensorFlow</text>
-<rect x="473.5" y="418.5" width="63" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="486.2" y="437.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="37.5">Keras</text>
-<rect x="545.5" y="418.5" width="81" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="558.5" y="437.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="55.1">PyTorch</text>
-<rect x="635.5" y="418.5" width="99" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="648.4" y="437.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="73.2">scikit-learn</text>
-<rect x="743.5" y="418.5" width="92" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="756.4" y="437.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="66.2">LightGBM</text>
-<rect x="232.5" y="456.5" width="84" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.1" y="475.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="58.9">XGBoost</text>
-<rect x="325.5" y="456.5" width="74" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="338.2" y="475.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="48.6">MLflow</text>
-<rect x="408.5" y="456.5" width="157" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="421.4" y="475.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="131.1">Feature Engineering</text>
-<rect x="574.5" y="456.5" width="138" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="587.4" y="475.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="112.1">Model Evaluation</text>
-<rect x="721.5" y="456.5" width="104" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="734.2" y="475.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="78.6">Data Mining</text>
-<line x1="36" y1="500" x2="844" y2="500" stroke="#3a3a3c" stroke-opacity="0.7"/>
-<text x="36" y="534.1" font-size="14.5" font-weight="600" fill="#f5f5f7" textLength="123.2">Cloud et bases de</text>
-<text x="36" y="553.1" font-size="14.5" font-weight="600" fill="#f5f5f7" textLength="59.8">données</text>
-<rect x="232.5" y="514.5" width="80" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.1" y="533.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="54.9">AWS S3</text>
-<rect x="321.5" y="514.5" width="64" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="334.3" y="533.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="38.5">Azure</text>
-<rect x="394.5" y="514.5" width="117" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="407.4" y="533.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="91.1">Azure OpenAI</text>
-<rect x="520.5" y="514.5" width="87" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="533.3" y="533.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="61.3">BigQuery</text>
-<rect x="616.5" y="514.5" width="105" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="629.3" y="533.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="79.5">PostgreSQL</text>
-<rect x="730.5" y="514.5" width="74" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="743" y="533.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="48.9">MySQL</text>
-<rect x="232.5" y="552.5" width="69" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.4" y="571.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="43.2">Oracle</text>
-<rect x="310.5" y="552.5" width="91" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="323" y="571.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="66">MongoDB</text>
-<rect x="410.5" y="552.5" width="96" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="423.2" y="571.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="70.6">Cassandra</text>
-<rect x="515.5" y="552.5" width="62" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="528.2" y="571.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="36.6">Redis</text>
-<rect x="586.5" y="552.5" width="113" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="599.3" y="571.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="87.4">Elasticsearch</text>
-<line x1="36" y1="596" x2="844" y2="596" stroke="#3a3a3c" stroke-opacity="0.7"/>
-<text x="36" y="630.1" font-size="14.5" font-weight="600" fill="#f5f5f7" textLength="92.2">Plateforme et</text>
-<text x="36" y="649.1" font-size="14.5" font-weight="600" fill="#f5f5f7" textLength="86.1">déploiement</text>
-<rect x="232.5" y="610.5" width="73" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.4" y="629.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="47.2">Docker</text>
-<rect x="314.5" y="610.5" width="139" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="327.1" y="629.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="113.8">Docker Compose</text>
-<rect x="462.5" y="610.5" width="101" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="475.2" y="629.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="75.7">Kubernetes</text>
-<rect x="572.5" y="610.5" width="76" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="585.1" y="629.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="50.7">FastAPI</text>
-<rect x="657.5" y="610.5" width="60" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="670.4" y="629.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="34.3">Flask</text>
-<rect x="726.5" y="610.5" width="94" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="739" y="629.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="68.9">REST APIs</text>
-<rect x="232.5" y="648.5" width="61" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.3" y="667.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="35.3">Linux</text>
-<rect x="302.5" y="648.5" width="44" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="315" y="667.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="19">Git</text>
-<rect x="355.5" y="648.5" width="125" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="368.2" y="667.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="99.6">GitHub Actions</text>
-<rect x="489.5" y="648.5" width="69" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="502.2" y="667.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="43.6">GitLab</text>
-<rect x="567.5" y="648.5" width="76" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="580.2" y="667.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="50.6">Jenkins</text>
-<rect x="652.5" y="648.5" width="65" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="665.2" y="667.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="39.5">CI/CD</text>
-<rect x="726.5" y="648.5" width="103" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="739.1" y="667.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="77.8">JupyterHub</text>
-<rect x="232.5" y="686.5" width="106" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.4" y="705.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="80.2">code-server</text>
-<rect x="347.5" y="686.5" width="109" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="360.4" y="705.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="83.2">VS Code API</text>
-<rect x="465.5" y="686.5" width="49" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="478" y="705.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="24">Jira</text>
-<line x1="36" y1="730" x2="844" y2="730" stroke="#3a3a3c" stroke-opacity="0.7"/>
-<text x="36" y="764.1" font-size="14.5" font-weight="600" fill="#f5f5f7" textLength="128">Qualité et outillage</text>
-<rect x="232.5" y="744.5" width="41" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.1" y="763.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="15.8">uv</text>
-<rect x="282.5" y="744.5" width="53" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="295.3" y="763.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="27.3">Ruff</text>
-<rect x="344.5" y="744.5" width="38" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="357.2" y="763.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="12.5">ty</text>
-<rect x="391.5" y="744.5" width="113" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="404" y="763.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="87.9">BasedPyright</text>
-<rect x="513.5" y="744.5" width="67" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="526.4" y="763.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="41.3">pytest</text>
-<rect x="589.5" y="744.5" width="103" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="602.3" y="763.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="77.4">pre-commit</text>
-<rect x="701.5" y="744.5" width="69" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="714.2" y="763.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="43.7">zizmor</text>
-<rect x="779.5" y="744.5" width="62" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="792.4" y="763.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="36.3">Make</text>
-<rect x="232.5" y="782.5" width="72" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.1" y="801.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="46.8">CMake</text>
-<rect x="313.5" y="782.5" width="70" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="326.3" y="801.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="44.5">Maven</text>
-<rect x="392.5" y="782.5" width="69" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="405.2" y="801.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="43.6">Conda</text>
-<rect x="470.5" y="782.5" width="151" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="483.3" y="801.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="125.5">Automated Testing</text>
-<line x1="36" y1="826" x2="844" y2="826" stroke="#3a3a3c" stroke-opacity="0.7"/>
-<text x="36" y="860.1" font-size="14.5" font-weight="600" fill="#f5f5f7" textLength="63.6">Analytics</text>
-<rect x="232.5" y="840.5" width="138" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.1" y="859.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="112.9">Apache Superset</text>
-<rect x="379.5" y="840.5" width="78" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="392.1" y="859.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="52.8">Tableau</text>
-<rect x="466.5" y="840.5" width="62" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="479.3" y="859.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="36.4">Plotly</text>
-<rect x="537.5" y="840.5" width="91" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="550.1" y="859.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="65.7">Matplotlib</text>
-<rect x="637.5" y="840.5" width="79" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="650.3" y="859.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="53.3">seaborn</text>
-<rect x="725.5" y="840.5" width="76" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="738.4" y="859.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="50.1">Jupyter</text>
-<rect x="232.5" y="878.5" width="61" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.5" y="897.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="35.1">Excel</text>
-<rect x="302.5" y="878.5" width="96" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="315.1" y="897.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="70.9">Monitoring</text>
-<rect x="407.5" y="878.5" width="90" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="420.4" y="897.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="64.1">Reporting</text>
-<line x1="36" y1="922" x2="844" y2="922" stroke="#3a3a3c" stroke-opacity="0.7"/>
-<text x="36" y="956.1" font-size="14.5" font-weight="600" fill="#f5f5f7" textLength="104.6">Informatique et</text>
-<text x="36" y="975.1" font-size="14.5" font-weight="600" fill="#f5f5f7" textLength="107.8">mathématiques</text>
-<rect x="232.5" y="936.5" width="97" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.3" y="955.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="71.5">Algorithms</text>
-<rect x="338.5" y="936.5" width="141" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="351.4" y="955.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="115.2">Graph Algorithms</text>
-<rect x="488.5" y="936.5" width="175" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="501.1" y="955.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="149.7">Dynamic Programming</text>
-<rect x="672.5" y="936.5" width="123" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="685.5" y="955.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="97.1">Metaheuristics</text>
-<rect x="232.5" y="974.5" width="204" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.1" y="993.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="178.7">Combinatorial Optimisation</text>
-<rect x="445.5" y="974.5" width="59" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="458.3" y="993.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="33.5">MILP</text>
-<rect x="513.5" y="974.5" width="72" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="526.5" y="993.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="46">CPLEX</text>
-<rect x="594.5" y="974.5" width="237" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="607.4" y="993.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="211.2">Parallel &amp; Distributed Algorithms</text>
-<rect x="232.5" y="1012.5" width="173" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.5" y="1031.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="147">Probability &amp; Statistics</text>
-<rect x="414.5" y="1012.5" width="120" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="427.1" y="1031.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="94.8">Linear Algebra</text>
-<rect x="543.5" y="1012.5" width="163" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="556.5" y="1031.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="137.1">Scientific Computing</text>
-<rect x="232.5" y="1050.5" width="166" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.3" y="1069.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="140.3">Software Engineering</text>
-<rect x="407.5" y="1050.5" width="57" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="420.3" y="1069.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="31.5">UML</text>
-<rect x="473.5" y="1050.5" width="130" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="486.5" y="1069.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="104">Design Patterns</text>
-<rect x="612.5" y="1050.5" width="141" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="625.4" y="1069.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="115.3">Cloud Computing</text>
-<rect x="232.5" y="1088.5" width="120" height="29" rx="14.5" fill="#1c1c1e" fill-opacity="0.7" stroke="#3a3a3c"/>
-<text x="245.1" y="1107.9" font-size="14" font-weight="500" fill="#f5f5f7" textLength="94.8">UNIX Systems</text>
+<rect x="0" y="0" width="880" height="972" rx="28" fill="#000000"/>
+<text x="56" y="74.9" font-size="17" font-weight="600" fill="#f5f5f7" textLength="77.4">Langages</text>
+<text x="320" y="74.9" font-size="15" font-weight="400" fill="#98989d" textLength="461.2">Python, SQL, TypeScript, JavaScript, Java, C, C++, Bash, SAS, Julia,</text>
+<text x="320" y="98.9" font-size="15" font-weight="400" fill="#98989d" textLength="418.1">Haskell, MATLAB, PHP, HTML, CSS, XSLT, LaTeX, Pine Script</text>
+<line x1="56" y1="126" x2="824" y2="126" stroke="#3a3a3c"/>
+<text x="56" y="166.9" font-size="17" font-weight="600" fill="#f5f5f7" textLength="133.5">Data engineering</text>
+<text x="320" y="166.9" font-size="15" font-weight="400" fill="#98989d" textLength="447.7">Apache Spark, PySpark, Apache Airflow, Kedro, dbt, Kafka, Polars,</text>
+<text x="320" y="190.9" font-size="15" font-weight="400" fill="#98989d" textLength="406.4">DuckDB, pandas, NumPy, Parquet, boto3, fsspec, ETL / ELT,</text>
+<text x="320" y="214.9" font-size="15" font-weight="400" fill="#98989d" textLength="434.8">Data Modelling, Data Warehousing, Data Migration, Data Quality</text>
+<line x1="56" y1="242" x2="824" y2="242" stroke="#3a3a3c"/>
+<text x="56" y="282.9" font-size="17" font-weight="600" fill="#f5f5f7" textLength="172.6">IA et machine learning</text>
+<text x="320" y="282.9" font-size="15" font-weight="400" fill="#98989d" textLength="456.9">LLMs, RAG, AI Agents, Generative AI, LangChain, LangGraph, MCP,</text>
+<text x="320" y="306.9" font-size="15" font-weight="400" fill="#98989d" textLength="452.7">GitHub Copilot, Prompt Engineering, NLP, Whisper, Deep Learning,</text>
+<text x="320" y="330.9" font-size="15" font-weight="400" fill="#98989d" textLength="479">TensorFlow, Keras, PyTorch, scikit-learn, LightGBM, XGBoost, MLflow,</text>
+<text x="320" y="354.9" font-size="15" font-weight="400" fill="#98989d" textLength="349.6">Feature Engineering, Model Evaluation, Data Mining</text>
+<line x1="56" y1="382" x2="824" y2="382" stroke="#3a3a3c"/>
+<text x="56" y="422.9" font-size="17" font-weight="600" fill="#f5f5f7" textLength="211.6">Cloud et bases de données</text>
+<text x="320" y="422.9" font-size="15" font-weight="400" fill="#98989d" textLength="480.2">AWS S3, Azure, Azure OpenAI, BigQuery, PostgreSQL, MySQL, Oracle,</text>
+<text x="320" y="446.9" font-size="15" font-weight="400" fill="#98989d" textLength="292.5">MongoDB, Cassandra, Redis, Elasticsearch</text>
+<line x1="56" y1="474" x2="824" y2="474" stroke="#3a3a3c"/>
+<text x="56" y="514.9" font-size="17" font-weight="600" fill="#f5f5f7" textLength="206.2">Plateforme et déploiement</text>
+<text x="320" y="514.9" font-size="15" font-weight="400" fill="#98989d" textLength="489">Docker, Docker Compose, Kubernetes, FastAPI, Flask, REST APIs, Linux,</text>
+<text x="320" y="538.9" font-size="15" font-weight="400" fill="#98989d" textLength="472.7">Git, GitHub Actions, GitLab, Jenkins, CI/CD, JupyterHub, code-server,</text>
+<text x="320" y="562.9" font-size="15" font-weight="400" fill="#98989d" textLength="118.8">VS Code API, Jira</text>
+<line x1="56" y1="590" x2="824" y2="590" stroke="#3a3a3c"/>
+<text x="56" y="630.9" font-size="17" font-weight="600" fill="#f5f5f7" textLength="145">Qualité et outillage</text>
+<text x="320" y="630.9" font-size="15" font-weight="400" fill="#98989d" textLength="464.2">uv, Ruff, ty, BasedPyright, pytest, pre-commit, zizmor, Make, CMake,</text>
+<text x="320" y="654.9" font-size="15" font-weight="400" fill="#98989d" textLength="236.6">Maven, Conda, Automated Testing</text>
+<line x1="56" y1="682" x2="824" y2="682" stroke="#3a3a3c"/>
+<text x="56" y="722.9" font-size="17" font-weight="600" fill="#f5f5f7" textLength="72.2">Analytics</text>
+<text x="320" y="722.9" font-size="15" font-weight="400" fill="#98989d" textLength="468.7">Apache Superset, Tableau, Plotly, Matplotlib, seaborn, Jupyter, Excel,</text>
+<text x="320" y="746.9" font-size="15" font-weight="400" fill="#98989d" textLength="147.8">Monitoring, Reporting</text>
+<line x1="56" y1="774" x2="824" y2="774" stroke="#3a3a3c"/>
+<text x="56" y="814.9" font-size="17" font-weight="600" fill="#f5f5f7" textLength="118.7">Informatique et</text>
+<text x="56" y="838.9" font-size="17" font-weight="600" fill="#f5f5f7" textLength="122.7">mathématiques</text>
+<text x="320" y="814.9" font-size="15" font-weight="400" fill="#98989d" textLength="476.7">Algorithms, Graph Algorithms, Dynamic Programming, Metaheuristics,</text>
+<text x="320" y="838.9" font-size="15" font-weight="400" fill="#98989d" textLength="286.8">Combinatorial Optimisation, MILP, CPLEX,</text>
+<text x="320" y="862.9" font-size="15" font-weight="400" fill="#98989d" textLength="490.3">Parallel &amp; Distributed Algorithms, Probability &amp; Statistics, Linear Algebra,</text>
+<text x="320" y="886.9" font-size="15" font-weight="400" fill="#98989d" textLength="455.2">Scientific Computing, Software Engineering, UML, Design Patterns,</text>
+<text x="320" y="910.9" font-size="15" font-weight="400" fill="#98989d" textLength="226.2">Cloud Computing, UNIX Systems</text>
 </g>
 </svg>

@@ -151,9 +151,9 @@ def render(profile: Profile, entries: dict[str, Any], theme: str, layout: str) -
     palette: Palette = PALETTES[theme]
     shape: Shape = SHAPES[layout]
     width, height = size_of(entries=entries, layout=layout)
-    body: list[str] = card(
-        width=width, height=height, radius=shape.radius, palette=palette
-    )
+    body: list[str] = [
+        card(width=width, height=height, radius=shape.radius, palette=palette)
+    ]
     body.extend(
         rich(
             runs=runs_of(line=line, palette=palette),
