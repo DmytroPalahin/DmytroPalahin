@@ -6,6 +6,19 @@ The page has no version: GitHub shows the files of `main`, and merging a pull re
 An entry is therefore dated by the day of its merge and names its issue. The sections are the ones of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): Added, Changed, Removed, Fixed.
 
+## 2026-12-12 · The top as a product page
+
+[#13](https://github.com/DmytroPalahin/DmytroPalahin/issues/13)
+
+### Changed
+
+- The top of the page has a look of its own, no longer the one of my LinkedIn banner: the name in small
+  type, the roles as the headline, a sentence each, in the grays of a metal.
+- The status is a line, not a capsule; the facts and the main skills are two gray lines under the
+  headline. A thin light at the foot of the card replaces the two lights of its corner.
+- The social preview follows: it is the wide picture of the top.
+- `pills` of `content/profile.toml` is now `skills`: the top draws no capsule.
+
 ## 2026-12-12 · A shorter page, after its review
 
 [#11](https://github.com/DmytroPalahin/DmytroPalahin/issues/11)

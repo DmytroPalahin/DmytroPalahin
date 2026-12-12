@@ -16,6 +16,7 @@ from tools.draw import (
     card,
     disc,
     document,
+    metal,
     number,
     path_of,
     pill_row,
@@ -59,8 +60,33 @@ def test_the_text_of_a_theme_is_readable(theme: str) -> None:
     palette: Palette = PALETTES[theme]
     assert contrast(one=palette.ink, other=palette.canvas) >= READABLE
     assert contrast(one=palette.muted, other=palette.canvas) >= READABLE
+    assert contrast(one=palette.faint, other=palette.canvas) >= READABLE
     # the word of a capsule is written in ink on the capsule
     assert contrast(one=palette.ink, other=palette.capsule) >= READABLE
+    # a headline in the grays of a metal is readable from its first gray to its last
+    for _, gray in palette.metal:
+        assert contrast(one=gray, other=palette.canvas) >= READABLE
+
+
+def test_the_grays_of_a_metal_cross_a_headline() -> None:
+    palette: Palette = PALETTES["dark"]
+    gradient: str = metal(key="m", palette=palette, start=(56, 134.5), end=(824, 274))
+    (node,) = parsed(svg=drawn(gradient)).iter(f"{SVG}linearGradient")
+    # in the pixels of the picture: the lines of a headline share one light
+    assert node.attrib == {
+        "id": "m",
+        "gradientUnits": "userSpaceOnUse",
+        "x1": "56",
+        "y1": "134.5",
+        "x2": "824",
+        "y2": "274",
+    }
+    assert [(stop.attrib["offset"], stop.attrib["stop-color"]) for stop in node] == [
+        (f"{offset:g}", colour) for offset, colour in palette.metal
+    ]
+    offsets: list[float] = [offset for offset, _ in palette.metal]
+    assert offsets == sorted(offsets)
+    assert (offsets[0], offsets[-1]) == (0, 1)
 
 
 @pytest.mark.parametrize(

@@ -1,9 +1,9 @@
 """The shapes the pictures of the profile are made of: a card, a capsule, a line.
 
-The look is the one of my LinkedIn banner and of the social preview of cv-latex: a
-dark or a light card, two soft glows in a corner, capsules with a hairline, and
-the grays of Apple. GitHub removes the styles of a README, so everything that has
-a shape on the page is a picture drawn here.
+The look is the one of a product page: a black or a light gray card, large type,
+a headline in the grays of a metal, and the grays of Apple around it. GitHub
+removes the styles of a README, so everything that has a shape on the page is a
+picture drawn here.
 
 A picture loads nothing: GitHub serves the SVG of a repository with a policy that
 blocks web fonts, so the text is set in the fonts of the system. Each line has the
@@ -52,9 +52,17 @@ class Palette:
     glow_opacity: float
     # the dot of a status
     live: str
+    # a second line of small type, under a muted one
+    faint: str
+    # a headline in the grays of a metal: where each gray is on its way across the
+    # headline, from 0 to 1
+    metal: tuple[tuple[float, str], ...]
+    # the thin light at the foot of a card
+    beam: str
+    beam_opacity: float
 
 
-# the colours of linkedin-banner.tex and social-preview.tex of cv-latex
+# the grays of Apple; the lights of a corner are the ones of my LinkedIn banner
 PALETTES: dict[str, Palette] = {
     "light": Palette(
         canvas="#f5f5f7",
@@ -66,6 +74,16 @@ PALETTES: dict[str, Palette] = {
         glows=("#b9d0ff", "#dccbff"),
         glow_opacity=0.55,
         live="#34c759",
+        faint="#6e6e73",
+        metal=(
+            (0, "#48484a"),
+            (0.22, "#2c2c2e"),
+            (0.48, "#000000"),
+            (0.72, "#3a3a3c"),
+            (1, "#636366"),
+        ),
+        beam="#1d1d1f",
+        beam_opacity=0.45,
     ),
     "dark": Palette(
         canvas="#000000",
@@ -77,6 +95,16 @@ PALETTES: dict[str, Palette] = {
         glows=("#2457d6", "#6d3fd9"),
         glow_opacity=0.42,
         live="#30d158",
+        faint="#86868b",
+        metal=(
+            (0, "#8e8e93"),
+            (0.22, "#d9d9de"),
+            (0.48, "#ffffff"),
+            (0.72, "#c9c9ce"),
+            (1, "#77777c"),
+        ),
+        beam="#ffffff",
+        beam_opacity=0.85,
     ),
 }
 
@@ -174,6 +202,23 @@ def disc(x: float, y: float, radius: float, fill: str, opacity: float = 1) -> st
     return (
         f'<circle cx="{number(x)}" cy="{number(y)}" r="{number(radius)}"'
         f' fill="{fill}" opacity="{opacity:.2f}"/>'
+    )
+
+
+def metal(
+    key: str, palette: Palette, start: tuple[float, float], end: tuple[float, float]
+) -> str:
+    """The grays of a metal across a headline, from `start` to `end` in the pixels of
+    the picture: a line filled with url(#key) has them. One gradient for the lines of
+    a headline, so that the light crosses them as one piece."""
+    stops: str = "".join(
+        f'<stop offset="{offset:g}" stop-color="{colour}"/>'
+        for offset, colour in palette.metal
+    )
+    return (
+        f'<linearGradient id="{key}" gradientUnits="userSpaceOnUse"'
+        f' x1="{number(start[0])}" y1="{number(start[1])}"'
+        f' x2="{number(end[0])}" y2="{number(end[1])}">{stops}</linearGradient>'
     )
 
 

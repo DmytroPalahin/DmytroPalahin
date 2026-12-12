@@ -35,7 +35,7 @@ def test_the_table_knows_every_character_the_pictures_write() -> None:
     lines: list[str] = [
         profile.name,
         *profile.roles,
-        *profile.pills,
+        *profile.skills,
         *(button.label for button in profile.buttons),
         *(item for area in profile.stack for item in area.items),
     ]

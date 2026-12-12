@@ -11,8 +11,9 @@ manual: the commands, the rules of the repository, the settings of GitHub.
   language adds its sentences. No language can fall behind unnoticed.
 - **A page that reads well everywhere.** GitHub in a light or a dark theme, a computer or a phone, the
   website or the mobile applications.
-- **A look of its own.** The page is drawn like my LinkedIn banner and the social preview of cv-latex: a
-  dark or a light card, two soft lights in a corner, capsules with a hairline, the grays of Apple.
+- **A look of its own.** The page is drawn like a product page: a black or a light gray card, large
+  type, a headline in the grays of a metal, almost no frame. My LinkedIn banner and my CV have another
+  look, and keep it.
 - **Little to break.** Every shape of the page is a picture of the repository: no statistics card, no
   badge, no image hosted elsewhere, no font to load. The page asks nothing of another site.
 - **The same standard as a product repository.** Typed and tested tooling, pinned dependencies, a
@@ -88,14 +89,17 @@ only be a picture. The page has four kinds of them, in one look.
 
 | Picture | Module | What it shows |
 | --- | --- | --- |
-| the top | `tools.hero` | a status, the name, the roles, the main skills as capsules, a line of facts |
+| the top | `tools.hero` | a status, the name, the roles as a headline, a line of facts, a line of skills |
 | the figures | `tools.glance` | a few figures, each on its tile with a line under it |
 | the stack | `tools.stack` | one card: an area per row, a capsule per technology |
 | a button | `tools.buttons` | a capsule around a word: the CV, LinkedIn, the email |
 
-- **One look, written once.** `tools.draw` holds the two palettes, which are the colours of the banner
-  (`linkedin-banner.tex` of cv-latex), and the shapes every picture is made of: a card and its lights, a
-  capsule with a hairline, a line of text.
+- **One look, written once.** `tools.draw` holds the two palettes, the grays of Apple, and the shapes
+  every picture is made of: a card and its lights, a capsule with a hairline, a line of text, the grays
+  of a metal across a headline.
+- **A headline, not a frame.** The top has no capsule and no border: the name is small, the roles are
+  the largest type of the page, a sentence each, and one gradient crosses their rows so that the light
+  falls on them as on one piece. A thin light at the foot of the card is all the decoration.
 - **Four pictures per language.** A light and a dark theme, each in a wide layout (880 px) and a narrow
   one (360 px). At these widths a picture is shown at its own size, so its type keeps the sizes of
   `SHAPES`: a picture scaled down from a computer to a phone would have a name of 15 px. A button says the
@@ -113,10 +117,11 @@ only be a picture. The page has four kinds of them, in one look.
   them up. A reader has other fonts, so each line carries the width computed for it (`textLength`): the
   browser spreads the letters over it, and the layout is the same on every system. The badges of
   shields.io are drawn this way.
-- **One `<text>` per colour.** A line of two colours, the roles and the gray dots between them, is a group
-  of `<text>` elements, each written from its left end at its own width. Safari gives the `textLength` of
-  a line to each `<tspan>` inside it, and a line placed by its middle then leaves its place: the roles
-  did. A picture is therefore looked at in WebKit too (`qlmanage -t` draws an SVG with it on a Mac).
+- **One `<text>` per colour.** A line of two colours, the status and the place in gray after it, is a
+  group of `<text>` elements, each written from its left end at its own width. Safari gives the
+  `textLength` of a line to each `<tspan>` inside it, and a line placed by its middle then leaves its
+  place: the roles once did. A picture is therefore looked at in WebKit too (`qlmanage -t` draws an SVG
+  with it on a Mac).
 - **A line fits before it is drawn.** Each module has its `problems`: the build refuses a line, a figure
   or a capsule that would leave its picture, and names the entry of `content/` to shorten.
 - **Every word is said twice.** The `<title>` of a picture and the `alt` of its `<img>` carry all the
