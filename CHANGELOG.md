@@ -6,6 +6,17 @@ The page has no version: GitHub shows the files of `main`, and merging a pull re
 An entry is therefore dated by the day of its merge and names its issue. The sections are the ones of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): Added, Changed, Removed, Fixed.
 
+## 2026-12-12 · The CV shown, not downloaded
+
+[#31](https://github.com/DmytroPalahin/DmytroPalahin/issues/31)
+
+### Changed
+
+- The main button says *View CV* and opens the page of the project of the CV, `cv-latex`, which shows
+  the CV and offers its PDF in English and in French. It linked a PDF: a click started a download,
+  and the Russian and the Ukrainian pages handed the English file.
+- The French page opens the French page of that project.
+
 ## 2026-12-12 · The roles in one colour
 
 [#29](https://github.com/DmytroPalahin/DmytroPalahin/issues/29)
