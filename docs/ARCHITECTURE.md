@@ -85,14 +85,14 @@ fails a hook, a test and a job of CI.
 ### The pictures
 
 GitHub removes the styles of a README: a rounded card, large type, a headline in the grays of a metal
-or a blue button can only be a picture. The page has four kinds of them, in one look.
+or a button can only be a picture. The page has four kinds of them, in one look.
 
 | Picture | Module | What it shows |
 | --- | --- | --- |
 | the top | `tools.hero` | a status, the name, the roles as a headline, a line of facts, a line of skills |
 | at a glance | `tools.glance` | one paragraph of large type: its words that matter in ink, the others in gray |
 | the stack | `tools.stack` | one card: an area per row, its name in ink, its technologies as gray text |
-| a button | `tools.buttons` | the CV as a blue capsule; LinkedIn and the email as a blue word and a chevron |
+| a button | `tools.buttons` | the CV as a box full of ink; LinkedIn and the email as small cards with a hairline |
 
 - **One look, written once.** `tools.draw` holds the two palettes and the shapes every picture is made
   of: a card, a line of text, the grays of a metal over a headline.
@@ -113,11 +113,13 @@ or a blue button can only be a picture. The page has four kinds of them, in one 
   `prefers-color-scheme` and `max-width` conditions, then an `<img>` for the light, wide one. GitHub keeps
   these attributes.
 - **Its own background.** A client that ignores the theme of the reader shows the light picture on a dark
-  page; the text stays readable on the card the picture draws. A link under the top is the one shape
-  without a card: its blue is chosen against the page of GitHub in its theme.
-- **One action, then links.** Three capsules of one weight say nothing of what to press. The CV is the
-  action of the page, the only blue box; LinkedIn and the email are links, as a product page writes
-  them.
+  page; the text stays readable on the card the picture draws. So does a reader whose system and whose
+  GitHub do not share a theme: the page follows one, the pictures the other. A button is no exception:
+  it is a box of ink or a small card, never a word alone on the page.
+- **One action, then quiet buttons.** Three boxes of one weight say nothing of what to press. The CV is
+  the action of the page, the only box full of ink; LinkedIn and the email are quiet, a small card
+  with a hairline. No colour says it: the page has its grays and the green of a status, and a button
+  has rounded corners, not the half circles of a capsule.
 - **The fonts of the system.** GitHub serves the SVG of a repository with a policy that blocks web fonts
   and scripts: a picture loads nothing, and names the same fonts as the page around it.
 - **A text is measured without a browser.** A line is broken where the next word no longer fits, and
