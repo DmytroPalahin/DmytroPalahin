@@ -2,7 +2,6 @@
 <title>Dmytro Palahin. Data Engineer, AI Engineer, Analytics. Open to opportunities, Paris. Computer Science Engineer; Sup Galilée School of Engineering; 3 years at Société Générale Assurances. Python, SQL, AWS S3, Azure, Airflow, dbt, Git, Docker, Kubernetes, MLOps, LLMs, RAG, AI Agents.</title>
 <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif">
 <defs>
-<linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="180" y1="92" x2="180" y2="224"><stop offset="0" stop-color="#0d1014"/><stop offset="0.4" stop-color="#262c33"/><stop offset="1" stop-color="#656d76"/></linearGradient>
 <linearGradient id="beam"><stop offset="0" stop-color="#1f2328" stop-opacity="0"/><stop offset="0.5" stop-color="#1f2328"/><stop offset="1" stop-color="#1f2328" stop-opacity="0"/></linearGradient>
 <radialGradient id="beam-halo"><stop offset="0" stop-color="#1f2328"/><stop offset="1" stop-color="#1f2328" stop-opacity="0"/></radialGradient>
 </defs>
@@ -13,9 +12,9 @@
 <circle cx="96.9" cy="41.9" r="3.4" fill="#1f883d" opacity="1.00"/>
 <g><text x="109.6" y="46" font-size="12" font-weight="500" fill="#1f2328" textLength="123.5">Open to opportunities</text><text x="235.8" y="46" font-size="12" font-weight="500" fill="#59636e" textLength="33.8">· Paris</text></g>
 <text x="113.7" y="76" font-size="19" font-weight="600" fill="#1f2328" textLength="132.6">Dmytro Palahin</text>
-<text x="60.2" y="132" font-size="40" font-weight="600" fill="url(#metal)" textLength="239.6">Data Engineer</text>
-<text x="83.2" y="178" font-size="40" font-weight="600" fill="url(#metal)" textLength="193.6">AI Engineer</text>
-<text x="101.6" y="224" font-size="40" font-weight="600" fill="url(#metal)" textLength="156.8">Analytics</text>
+<text x="60.2" y="132" font-size="40" font-weight="600" fill="#1f2328" textLength="239.6">Data Engineer</text>
+<text x="83.2" y="178" font-size="40" font-weight="600" fill="#1f2328" textLength="193.6">AI Engineer</text>
+<text x="101.6" y="224" font-size="40" font-weight="600" fill="#1f2328" textLength="156.8">Analytics</text>
 <text x="99.4" y="264" font-size="12.5" font-weight="400" fill="#59636e" textLength="161.2">Computer Science Engineer</text>
 <text x="83.1" y="282" font-size="12.5" font-weight="400" fill="#59636e" textLength="193.8">Sup Galilée School of Engineering</text>
 <text x="65.7" y="300" font-size="12.5" font-weight="400" fill="#59636e" textLength="228.7">3 years at Société Générale Assurances</text>
