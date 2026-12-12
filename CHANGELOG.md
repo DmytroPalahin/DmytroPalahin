@@ -6,6 +6,17 @@ The page has no version: GitHub shows the files of `main`, and merging a pull re
 An entry is therefore dated by the day of its merge and names its issue. The sections are the ones of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): Added, Changed, Removed, Fixed.
 
+## 2026-12-12 · The roles without their periods
+
+[#23](https://github.com/DmytroPalahin/DmytroPalahin/issues/23)
+
+### Changed
+
+- The headline of the top writes a role as `profile.toml` does, without a period, and gives it a row of
+  its own at every width: *Data Engineer*, *AI Engineer*, *Analytics*. On a computer the type is 60 px
+  for three rows, and the picture is still twice as wide as it is high.
+- The two images of the social preview are drawn again.
+
 ## 2026-12-12 · The buttons on one row on a phone
 
 [#21](https://github.com/DmytroPalahin/DmytroPalahin/issues/21)
