@@ -6,6 +6,36 @@ The page has no version: GitHub shows the files of `main`, and merging a pull re
 An entry is therefore dated by the day of its merge and names its issue. The sections are the ones of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): Added, Changed, Removed, Fixed.
 
+## 2026-12-12 · A shorter page, after its review
+
+[#11](https://github.com/DmytroPalahin/DmytroPalahin/issues/11)
+
+### Added
+
+- **Stack**: an eighth area, computer science and mathematics, and what my CV, the apprenticeship report
+  and the courses of the school name: 122 technologies in place of 70.
+- **Experience**: the seven missions of my CV in place of four, and a line that links the apprenticeship
+  report.
+
+### Changed
+
+- The name at the top is smaller: the roles under it are what a reader keeps.
+- The last line of the top says *Computer Science Engineer* in every language, and names Sup Galilée as a
+  school of engineering.
+- **At a glance** says who I am: the tiles are the studies, the languages, the projects and the awards,
+  and the table has three rows of a few words. The apprenticeship is told once, under *Experience*.
+
+### Removed
+
+- The badges of the checks, under each project and at the bottom of the page: the page loads nothing
+  from another site.
+- **How I work**, and the Telegram button.
+
+### Fixed
+
+- In Safari the roles of the top left their place and lost the dots between them: a line of two colours
+  is now one `<text>` per colour, not a `<text>` of several `<tspan>` with one `textLength`.
+
 ## 2026-12-11 · The page in the look of my banner
 
 [#9](https://github.com/DmytroPalahin/DmytroPalahin/issues/9)
