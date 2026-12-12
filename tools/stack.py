@@ -1,8 +1,8 @@
-"""The picture of the stack: one card, an area per row, a capsule per technology.
+"""The picture of the stack: one card, an area per row, its technologies as text.
 
 The page of a product gives its specifications this way: the name of an area on
-the left, what it holds on the right, a hairline between two areas. The narrow
-picture writes the name of an area above its capsules.
+the left, what it holds on the right as plain words, a hairline between two
+areas. The narrow picture writes the name of an area above its technologies.
 """
 
 from __future__ import annotations
@@ -10,14 +10,18 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from tools.draw import BASELINE, PALETTES, Glow, Pill, card, document, pill_row, text
-from tools.typeset import Type, rows_of, width_of, wrapped
+from tools.draw import PALETTES, card, document, text
+from tools.typeset import Type, joined, width_of, wrapped
 
 if TYPE_CHECKING:
     from tools.content import Area, Profile
     from tools.draw import Palette
 
 KIND = "stack"
+# after each technology of an area but the last
+COMMA = ","
+# how far above the foot of its line a baseline is, as a part of the size of the type
+DESCENT = 0.3
 
 
 @dataclass(frozen=True)
@@ -30,92 +34,93 @@ class Shape:
     pad: int
     label: Type
     label_leading: int
-    # the width of the column of the names; 0 writes a name above its capsules
+    # the width of the column of the names; 0 writes a name above its technologies
     column: int
-    # under a name written above its capsules
+    # under a name written above its technologies
     label_gap: int
-    pill: Pill
+    items: Type
+    leading: int
     # between two areas, with the hairline in the middle
     area_gap: int
-    glows: tuple[Glow, ...]
 
     @property
     def room(self) -> int:
-        """The width the capsules of an area have."""
+        """The width the technologies of an area have."""
         return self.width - 2 * self.pad - self.column
 
     @property
     def label_room(self) -> int:
         """The width the name of an area has."""
-        return self.column - self.pad if self.column else self.room
+        return self.column - self.pad // 2 if self.column else self.room
 
 
 SHAPES: dict[str, Shape] = {
     "wide": Shape(
         width=880,
         radius=28,
-        pad=36,
-        label=Type(size=14.5, weight=600),
-        label_leading=19,
-        column=196,
+        pad=56,
+        label=Type(size=17, weight=600, tracking=-0.01),
+        # a name and the first technologies of its area stand on one baseline
+        label_leading=24,
+        column=264,
         label_gap=0,
-        pill=Pill(kind=Type(size=14, weight=500), height=30, pad=13, gap=8, row_gap=8),
-        area_gap=28,
-        glows=(
-            Glow(left=30, below=30, radius=330, colour=0, strength=0.8),
-            Glow(left=250, below=110, radius=300, colour=1, strength=0.6),
-        ),
+        items=Type(size=15, weight=400),
+        leading=24,
+        area_gap=44,
     ),
     "narrow": Shape(
         width=360,
         radius=22,
-        pad=20,
-        label=Type(size=13, weight=600),
-        label_leading=17,
+        pad=22,
+        label=Type(size=15, weight=600, tracking=-0.01),
+        label_leading=20,
         column=0,
-        label_gap=10,
-        pill=Pill(
-            kind=Type(size=12.5, weight=500), height=26, pad=10, gap=6, row_gap=6
-        ),
-        area_gap=24,
-        glows=(
-            Glow(left=10, below=20, radius=230, colour=0, strength=0.8),
-            Glow(left=150, below=80, radius=210, colour=1, strength=0.6),
-        ),
+        label_gap=4,
+        items=Type(size=13.5, weight=400),
+        leading=21,
+        area_gap=36,
     ),
 }
 
 
 @dataclass(frozen=True)
 class Block:
-    """An area as a picture draws it: its name and its capsules, broken in lines."""
+    """An area as a picture draws it: its name and its technologies, in lines."""
 
     label: tuple[str, ...]
-    rows: tuple[tuple[str, ...], ...]
+    lines: tuple[str, ...]
 
     def label_height(self, shape: Shape) -> int:
         return len(self.label) * shape.label_leading
 
-    def pills_top(self, shape: Shape) -> int:
-        """From the top of the area to its first row of capsules."""
+    def items_top(self, shape: Shape) -> int:
+        """From the top of the area to the top of its first line of technologies."""
         return 0 if shape.column else self.label_height(shape) + shape.label_gap
 
     def height(self, shape: Shape) -> int:
-        pills: int = self.pills_top(shape) + shape.pill.height_of(rows=len(self.rows))
-        return max(pills, self.label_height(shape) if shape.column else 0)
+        items: int = self.items_top(shape) + len(self.lines) * shape.leading
+        return max(items, self.label_height(shape) if shape.column else 0)
+
+
+def listed(area: Area) -> list[str]:
+    """The technologies of an area as a sentence lists them: a comma after each
+    one but the last, so that a line broken after a comma is still one list."""
+    return [*(item + COMMA for item in area.items[:-1]), *area.items[-1:]]
 
 
 def block_of(area: Area, entries: dict[str, Any], shape: Shape) -> Block:
-    rows: list[list[int]] = rows_of(
-        widths=[shape.pill.width_of(item) for item in area.items],
-        gap=shape.pill.gap,
-        room=shape.room,
-    )
     return Block(
         label=tuple(
             wrapped(sentence=entries[area.key], kind=shape.label, room=shape.label_room)
         ),
-        rows=tuple(tuple(area.items[position] for position in row) for row in rows),
+        lines=tuple(
+            joined(
+                items=listed(area=area),
+                separator=" ",
+                kind=shape.items,
+                room=shape.room,
+            )
+        ),
     )
 
 
@@ -143,16 +148,17 @@ def label_of(profile: Profile, entries: dict[str, Any]) -> str:
 
 
 def problems(code: str, profile: Profile, entries: dict[str, Any]) -> list[str]:
-    """The capsules and the names too wide for the card; empty when each one fits."""
+    """The technologies and the names too wide for the card; empty when each one
+    fits."""
     found: list[str] = []
     for layout, shape in SHAPES.items():
         for area in profile.stack:
             found.extend(
-                f"profile.toml: [[stack]] {area.key}: the capsule '{item}' needs"
-                f" {shape.pill.width_of(item)} pixels, the {layout} picture has"
-                f" {shape.room}"
+                f"profile.toml: [[stack]] {area.key}: '{item}' needs"
+                f" {width_of(line=item + COMMA, kind=shape.items):.0f} pixels, a line"
+                f" of the {layout} picture has {shape.room}"
                 for item in area.items
-                if shape.pill.width_of(item) > shape.room
+                if width_of(line=item + COMMA, kind=shape.items) > shape.room
             )
             found.extend(
                 f"{code}.toml: [stack] {area.key}: '{word}' needs"
@@ -165,36 +171,38 @@ def problems(code: str, profile: Profile, entries: dict[str, Any]) -> list[str]:
 
 
 def area(block: Block, shape: Shape, palette: Palette, top: int) -> list[str]:
-    """An area: its name, then its rows of capsules."""
-    pill: Pill = shape.pill
-    # the first line of the name stands on the baseline of the first capsules
+    """An area: its name in ink, then its technologies in gray."""
+    name: float = top + shape.label_leading - DESCENT * shape.label.size
+    # beside its name, the first line of an area stands on the baseline of the name
     first: float = (
-        top + pill.height / 2 + BASELINE * shape.label.size
+        name
         if shape.column
-        else top + shape.label_leading - 0.3 * shape.label.size
+        else top + block.items_top(shape) + shape.leading - DESCENT * shape.items.size
     )
-    shapes: list[str] = [
-        text(
-            line=line,
-            x=shape.pad,
-            y=first + number * shape.label_leading,
-            kind=shape.label,
-            fill=palette.ink,
-            anchor="start",
-        )
-        for number, line in enumerate(block.label)
-    ]
-    for number, row in enumerate(block.rows):
-        shapes.extend(
-            pill_row(
-                words=row,
-                pill=pill,
-                palette=palette,
-                x=shape.pad + shape.column,
-                y=top + block.pills_top(shape) + number * (pill.height + pill.row_gap),
+    return [
+        *(
+            text(
+                line=line,
+                x=shape.pad,
+                y=name + number * shape.label_leading,
+                kind=shape.label,
+                fill=palette.ink,
+                anchor="start",
             )
-        )
-    return shapes
+            for number, line in enumerate(block.label)
+        ),
+        *(
+            text(
+                line=line,
+                x=shape.pad + shape.column,
+                y=first + number * shape.leading,
+                kind=shape.items,
+                fill=palette.muted,
+                anchor="start",
+            )
+            for number, line in enumerate(block.lines)
+        ),
+    ]
 
 
 def render(profile: Profile, entries: dict[str, Any], theme: str, layout: str) -> str:
@@ -203,20 +211,16 @@ def render(profile: Profile, entries: dict[str, Any], theme: str, layout: str) -
     shape: Shape = SHAPES[layout]
     blocks: list[Block] = blocks_of(profile=profile, entries=entries, shape=shape)
     height: int = height_of(blocks=blocks, shape=shape)
-    body: list[str] = card(
-        width=shape.width,
-        height=height,
-        radius=shape.radius,
-        palette=palette,
-        glows=shape.glows,
-    )
+    body: list[str] = [
+        card(width=shape.width, height=height, radius=shape.radius, palette=palette)
+    ]
     top: int = shape.pad
     for number, block in enumerate(blocks):
         if number:
             line: float = top - shape.area_gap / 2
             body.append(
                 f'<line x1="{shape.pad}" y1="{line:g}" x2="{shape.width - shape.pad}"'
-                f' y2="{line:g}" stroke="{palette.hairline}" stroke-opacity="0.7"/>'
+                f' y2="{line:g}" stroke="{palette.hairline}"/>'
             )
         body.extend(area(block=block, shape=shape, palette=palette, top=top))
         top += block.height(shape) + shape.area_gap
