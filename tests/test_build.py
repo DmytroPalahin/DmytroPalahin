@@ -174,17 +174,18 @@ def test_a_missing_sentence_stops_the_build(
     assert list(sandbox.iterdir()) == []
 
 
-def test_a_line_too_long_for_its_picture_stops_the_build(
+def test_a_sentence_that_cannot_be_drawn_stops_the_build(
     sandbox: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     texts: dict[str, Texts] = load_all_texts()
-    texts["fr"]["highlights"]["projects"]["figure"] = "10 dépôts publics"
+    texts["fr"]["glance"]["statement"] = "Basé à *Paris. Ouvert aux postes à distance."
     without(texts=texts, monkeypatch=monkeypatch)
     assert main(argv=[]) == 1
-    assert capsys.readouterr().err.startswith(
-        "error: fr.toml: [highlights] projects: '10 dépôts publics' needs "
+    assert capsys.readouterr().err == (
+        "error: fr.toml: [glance] statement: a '*' opens bright words that no '*'"
+        " closes\n"
     )
     assert list(sandbox.iterdir()) == []
 
