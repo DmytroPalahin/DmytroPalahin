@@ -18,18 +18,10 @@ projects = "Projects"
 more = "More repositories"
 experience = "Experience"
 
-[highlights]
-# a tile of the picture of the figures: a figure, then the line under it
-studies = { figure = "5 years", caption = "of mathematics and computer science, up to the engineering degree" }
-languages = { figure = "4", caption = "languages — English C1, French C1, Ukrainian, Russian" }
-projects = { figure = "10", caption = "public projects with tests, documentation and CI" }
-awards = { figure = "3", caption = "awards, among them laureate of the Georges Besse Foundation" }
-
 [glance]
-# the rows of the table under the picture of the figures: a few words each
-focus = { label = "Focus", value = "Data pipelines · AI agents · Analytics" }
-education = { label = "Education", value = "Diplôme d’ingénieur in Computer Science, Master’s level · Sup Galilée · 2026" }
-interests = { label = "Interests", value = "Optimisation · Quantitative research · Systematic trading" }
+# who I am in one paragraph of large type: the words between two asterisks are bright, the
+# others gray
+statement = "Based in *Paris.* Open to *on-site, hybrid or remote* roles. *Engineering degree* in computer science, Sup Galilée, 2026. *French* and *English* at C1, native *Ukrainian,* bilingual *Russian.* Builds *data pipelines,* *AI agents* and the *tooling* around them."
 
 [table]
 # the header of the table of the projects

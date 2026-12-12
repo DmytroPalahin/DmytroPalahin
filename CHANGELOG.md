@@ -6,6 +6,21 @@ The page has no version: GitHub shows the files of `main`, and merging a pull re
 An entry is therefore dated by the day of its merge and names its issue. The sections are the ones of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): Added, Changed, Removed, Fixed.
 
+## 2026-12-12 · At a glance, in one paragraph
+
+[#17](https://github.com/DmytroPalahin/DmytroPalahin/issues/17)
+
+### Changed
+
+- **At a glance** is one paragraph of large type: where I am, the degree, the languages, what I build.
+  Its words that matter are in ink, the others in gray.
+
+### Removed
+
+- The four tiles with a figure each, and the table of three rows under them.
+- `highlights` and `glance` of `content/profile.toml`, and `[highlights]` of each language: a language
+  now gives one `statement` under `[glance]`, its bright words between two asterisks.
+
 ## 2026-12-12 · One button, two links
 
 [#15](https://github.com/DmytroPalahin/DmytroPalahin/issues/15)

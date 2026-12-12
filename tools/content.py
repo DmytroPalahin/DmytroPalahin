@@ -30,15 +30,11 @@ PROFILE: Path = CONTENT / "profile.toml"
 # the entries every language has, whatever profile.toml lists
 FIXED: dict[str, frozenset[str]] = {
     "hero": frozenset({"status", "place", "facts"}),
+    "glance": frozenset({"statement"}),
     "text": frozenset({"intro", "footer"}),
     "headings": frozenset({"glance", "stack", "projects", "more", "experience"}),
     "table": frozenset({"project", "about"}),
     "experience": frozenset({"role", "summary", "publication_label", "publication"}),
-}
-# the tables whose entries are tables themselves, with the fields of each entry
-SHAPED: dict[str, frozenset[str]] = {
-    "highlights": frozenset({"figure", "caption"}),
-    "glance": frozenset({"label", "value"}),
 }
 # the tables whose sentences name a proof with {name}
 LINKED: tuple[str, ...] = ("text", "experience")
@@ -85,8 +81,6 @@ class Profile:
     name: str
     roles: tuple[str, ...]
     skills: tuple[str, ...]
-    highlights: tuple[str, ...]
-    glance: tuple[str, ...]
     links: dict[str, str]
     cv: dict[str, str]
     buttons: tuple[Button, ...]
@@ -120,8 +114,6 @@ class Profile:
     def expected(self) -> dict[str, frozenset[str]]:
         """The entries a language must have, by table."""
         listed: dict[str, Iterable[str]] = {
-            "highlights": self.highlights,
-            "glance": self.glance,
             "groups": (group.key for group in self.groups),
             "projects": (project.repo for project in self.projects),
             "more": self.more,
@@ -142,8 +134,6 @@ def load_profile(path: Path = PROFILE) -> Profile:
         name=data["name"],
         roles=tuple(data["roles"]),
         skills=tuple(data["skills"]),
-        highlights=tuple(data["highlights"]),
-        glance=tuple(data["glance"]),
         links=data["links"],
         cv=data["cv"],
         buttons=tuple(
@@ -239,14 +229,6 @@ def problems(profile: Profile, texts: dict[str, Texts]) -> list[str]:
                 f"{name}: [{table}] has an entry '{key}' profile.toml does not list"
                 for key in sorted(set(entries) - keys)
             )
-        for table, fields in SHAPED.items():
-            for key, entry in tables.get(table, {}).items():
-                given: set[str] = set(entry) if isinstance(entry, dict) else set()
-                if given != fields:
-                    found.append(
-                        f"{name}: [{table}] '{key}' must give"
-                        f" {' and '.join(sorted(fields))}"
-                    )
         for table in LINKED:
             for key, sentence in tables.get(table, {}).items():
                 names: frozenset[str] = fields_of(sentence=sentence)

@@ -28,15 +28,9 @@ De la migration de données à l’outillage des équipes, une même exigence : 
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/glance/fr-dark-narrow.svg">
   <source media="(max-width: 640px)" srcset="assets/glance/fr-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/glance/fr-dark.svg">
-  <img src="assets/glance/fr-light.svg" width="100%" alt="Bac+5: en mathématiques et informatique, jusqu’au diplôme d’ingénieur. 4: langues — français C1, anglais C1, ukrainien, russe. 10: projets publics avec tests, documentation et CI. 3: distinctions, dont lauréat de la Fondation Georges Besse.">
+  <img src="assets/glance/fr-light.svg" width="100%" alt="Basé à Paris. Ouvert aux postes sur site, hybrides ou à distance. Diplôme d’ingénieur en informatique, Sup Galilée, 2026. Français et anglais au niveau C1, ukrainien langue maternelle, russe bilingue. Conçoit des pipelines de données, des agents IA et l’outillage qui les entoure.">
 </picture>
 </p>
-
-<table>
-<tr><th align="left">Domaines</th><td>Pipelines de données · Agents IA · Analytics</td></tr>
-<tr><th align="left">Formation</th><td>Diplôme d’ingénieur en informatique · Sup Galilée · 2026</td></tr>
-<tr><th align="left">Centres d’intérêt</th><td>Optimisation · Recherche quantitative · Trading systématique</td></tr>
-</table>
 
 ## Stack
 

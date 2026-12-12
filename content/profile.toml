@@ -19,12 +19,6 @@ skills = [
     "Docker", "Kubernetes", "MLOps", "LLMs", "RAG", "AI Agents",
 ]
 
-# ---- at a glance ----
-# The tiles of the picture of the figures, then the rows of the table under it. They say who
-# I am; what I did in a company is under "experience".
-highlights = ["studies", "languages", "projects", "awards"]
-glance = ["focus", "education", "interests"]
-
 # ---- more repositories ----
 # Every other public repository, one line each. No private repository is listed. A
 # repository leaves this list for a group of projects once it has its checks and its

@@ -28,15 +28,9 @@
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/glance/ru-dark-narrow.svg">
   <source media="(max-width: 640px)" srcset="assets/glance/ru-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/glance/ru-dark.svg">
-  <img src="assets/glance/ru-light.svg" width="100%" alt="5 лет: математики и computer science, до диплома инженера. 4: языка — английский C1, французский C1, украинский, русский. 10: публичных проектов с тестами, документацией и CI. 3: награды, среди них — лауреат Fondation Georges Besse.">
+  <img src="assets/glance/ru-light.svg" width="100%" alt="Живу в Париже. Открыт к работе в офисе, гибридно или удалённо. Диплом инженера, Computer Science, Sup Galilée, 2026. Французский и английский — C1, украинский и русский — родные. Создаю пайплайны данных, ИИ-агентов и инструменты вокруг них.">
 </picture>
 </p>
-
-<table>
-<tr><th align="left">Фокус</th><td>Пайплайны данных · ИИ-агенты · Аналитика</td></tr>
-<tr><th align="left">Образование</th><td>Диплом инженера, Computer Science (уровень магистра) · Sup Galilée · 2026</td></tr>
-<tr><th align="left">Интересы</th><td>Оптимизация · Количественные исследования · Систематический трейдинг</td></tr>
-</table>
 
 ## Стек
 

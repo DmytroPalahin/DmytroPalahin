@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from tools.content import load_all_texts, load_profile
+from tools.glance import label_of
 from tools.typeset import (
     ADVANCES,
     HEAVIER,
@@ -48,8 +49,7 @@ def test_the_table_knows_every_character_the_pictures_write() -> None:
             ]
         )
         lines.extend(tables["stack"].values())
-        for entry in tables["highlights"].values():
-            lines.extend([entry["figure"], entry["caption"]])
+        lines.append(label_of(entries=tables["glance"]))
     assert {character for line in lines for character in line} <= set(ADVANCES)
 
 

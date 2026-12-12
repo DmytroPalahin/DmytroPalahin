@@ -69,10 +69,10 @@ content/<lang>.toml  ─┴─> tools.content ──> problems? ── yes ─�
 
 1. **Read.** `tools.content` reads `profile.toml` into frozen records (`Profile`, `Button`, `Group`,
    `Project`, `Mission`, `Area`) and each language into tables of sentences.
-2. **Check.** `problems` compares them: every figure, row, repository, mission and area of
+2. **Check.** `problems` compares them: every repository, mission and area of
    `profile.toml` has its entry in each language, and no language has one more; no repository, technology
    or button is listed twice; every `{name}` of a sentence has an address in `[evidence]`, and a
-   translation links the same proofs as English. The modules of the pictures add the lines, the figures
+   translation links the same proofs as English. The modules of the pictures add the lines, the words
    and the capsules too wide for their picture. One problem stops the build.
 3. **Write.** `tools.build.outputs` returns every generated file with its content: four READMEs,
    fifty-four pictures and the two pictures of the social preview. `make build` writes them, and removes a
@@ -90,7 +90,7 @@ only be a picture. The page has four kinds of them, in one look.
 | Picture | Module | What it shows |
 | --- | --- | --- |
 | the top | `tools.hero` | a status, the name, the roles as a headline, a line of facts, a line of skills |
-| the figures | `tools.glance` | a few figures, each on its tile with a line under it |
+| at a glance | `tools.glance` | one paragraph of large type: its words that matter in ink, the others in gray |
 | the stack | `tools.stack` | one card: an area per row, a capsule per technology |
 | a button | `tools.buttons` | the CV as a blue capsule; LinkedIn and the email as a blue word and a chevron |
 
@@ -126,7 +126,7 @@ only be a picture. The page has four kinds of them, in one look.
   `textLength` of a line to each `<tspan>` inside it, and a line placed by its middle then leaves its
   place: the roles once did. A picture is therefore looked at in WebKit too (`qlmanage -t` draws an SVG
   with it on a Mac).
-- **A line fits before it is drawn.** Each module has its `problems`: the build refuses a line, a figure
+- **A line fits before it is drawn.** Each module has its `problems`: the build refuses a line, a word
   or a capsule that would leave its picture, and names the entry of `content/` to shorten.
 - **Every word is said twice.** The `<title>` of a picture and the `alt` of its `<img>` carry all the
   words it draws: a screen reader, and a search, read the page as a reader sees it.
@@ -142,7 +142,7 @@ for one row would make the picture higher, and the image would no longer be the 
 
 A table is one of the few HTML elements GitHub keeps. The projects are one: the name of a project, then
 what it is, with its stack as `<code>` labels under the sentence. Two columns leave the sentence its room
-on a phone. The rows under the figures are another: a name, then a few words.
+on a phone.
 
 ### The preview
 
@@ -168,7 +168,7 @@ there, a file of sentences in `content/`, and a build.
 | Gate | What it stops |
 | --- | --- |
 | `tools.content.problems` | a missing or an extra sentence; a repository, a technology or a button listed twice; a proof without address |
-| `problems` of `tools.hero`, `tools.glance`, `tools.stack` | a line, a figure or a capsule too wide for its picture |
+| `problems` of `tools.hero`, `tools.glance`, `tools.stack` | a line, a word or a capsule too wide for its picture; a bright word left open |
 | `tools.social.shape_problems` | a top that is no longer twice as wide as it is high |
 | `make build-check` | a generated file that is not the one `content/` builds |
 | Ruff, ty | style, likely bugs, types; the rules are in `pyproject.toml` |
@@ -203,9 +203,13 @@ There is no delivery step: merging into `main` is the publication. The ruleset o
   only thing in another look, and the page of the project says it one click away.
 - **A name, not a logo.** A capsule holds the name of a technology. A logo would be a file to download
   and a trademark to follow, and forty of them would have forty colours.
-- **Who I am, then what I did.** The tiles and the rows at a glance are about me: the studies, the
-  languages, the projects, the awards. The apprenticeship is told once, under *Experience*, with the
-  missions of my CV.
+- **Who I am, then what I did.** The paragraph at a glance is about me: where I am, the degree, the
+  languages, what I build. The apprenticeship is told once, under *Experience*, with the missions of my
+  CV.
+- **A paragraph, not figures.** The block first had four tiles with a figure each, then a table of three
+  rows. A figure made large has to deserve it, and *4 languages* or *10 projects* did not; the table
+  repeated the top. One paragraph is read in two seconds by its bright words, and in ten in full. A
+  sentence marks them between two asterisks, so a translation chooses its own.
 - **A claim links its proof.** The experience links the report that describes each mission, the
   publication its repository. A stack lists what my CV, that report, the courses of the school and the
   public repositories name.

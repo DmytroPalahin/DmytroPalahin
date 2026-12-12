@@ -119,7 +119,7 @@ def test_a_picture_says_in_words_what_it_shows(
     for code, page in pages.items():
         labels: list[str] = [
             hero.label_of(profile=profile, entries=texts[code]["hero"]),
-            glance.label_of(profile=profile, entries=texts[code]["highlights"]),
+            glance.label_of(entries=texts[code]["glance"]),
             stack.label_of(profile=profile, entries=texts[code]["stack"]),
         ]
         for label in labels:
@@ -156,24 +156,24 @@ def test_the_cv_is_the_one_of_the_language(
         assert profile.cv["fr"] not in pages[code]
 
 
-def test_the_table_at_a_glance_has_a_row_for_each_entry(
-    pages: dict[str, str], profile: Profile, texts: dict[str, Texts]
+def test_the_block_at_a_glance_is_one_picture(
+    pages: dict[str, str], texts: dict[str, Texts]
 ) -> None:
     for code, page in pages.items():
-        rows: list[str] = [
-            f'<tr><th align="left">{texts[code]["glance"][key]["label"]}</th>'
-            f"<td>{texts[code]['glance'][key]['value']}</td></tr>"
-            for key in profile.glance
-        ]
-        table: str = "\n".join(["<table>", *rows, "</table>"])
-        assert f"</p>\n\n{table}\n\n## " in page
+        start: int = page.index(f"## {texts[code]['headings']['glance']}\n")
+        end: int = page.index(f"## {texts[code]['headings']['stack']}\n")
+        block: str = page[start:end]
+        # no tile and no table: the paragraph is the picture, and its `alt`
+        assert block.count("<picture>") == 1
+        assert "<table>" not in block
+        assert f"assets/{glance.KIND}/" in block
 
 
 def test_the_projects_are_one_table_with_a_row_for_each_group(
     pages: dict[str, str], profile: Profile, texts: dict[str, Texts]
 ) -> None:
     for code, page in pages.items():
-        assert page.count("<table>") == 2
+        assert page.count("<table>") == 1
         assert (
             f'<table>\n<tr><th align="left">{texts[code]["table"]["project"]}</th>'
             f'<th align="left">{texts[code]["table"]["about"]}</th></tr>\n'

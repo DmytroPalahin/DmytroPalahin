@@ -28,15 +28,9 @@ From data migration to tooling for data teams, the same standard: rigorous valid
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/glance/en-dark-narrow.svg">
   <source media="(max-width: 640px)" srcset="assets/glance/en-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/glance/en-dark.svg">
-  <img src="assets/glance/en-light.svg" width="100%" alt="5 years: of mathematics and computer science, up to the engineering degree. 4: languages — English C1, French C1, Ukrainian, Russian. 10: public projects with tests, documentation and CI. 3: awards, among them laureate of the Georges Besse Foundation.">
+  <img src="assets/glance/en-light.svg" width="100%" alt="Based in Paris. Open to on-site, hybrid or remote roles. Engineering degree in computer science, Sup Galilée, 2026. French and English at C1, native Ukrainian, bilingual Russian. Builds data pipelines, AI agents and the tooling around them.">
 </picture>
 </p>
-
-<table>
-<tr><th align="left">Focus</th><td>Data pipelines · AI agents · Analytics</td></tr>
-<tr><th align="left">Education</th><td>Diplôme d’ingénieur in Computer Science, Master’s level · Sup Galilée · 2026</td></tr>
-<tr><th align="left">Interests</th><td>Optimisation · Quantitative research · Systematic trading</td></tr>
-</table>
 
 ## Stack
 

@@ -1,53 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 150" width="880" height="150" role="img">
-<title>5 років: математики та computer science, до диплома інженера. 4: мови — англійська C1, французька C1, українська, російська. 10: публічних проєктів із тестами, документацією та CI. 3: нагороди, серед них — лауреат Fondation Georges Besse.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 284" width="880" height="284" role="img">
+<title>Живу в Парижі. Відкритий до роботи в офісі, гібридно чи віддалено. Диплом інженера, Computer Science, Sup Galilée, 2026. Французька й англійська — C1, українська та російська — рідні. Створюю пайплайни даних, ШІ-агентів та інструменти довкола них.</title>
 <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif">
-<defs>
-<radialGradient id="tile-0-glow-0"><stop offset="0" stop-color="#b9d0ff"/><stop offset="1" stop-color="#b9d0ff" stop-opacity="0"/></radialGradient>
-<clipPath id="tile-0"><rect x="0" y="0" width="208" height="150" rx="22"/></clipPath>
-</defs>
-<rect x="0" y="0" width="208" height="150" rx="22" fill="#f5f5f7"/>
-<g clip-path="url(#tile-0)">
-<circle cx="208" cy="170" r="150" fill="url(#tile-0-glow-0)" opacity="0.39"/>
-</g>
-<text x="22" y="58" font-size="34" font-weight="600" fill="#1d1d1f" textLength="109.2">5 років</text>
-<text x="22" y="86" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="160.3">математики та computer</text>
-<text x="22" y="105" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="132.1">science, до диплома</text>
-<text x="22" y="124" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="61.7">інженера</text>
-<defs>
-<radialGradient id="tile-1-glow-0"><stop offset="0" stop-color="#b9d0ff"/><stop offset="1" stop-color="#b9d0ff" stop-opacity="0"/></radialGradient>
-<clipPath id="tile-1"><rect x="224" y="0" width="208" height="150" rx="22"/></clipPath>
-</defs>
-<rect x="224" y="0" width="208" height="150" rx="22" fill="#f5f5f7"/>
-<g clip-path="url(#tile-1)">
-<circle cx="432" cy="170" r="150" fill="url(#tile-1-glow-0)" opacity="0.39"/>
-</g>
-<text x="246" y="58" font-size="34" font-weight="600" fill="#1d1d1f" textLength="21.5">4</text>
-<text x="246" y="86" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="145">мови — англійська C1,</text>
-<text x="246" y="105" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="101.5">французька C1,</text>
-<text x="246" y="124" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="142">українська, російська</text>
-<defs>
-<radialGradient id="tile-2-glow-0"><stop offset="0" stop-color="#b9d0ff"/><stop offset="1" stop-color="#b9d0ff" stop-opacity="0"/></radialGradient>
-<clipPath id="tile-2"><rect x="448" y="0" width="208" height="150" rx="22"/></clipPath>
-</defs>
-<rect x="448" y="0" width="208" height="150" rx="22" fill="#f5f5f7"/>
-<g clip-path="url(#tile-2)">
-<circle cx="656" cy="170" r="150" fill="url(#tile-2-glow-0)" opacity="0.39"/>
-</g>
-<text x="470" y="58" font-size="34" font-weight="600" fill="#1d1d1f" textLength="37.4">10</text>
-<text x="470" y="86" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="138.2">публічних проєктів із</text>
-<text x="470" y="105" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="162.3">тестами, документацією</text>
-<text x="470" y="124" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="30.7">та CI</text>
-<defs>
-<radialGradient id="tile-3-glow-0"><stop offset="0" stop-color="#b9d0ff"/><stop offset="1" stop-color="#b9d0ff" stop-opacity="0"/></radialGradient>
-<clipPath id="tile-3"><rect x="672" y="0" width="208" height="150" rx="22"/></clipPath>
-</defs>
-<rect x="672" y="0" width="208" height="150" rx="22" fill="#f5f5f7"/>
-<g clip-path="url(#tile-3)">
-<circle cx="880" cy="170" r="150" fill="url(#tile-3-glow-0)" opacity="0.39"/>
-</g>
-<text x="694" y="58" font-size="34" font-weight="600" fill="#1d1d1f" textLength="21">3</text>
-<text x="694" y="86" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="149.8">нагороди, серед них —</text>
-<text x="694" y="105" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="118.8">лауреат Fondation</text>
-<text x="694" y="124" font-size="13.5" font-weight="400" fill="#6e6e73" textLength="93.9">Georges Besse</text>
+<rect x="0" y="0" width="880" height="284" rx="28" fill="#f5f5f7"/>
+<g><text x="97.3" y="78" font-size="27" font-weight="600" fill="#6e6e73" textLength="92">Живу в</text><text x="194.8" y="78" font-size="27" font-weight="600" fill="#1d1d1f" textLength="101.2">Парижі.</text><text x="301.5" y="78" font-size="27" font-weight="600" fill="#6e6e73" textLength="267.3">Відкритий до роботи</text><text x="574.4" y="78" font-size="27" font-weight="600" fill="#1d1d1f" textLength="208.4">в офісі, гібридно</text></g>
+<g><text x="114.2" y="115" font-size="27" font-weight="600" fill="#1d1d1f" textLength="415.2">чи віддалено. Диплом інженера,</text><text x="534.9" y="115" font-size="27" font-weight="600" fill="#6e6e73" textLength="230.9">Computer Science,</text></g>
+<g><text x="128.7" y="152" font-size="27" font-weight="600" fill="#6e6e73" textLength="221.7">Sup Galilée, 2026.</text><text x="355.9" y="152" font-size="27" font-weight="600" fill="#1d1d1f" textLength="157.1">Французька</text><text x="518.5" y="152" font-size="27" font-weight="600" fill="#6e6e73" textLength="15.8">й</text><text x="539.8" y="152" font-size="27" font-weight="600" fill="#1d1d1f" textLength="138">англійська</text><text x="683.3" y="152" font-size="27" font-weight="600" fill="#6e6e73" textLength="68">— C1,</text></g>
+<g><text x="100.8" y="189" font-size="27" font-weight="600" fill="#1d1d1f" textLength="139">українська</text><text x="245.3" y="189" font-size="27" font-weight="600" fill="#6e6e73" textLength="27.9">та</text><text x="278.7" y="189" font-size="27" font-weight="600" fill="#1d1d1f" textLength="126">російська</text><text x="410.2" y="189" font-size="27" font-weight="600" fill="#6e6e73" textLength="223.8">— рідні. Створюю</text><text x="639.5" y="189" font-size="27" font-weight="600" fill="#1d1d1f" textLength="139.7">пайплайни</text></g>
+<g><text x="142.9" y="226" font-size="27" font-weight="600" fill="#1d1d1f" textLength="225.3">даних, ШІ-агентів</text><text x="373.7" y="226" font-size="27" font-weight="600" fill="#6e6e73" textLength="27.9">та</text><text x="407.1" y="226" font-size="27" font-weight="600" fill="#1d1d1f" textLength="159.8">інструменти</text><text x="572.5" y="226" font-size="27" font-weight="600" fill="#6e6e73" textLength="164.6">довкола них.</text></g>
 </g>
 </svg>

@@ -71,28 +71,27 @@ def test_a_missing_table_is_reported_entry_by_entry(
     ]
 
 
-def test_a_language_says_each_figure_and_each_row(profile: Profile) -> None:
+def test_a_language_says_its_statement_and_each_area(profile: Profile) -> None:
     expected: dict[str, frozenset[str]] = profile.expected()
-    assert expected["highlights"] == frozenset(profile.highlights)
-    assert expected["glance"] == frozenset(profile.glance)
+    assert expected["glance"] == frozenset({"statement"})
     assert expected["stack"] == frozenset(area.key for area in profile.stack)
 
 
-def test_a_figure_without_its_line_is_reported(
+def test_a_language_without_its_statement_is_reported(
     profile: Profile, texts: dict[str, Texts]
 ) -> None:
-    del texts["ru"]["highlights"]["studies"]["caption"]
+    del texts["ru"]["glance"]["statement"]
     assert problems(profile=profile, texts=texts) == [
-        "ru.toml: [highlights] 'studies' must give caption and figure"
+        "ru.toml: [glance] has no entry 'statement'"
     ]
 
 
-def test_a_row_written_as_a_sentence_is_reported(
+def test_a_table_of_the_former_page_is_reported(
     profile: Profile, texts: dict[str, Texts]
 ) -> None:
-    texts["ua"]["glance"]["focus"] = "Пайплайни та міграції даних"
+    texts["ua"]["highlights"] = {"studies": "5 років"}
     assert problems(profile=profile, texts=texts) == [
-        "ua.toml: [glance] 'focus' must give label and value"
+        "ua.toml: unknown table [highlights]"
     ]
 
 
