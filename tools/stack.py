@@ -3,6 +3,9 @@
 The page of a product gives its specifications this way: the name of an area on
 the left, what it holds on the right as plain words, a hairline between two
 areas. The narrow picture writes the name of an area above its technologies.
+
+A name and its technologies have one ink: the technologies are what the block is
+read for, and no gray makes them faint. A name is bold, what it holds is not.
 """
 
 from __future__ import annotations
@@ -64,7 +67,7 @@ SHAPES: dict[str, Shape] = {
         label_leading=24,
         column=264,
         label_gap=0,
-        items=Type(size=15, weight=400),
+        items=Type(size=16, weight=400),
         leading=24,
         area_gap=44,
     ),
@@ -76,8 +79,8 @@ SHAPES: dict[str, Shape] = {
         label_leading=20,
         column=0,
         label_gap=4,
-        items=Type(size=13.5, weight=400),
-        leading=21,
+        items=Type(size=14.5, weight=400),
+        leading=22,
         area_gap=36,
     ),
 }
@@ -171,7 +174,7 @@ def problems(code: str, profile: Profile, entries: dict[str, Any]) -> list[str]:
 
 
 def area(block: Block, shape: Shape, palette: Palette, top: int) -> list[str]:
-    """An area: its name in ink, then its technologies in gray."""
+    """An area: its name in bold, then its technologies in the same ink."""
     name: float = top + shape.label_leading - DESCENT * shape.label.size
     # beside its name, the first line of an area stands on the baseline of the name
     first: float = (
@@ -197,7 +200,7 @@ def area(block: Block, shape: Shape, palette: Palette, top: int) -> list[str]:
                 x=shape.pad + shape.column,
                 y=first + number * shape.leading,
                 kind=shape.items,
-                fill=palette.muted,
+                fill=palette.ink,
                 anchor="start",
             )
             for number, line in enumerate(block.lines)

@@ -1,53 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 1160" width="360" height="1160" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 1258" width="360" height="1258" role="img">
 <title>Langages: Python, SQL, TypeScript, JavaScript, Java, C, C++, Bash, SAS, Julia, Haskell, MATLAB, PHP, HTML, CSS, XSLT, LaTeX, Pine Script. Data engineering: Apache Spark, PySpark, Apache Airflow, Kedro, dbt, Kafka, Polars, DuckDB, pandas, NumPy, Parquet, boto3, fsspec, ETL / ELT, Data Modelling, Data Warehousing, Data Migration, Data Quality. IA et machine learning: LLMs, RAG, AI Agents, Generative AI, LangChain, LangGraph, MCP, GitHub Copilot, Prompt Engineering, NLP, Whisper, Deep Learning, TensorFlow, Keras, PyTorch, scikit-learn, LightGBM, XGBoost, MLflow, Feature Engineering, Model Evaluation, Data Mining. Cloud et bases de données: AWS S3, Azure, Azure OpenAI, BigQuery, PostgreSQL, MySQL, Oracle, MongoDB, Cassandra, Redis, Elasticsearch. Plateforme et déploiement: Docker, Docker Compose, Kubernetes, FastAPI, Flask, REST APIs, Linux, Git, GitHub Actions, GitLab, Jenkins, CI/CD, JupyterHub, code-server, VS Code API, Jira. Qualité et outillage: uv, Ruff, ty, BasedPyright, pytest, pre-commit, zizmor, Make, CMake, Maven, Conda, Automated Testing. Analytics: Apache Superset, Tableau, Plotly, Matplotlib, seaborn, Jupyter, Excel, Monitoring, Reporting. Informatique et mathématiques: Algorithms, Graph Algorithms, Dynamic Programming, Metaheuristics, Combinatorial Optimisation, MILP, CPLEX, Parallel &amp; Distributed Algorithms, Probability &amp; Statistics, Linear Algebra, Scientific Computing, Software Engineering, UML, Design Patterns, Cloud Computing, UNIX Systems.</title>
 <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif">
-<rect x="0" y="0" width="360" height="1160" rx="22" fill="#f6f8fa"/>
+<rect x="0" y="0" width="360" height="1258" rx="22" fill="#f6f8fa"/>
 <text x="22" y="37.5" font-size="15" font-weight="600" fill="#1f2328" textLength="68.9">Langages</text>
-<text x="22" y="63" font-size="13.5" font-weight="400" fill="#59636e" textLength="312.9">Python, SQL, TypeScript, JavaScript, Java, C, C++,</text>
-<text x="22" y="84" font-size="13.5" font-weight="400" fill="#59636e" textLength="294.6">Bash, SAS, Julia, Haskell, MATLAB, PHP, HTML,</text>
-<text x="22" y="105" font-size="13.5" font-weight="400" fill="#59636e" textLength="187.4">CSS, XSLT, LaTeX, Pine Script</text>
-<line x1="22" y1="127" x2="338" y2="127" stroke="#d1d9e0"/>
-<text x="22" y="160.5" font-size="15" font-weight="600" fill="#1f2328" textLength="118.9">Data engineering</text>
-<text x="22" y="185.9" font-size="13.5" font-weight="400" fill="#59636e" textLength="292.6">Apache Spark, PySpark, Apache Airflow, Kedro,</text>
-<text x="22" y="206.9" font-size="13.5" font-weight="400" fill="#59636e" textLength="271.9">dbt, Kafka, Polars, DuckDB, pandas, NumPy,</text>
-<text x="22" y="227.9" font-size="13.5" font-weight="400" fill="#59636e" textLength="307.1">Parquet, boto3, fsspec, ETL / ELT, Data Modelling,</text>
-<text x="22" y="248.9" font-size="13.5" font-weight="400" fill="#59636e" textLength="295.1">Data Warehousing, Data Migration, Data Quality</text>
-<line x1="22" y1="271" x2="338" y2="271" stroke="#d1d9e0"/>
-<text x="22" y="304.5" font-size="15" font-weight="600" fill="#1f2328" textLength="153.6">IA et machine learning</text>
-<text x="22" y="329.9" font-size="13.5" font-weight="400" fill="#59636e" textLength="302.1">LLMs, RAG, AI Agents, Generative AI, LangChain,</text>
-<text x="22" y="350.9" font-size="13.5" font-weight="400" fill="#59636e" textLength="207.6">LangGraph, MCP, GitHub Copilot,</text>
-<text x="22" y="371.9" font-size="13.5" font-weight="400" fill="#59636e" textLength="312.8">Prompt Engineering, NLP, Whisper, Deep Learning,</text>
-<text x="22" y="392.9" font-size="13.5" font-weight="400" fill="#59636e" textLength="251.6">TensorFlow, Keras, PyTorch, scikit-learn,</text>
-<text x="22" y="413.9" font-size="13.5" font-weight="400" fill="#59636e" textLength="310.5">LightGBM, XGBoost, MLflow, Feature Engineering,</text>
-<text x="22" y="434.9" font-size="13.5" font-weight="400" fill="#59636e" textLength="186.9">Model Evaluation, Data Mining</text>
-<line x1="22" y1="457" x2="338" y2="457" stroke="#d1d9e0"/>
-<text x="22" y="490.5" font-size="15" font-weight="600" fill="#1f2328" textLength="188.4">Cloud et bases de données</text>
-<text x="22" y="516" font-size="13.5" font-weight="400" fill="#59636e" textLength="254.7">AWS S3, Azure, Azure OpenAI, BigQuery,</text>
-<text x="22" y="537" font-size="13.5" font-weight="400" fill="#59636e" textLength="246.8">PostgreSQL, MySQL, Oracle, MongoDB,</text>
-<text x="22" y="558" font-size="13.5" font-weight="400" fill="#59636e" textLength="196.8">Cassandra, Redis, Elasticsearch</text>
-<line x1="22" y1="580" x2="338" y2="580" stroke="#d1d9e0"/>
-<text x="22" y="613.5" font-size="15" font-weight="600" fill="#1f2328" textLength="183.6">Plateforme et déploiement</text>
-<text x="22" y="639" font-size="13.5" font-weight="400" fill="#59636e" textLength="294">Docker, Docker Compose, Kubernetes, FastAPI,</text>
-<text x="22" y="660" font-size="13.5" font-weight="400" fill="#59636e" textLength="271.5">Flask, REST APIs, Linux, Git, GitHub Actions,</text>
-<text x="22" y="681" font-size="13.5" font-weight="400" fill="#59636e" textLength="304.3">GitLab, Jenkins, CI/CD, JupyterHub, code-server,</text>
-<text x="22" y="702" font-size="13.5" font-weight="400" fill="#59636e" textLength="107.8">VS Code API, Jira</text>
-<line x1="22" y1="724" x2="338" y2="724" stroke="#d1d9e0"/>
-<text x="22" y="757.5" font-size="15" font-weight="600" fill="#1f2328" textLength="129.1">Qualité et outillage</text>
-<text x="22" y="783" font-size="13.5" font-weight="400" fill="#59636e" textLength="282.6">uv, Ruff, ty, BasedPyright, pytest, pre-commit,</text>
-<text x="22" y="804" font-size="13.5" font-weight="400" fill="#59636e" textLength="231.5">zizmor, Make, CMake, Maven, Conda,</text>
-<text x="22" y="825" font-size="13.5" font-weight="400" fill="#59636e" textLength="118.9">Automated Testing</text>
-<line x1="22" y1="847" x2="338" y2="847" stroke="#d1d9e0"/>
-<text x="22" y="880.5" font-size="15" font-weight="600" fill="#1f2328" textLength="64.3">Analytics</text>
-<text x="22" y="906" font-size="13.5" font-weight="400" fill="#59636e" textLength="275.5">Apache Superset, Tableau, Plotly, Matplotlib,</text>
-<text x="22" y="927" font-size="13.5" font-weight="400" fill="#59636e" textLength="283.8">seaborn, Jupyter, Excel, Monitoring, Reporting</text>
-<line x1="22" y1="949" x2="338" y2="949" stroke="#d1d9e0"/>
-<text x="22" y="982.5" font-size="15" font-weight="600" fill="#1f2328" textLength="218.1">Informatique et mathématiques</text>
-<text x="22" y="1008" font-size="13.5" font-weight="400" fill="#59636e" textLength="186.3">Algorithms, Graph Algorithms,</text>
-<text x="22" y="1029" font-size="13.5" font-weight="400" fill="#59636e" textLength="243.3">Dynamic Programming, Metaheuristics,</text>
-<text x="22" y="1050" font-size="13.5" font-weight="400" fill="#59636e" textLength="260.3">Combinatorial Optimisation, MILP, CPLEX,</text>
-<text x="22" y="1071" font-size="13.5" font-weight="400" fill="#59636e" textLength="203.4">Parallel &amp; Distributed Algorithms,</text>
-<text x="22" y="1092" font-size="13.5" font-weight="400" fill="#59636e" textLength="238.6">Probability &amp; Statistics, Linear Algebra,</text>
-<text x="22" y="1113" font-size="13.5" font-weight="400" fill="#59636e" textLength="308.3">Scientific Computing, Software Engineering, UML,</text>
-<text x="22" y="1134" font-size="13.5" font-weight="400" fill="#59636e" textLength="310">Design Patterns, Cloud Computing, UNIX Systems</text>
+<text x="22" y="63.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="297.9">Python, SQL, TypeScript, JavaScript, Java, C,</text>
+<text x="22" y="85.7" font-size="14.5" font-weight="400" fill="#1f2328" textLength="303.3">C++, Bash, SAS, Julia, Haskell, MATLAB, PHP,</text>
+<text x="22" y="107.7" font-size="14.5" font-weight="400" fill="#1f2328" textLength="247.8">HTML, CSS, XSLT, LaTeX, Pine Script</text>
+<line x1="22" y1="130" x2="338" y2="130" stroke="#d1d9e0"/>
+<text x="22" y="163.5" font-size="15" font-weight="600" fill="#1f2328" textLength="118.9">Data engineering</text>
+<text x="22" y="189.7" font-size="14.5" font-weight="400" fill="#1f2328" textLength="312.5">Apache Spark, PySpark, Apache Airflow, Kedro,</text>
+<text x="22" y="211.7" font-size="14.5" font-weight="400" fill="#1f2328" textLength="290.4">dbt, Kafka, Polars, DuckDB, pandas, NumPy,</text>
+<text x="22" y="233.7" font-size="14.5" font-weight="400" fill="#1f2328" textLength="221.7">Parquet, boto3, fsspec, ETL / ELT,</text>
+<text x="22" y="255.7" font-size="14.5" font-weight="400" fill="#1f2328" textLength="232.8">Data Modelling, Data Warehousing,</text>
+<text x="22" y="277.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="185.5">Data Migration, Data Quality</text>
+<line x1="22" y1="300" x2="338" y2="300" stroke="#d1d9e0"/>
+<text x="22" y="333.5" font-size="15" font-weight="600" fill="#1f2328" textLength="153.6">IA et machine learning</text>
+<text x="22" y="359.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="244">LLMs, RAG, AI Agents, Generative AI,</text>
+<text x="22" y="381.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="300.3">LangChain, LangGraph, MCP, GitHub Copilot,</text>
+<text x="22" y="403.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="231">Prompt Engineering, NLP, Whisper,</text>
+<text x="22" y="425.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="291.1">Deep Learning, TensorFlow, Keras, PyTorch,</text>
+<text x="22" y="447.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="273">scikit-learn, LightGBM, XGBoost, MLflow,</text>
+<text x="22" y="469.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="256.2">Feature Engineering, Model Evaluation,</text>
+<text x="22" y="491.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="79.5">Data Mining</text>
+<line x1="22" y1="514" x2="338" y2="514" stroke="#d1d9e0"/>
+<text x="22" y="547.5" font-size="15" font-weight="600" fill="#1f2328" textLength="188.4">Cloud et bases de données</text>
+<text x="22" y="573.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="272">AWS S3, Azure, Azure OpenAI, BigQuery,</text>
+<text x="22" y="595.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="263.6">PostgreSQL, MySQL, Oracle, MongoDB,</text>
+<text x="22" y="617.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="210.2">Cassandra, Redis, Elasticsearch</text>
+<line x1="22" y1="640" x2="338" y2="640" stroke="#d1d9e0"/>
+<text x="22" y="673.5" font-size="15" font-weight="600" fill="#1f2328" textLength="183.6">Plateforme et déploiement</text>
+<text x="22" y="699.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="314">Docker, Docker Compose, Kubernetes, FastAPI,</text>
+<text x="22" y="721.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="289.9">Flask, REST APIs, Linux, Git, GitHub Actions,</text>
+<text x="22" y="743.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="237.3">GitLab, Jenkins, CI/CD, JupyterHub,</text>
+<text x="22" y="765.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="202.8">code-server, VS Code API, Jira</text>
+<line x1="22" y1="788" x2="338" y2="788" stroke="#d1d9e0"/>
+<text x="22" y="821.5" font-size="15" font-weight="600" fill="#1f2328" textLength="129.1">Qualité et outillage</text>
+<text x="22" y="847.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="301.8">uv, Ruff, ty, BasedPyright, pytest, pre-commit,</text>
+<text x="22" y="869.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="247.2">zizmor, Make, CMake, Maven, Conda,</text>
+<text x="22" y="891.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="127">Automated Testing</text>
+<line x1="22" y1="914" x2="338" y2="914" stroke="#d1d9e0"/>
+<text x="22" y="947.5" font-size="15" font-weight="600" fill="#1f2328" textLength="64.3">Analytics</text>
+<text x="22" y="973.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="294.3">Apache Superset, Tableau, Plotly, Matplotlib,</text>
+<text x="22" y="995.6" font-size="14.5" font-weight="400" fill="#1f2328" textLength="303.1">seaborn, Jupyter, Excel, Monitoring, Reporting</text>
+<line x1="22" y1="1018" x2="338" y2="1018" stroke="#d1d9e0"/>
+<text x="22" y="1051.5" font-size="15" font-weight="600" fill="#1f2328" textLength="218.1">Informatique et mathématiques</text>
+<text x="22" y="1077.7" font-size="14.5" font-weight="400" fill="#1f2328" textLength="199">Algorithms, Graph Algorithms,</text>
+<text x="22" y="1099.7" font-size="14.5" font-weight="400" fill="#1f2328" textLength="259.9">Dynamic Programming, Metaheuristics,</text>
+<text x="22" y="1121.7" font-size="14.5" font-weight="400" fill="#1f2328" textLength="278">Combinatorial Optimisation, MILP, CPLEX,</text>
+<text x="22" y="1143.7" font-size="14.5" font-weight="400" fill="#1f2328" textLength="217.2">Parallel &amp; Distributed Algorithms,</text>
+<text x="22" y="1165.7" font-size="14.5" font-weight="400" fill="#1f2328" textLength="254.8">Probability &amp; Statistics, Linear Algebra,</text>
+<text x="22" y="1187.7" font-size="14.5" font-weight="400" fill="#1f2328" textLength="290.8">Scientific Computing, Software Engineering,</text>
+<text x="22" y="1209.7" font-size="14.5" font-weight="400" fill="#1f2328" textLength="270.5">UML, Design Patterns, Cloud Computing,</text>
+<text x="22" y="1231.7" font-size="14.5" font-weight="400" fill="#1f2328" textLength="96">UNIX Systems</text>
 </g>
 </svg>

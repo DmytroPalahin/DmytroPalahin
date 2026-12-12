@@ -91,7 +91,7 @@ can only be a picture. The page has four kinds of them, in one look.
 | --- | --- | --- |
 | the top | `tools.hero` | a status, the name, the roles as a headline, a line of facts, a line of skills |
 | at a glance | `tools.glance` | one paragraph of large type: its words that matter in ink, the others in gray |
-| the stack | `tools.stack` | one card: an area per row, its name in ink, its technologies as gray text |
+| the stack | `tools.stack` | one card: an area per row, its name in bold, its technologies as text in the same ink |
 | a button | `tools.buttons` | the CV as a box full of ink; LinkedIn and the email as small cards with a hairline |
 
 - **One look, written once.** `tools.draw` holds the two palettes and the shapes every picture is made
@@ -214,8 +214,11 @@ There is no delivery step: merging into `main` is the publication. The ruleset o
   and a trademark to follow, and forty of them would have forty colours.
 - **Specifications, not capsules.** The stack first had a capsule per technology. A hundred and twenty
   boxes are read as a texture, not as words. A product page gives its specifications as text: the name
-  of an area in ink, what it holds in gray, a hairline between two areas. The capsules and the lights of
-  a corner left `tools.draw` with their last picture.
+  of an area in bold, what it holds beside it, a hairline between two areas. The capsules and the
+  lights of a corner left `tools.draw` with their last picture.
+- **A stack in ink.** The technologies were first gray, a size under the names: what the block is
+  read for was its faintest text. They have the ink of the names and 16 px; the weight alone tells a
+  name from what it holds.
 - **Who I am, then what I did.** The paragraph at a glance is about me: where I am, the degree, the
   languages, what I build. The apprenticeship is told once, under *Experience*, with the missions of my
   CV.

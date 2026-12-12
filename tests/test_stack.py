@@ -111,7 +111,7 @@ def test_every_line_stays_inside_the_card(
 
 
 @pytest.mark.parametrize("theme", THEMES)
-def test_a_name_is_in_ink_and_its_technologies_in_gray(
+def test_a_name_is_bold_and_its_technologies_have_its_ink(
     theme: str, profile: Profile, english: dict[str, Any]
 ) -> None:
     shape: Shape = SHAPES["wide"]
@@ -122,9 +122,12 @@ def test_a_name_is_in_ink_and_its_technologies_in_gray(
         # the names have the column on the left, the technologies the room on the right
         beside: bool = float(node.attrib["x"]) == shape.pad + shape.column
         assert float(node.attrib["x"]) in (shape.pad, shape.pad + shape.column)
-        assert node.attrib["fill"] == (
-            PALETTES[theme].muted if beside else PALETTES[theme].ink
-        )
+        # one ink: in gray, the technologies were the faintest text of the block
+        assert node.attrib["fill"] == PALETTES[theme].ink
+        # the weight tells a name from what it holds
+        weight: int = (shape.items if beside else shape.label).weight
+        assert node.attrib["font-weight"] == str(weight)
+    assert shape.label.weight > shape.items.weight
 
 
 def test_a_name_and_its_first_technologies_stand_on_one_line(
