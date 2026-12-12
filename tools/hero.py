@@ -1,7 +1,7 @@
 """The picture at the top of a README: who I am, as a product page says it.
 
-A status, the name in small type, then the roles as the headline: large, a
-sentence each, in the grays of a metal. Under them a line of facts and a line of
+A status, the name in small type, then the roles as the headline: large, one
+to a row, in the grays of a metal. Under them a line of facts and a line of
 skills, and a thin light at the foot of the card. Each language has four
 pictures: a light and a dark theme, each in a wide layout and in a narrow one for
 a phone. The README chooses between them with <picture>; see `tools.readme`.
@@ -26,8 +26,6 @@ if TYPE_CHECKING:
 
 KIND = "hero"
 SEPARATOR = " · "
-# a role of the headline is a sentence
-STOP = "."
 # the dot of the status and its halo, as parts of the size of the type; the room
 # the dot takes before the words
 DOT = 0.28
@@ -74,27 +72,28 @@ class Shape:
 # A README is about 850 pixels wide on a computer and 360 on a phone: at these widths
 # a picture is shown at its own size, and its type keeps the sizes written here.
 SHAPES: dict[str, Shape] = {
+    # three roles and 440 pixels: the wide picture is the social preview
     "wide": Shape(
         width=880,
         radius=28,
         margin=56,
-        top=74,
+        top=60,
         status=Type(size=13, weight=500),
         # the name is a label: the roles under it are what a reader keeps
         name=Type(size=24, weight=600, tracking=-0.012),
-        name_drop=42,
-        headline=Type(size=66, weight=600, tracking=-0.028),
-        headline_drop=84,
-        headline_leading=74,
+        name_drop=38,
+        headline=Type(size=60, weight=600, tracking=-0.028),
+        headline_drop=70,
+        headline_leading=64,
         facts=Type(size=15, weight=400),
-        facts_drop=56,
+        facts_drop=48,
         facts_leading=22,
         skills=Type(size=14, weight=400),
-        skills_drop=28,
+        skills_drop=26,
         skills_leading=20,
-        bottom=82,
+        bottom=70,
         beam=380,
-        beam_rise=32,
+        beam_rise=30,
         beam_halo=44,
     ),
     "narrow": Shape(
@@ -136,11 +135,6 @@ class Plan:
     height: int
 
 
-def sentences_of(profile: Profile) -> list[str]:
-    """The roles as the headline writes them: a sentence each."""
-    return [role + STOP for role in profile.roles]
-
-
 def spread(items: Sequence[str], separator: str, kind: Type, room: float) -> list[str]:
     """Items on as few lines as the room allows, the lines of about one width."""
     rows: list[list[int]] = balanced(
@@ -160,12 +154,6 @@ def status_width(entries: dict[str, Any], shape: Shape) -> float:
 def plan_of(profile: Profile, entries: dict[str, Any], layout: str) -> Plan:
     shape: Shape = SHAPES[layout]
     room: int = shape.width - 2 * shape.margin
-    headline: list[str] = spread(
-        items=sentences_of(profile=profile),
-        separator=" ",
-        kind=shape.headline,
-        room=room,
-    )
     facts: list[str] = joined(
         items=entries["facts"], separator=SEPARATOR, kind=shape.facts, room=room
     )
@@ -174,12 +162,12 @@ def plan_of(profile: Profile, entries: dict[str, Any], layout: str) -> Plan:
     )
     name_y: int = shape.top + shape.name_drop
     headline_y: int = name_y + shape.headline_drop
-    facts_y: int = (
-        headline_y + (len(headline) - 1) * shape.headline_leading + shape.facts_drop
-    )
+    # a role has a row of its own
+    rows: int = len(profile.roles)
+    facts_y: int = headline_y + (rows - 1) * shape.headline_leading + shape.facts_drop
     skills_y: int = facts_y + (len(facts) - 1) * shape.facts_leading + shape.skills_drop
     return Plan(
-        headline=tuple(headline),
+        headline=profile.roles,
         facts=tuple(facts),
         skills=tuple(skills),
         name_y=name_y,
@@ -216,8 +204,8 @@ def problems(code: str, profile: Profile, entries: dict[str, Any]) -> list[str]:
         lines: list[tuple[str, str, float]] = [
             ("the name", profile.name, width_of(line=profile.name, kind=shape.name)),
             *(
-                ("the role", sentence, width_of(line=sentence, kind=shape.headline))
-                for sentence in sentences_of(profile=profile)
+                ("the role", role, width_of(line=role, kind=shape.headline))
+                for role in profile.roles
             ),
             (
                 f"{code}.toml: [hero] status and place",
