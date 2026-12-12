@@ -5,6 +5,7 @@ SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
 UV     ?= uv
+# the Python of the environment; the Release workflow gives the one of its runner
 PYTHON := $(UV) run python
 # commits: the revisions to read, by default the commits the branch adds to main
 RANGE  ?= origin/main..HEAD
@@ -12,6 +13,8 @@ RANGE  ?= origin/main..HEAD
 COVERAGE_ARGS ?=
 # social: one theme (dark or light), or both when empty
 THEME  ?=
+# notes: the version, as its tag writes it
+VERSION ?=
 # the repository on GitHub: github-settings, rulesets and rulesets-check talk to it
 REPO   ?= DmytroPalahin/DmytroPalahin
 
@@ -19,8 +22,8 @@ REPO   ?= DmytroPalahin/DmytroPalahin
 TOPICS := github-profile github-profile-readme profile-readme data-engineering ai-engineering mlops \
 	analytics python svg github-actions
 
-.PHONY: help setup build build-check preview lint commits test coverage check social links update clean \
-	github-settings rulesets rulesets-check
+.PHONY: help setup build build-check preview lint commits test coverage check social links notes update \
+	clean github-settings rulesets rulesets-check
 
 help: ## Show this help
 	@printf "\033[1mDmytroPalahin\033[0m: make <target>\n\n"
@@ -59,6 +62,10 @@ social: ## Build the social preview into social-preview/, e.g. make social THEME
 
 links: ## Check the links of every Markdown file (needs lychee)
 	lychee --config .lychee.toml --no-progress './**/*.md'
+
+notes: ## Print the notes of a release from CHANGELOG.md, e.g. make notes VERSION=v1.0.0
+	@test -n "$(VERSION)" || { echo "usage: make notes VERSION=vX.Y.Z" >&2; exit 2; }
+	@$(PYTHON) -m tools.changelog "$(VERSION)"
 
 update: ## Update the rev of the pre-commit hooks and the versions of uv.lock, as Dependabot does
 	$(UV) run pre-commit autoupdate
