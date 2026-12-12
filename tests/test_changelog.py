@@ -7,7 +7,15 @@ import sys
 import pytest
 
 from tools import changelog
-from tools.changelog import CHANGELOG, Section, main, notes, problems, sections
+from tools.changelog import (
+    CHANGELOG,
+    Section,
+    main,
+    notes,
+    problems,
+    sections,
+    unwrapped,
+)
 
 GOOD = """\
 # Changelog
@@ -67,6 +75,58 @@ def test_the_notes_of_a_version_are_its_section() -> None:
         "### Changed\n\n- The buttons are alike.\n\n### Fixed\n\n- A link.\n"
     )
     assert notes(text=GOOD, version="v1.0.0") == "### Added\n\n- The page.\n"
+
+
+def test_a_wrapped_sentence_is_one_line_of_the_notes() -> None:
+    """GitHub breaks a line of a release wherever its notes have a line break."""
+    wrapped: str = GOOD.replace(
+        "- The page.",
+        "The page, rebuilt:\nsee the issues.\n\n- The page,\n  in four languages,\n  and two themes.\n- Its pictures.",
+    )
+    assert notes(text=wrapped, version="v1.0.0") == (
+        "### Added\n\n"
+        "The page, rebuilt: see the issues.\n\n"
+        "- The page, in four languages, and two themes.\n"
+        "- Its pictures.\n"
+    )
+
+
+def test_what_is_not_a_sentence_keeps_its_lines() -> None:
+    body: str = (
+        "### Added\n"
+        "- A table:\n"
+        "\n"
+        "| File | Theme |\n"
+        "| --- | --- |\n"
+        "| a.png | dark |\n"
+        "then a command,\n"
+        "to run:\n"
+        "```bash\n"
+        "make notes \\\n"
+        "  VERSION=v1.0.0\n"
+        "```\n"
+        "and a list:\n"
+        "  - one\n"
+        "    and a half\n"
+        "1. two"
+    )
+    assert unwrapped(body=body) == (
+        "### Added\n"
+        "- A table:\n"
+        "\n"
+        "| File | Theme |\n"
+        "| --- | --- |\n"
+        "| a.png | dark |\n"
+        "then a command, to run:\n"
+        "```bash\n"
+        "make notes \\\n"
+        "  VERSION=v1.0.0\n"
+        "```\n"
+        "and a list:\n"
+        "  - one and a half\n"
+        "1. two"
+    )
+    assert unwrapped(body="") == ""
 
 
 @pytest.mark.parametrize(
