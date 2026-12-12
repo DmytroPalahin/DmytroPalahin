@@ -6,6 +6,18 @@ The page has no version: GitHub shows the files of `main`, and merging a pull re
 An entry is therefore dated by the day of its merge and names its issue. The sections are the ones of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): Added, Changed, Removed, Fixed.
 
+## 2026-12-12 · Colours of its own
+
+[#25](https://github.com/DmytroPalahin/DmytroPalahin/issues/25)
+
+### Changed
+
+- The cards, their text and their hairlines take the grays of the pages of GitHub in each theme, and
+  the dot of the status its green, in place of the colours of another site, copied value for value.
+- The headline is lit from above: *Data Engineer* is its brightest role, *Analytics* its grayest. The
+  silver that crossed it from the side is gone.
+- Every picture and the two images of the social preview are drawn again.
+
 ## 2026-12-12 · The roles without their periods
 
 [#23](https://github.com/DmytroPalahin/DmytroPalahin/issues/23)

@@ -179,8 +179,11 @@ def test_the_headline_has_the_grays_of_a_metal(
     assert [stop.attrib["stop-color"] for stop in gradient] == [
         colour for _, colour in PALETTES[theme].metal
     ]
-    # one gradient for the rows: from above the first one to the baseline of the last
+    # one gradient for the rows: from above the first one to the baseline of the last,
+    # straight down the middle of the card
     shape = SHAPES[layout]
+    assert float(gradient.attrib["x1"]) == shape.width / 2
+    assert float(gradient.attrib["x2"]) == shape.width / 2
     assert float(gradient.attrib["y1"]) == plan.headline_y - shape.headline.size
     assert float(gradient.attrib["y2"]) == (
         plan.headline_y + (len(plan.headline) - 1) * shape.headline_leading
@@ -239,8 +242,9 @@ def test_the_social_preview_is_the_wide_picture_without_its_corners(
     assert root.attrib["viewBox"] == parsed(svg=rounded).attrib["viewBox"]
     assert (root.attrib["width"], root.attrib["height"]) == ("1280", "640")
     assert written(svg=square) == written(svg=rounded)
-    assert f'rx="{SHAPES["wide"].radius}" fill="#000000"' in rounded
-    assert 'rx="0" fill="#000000"' in square
+    canvas: str = PALETTES["dark"].canvas
+    assert f'rx="{SHAPES["wide"].radius}" fill="{canvas}"' in rounded
+    assert f'rx="0" fill="{canvas}"' in square
 
 
 def test_a_name_too_long_for_its_pictures_is_reported(

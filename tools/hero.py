@@ -1,8 +1,8 @@
 """The picture at the top of a README: who I am, as a product page says it.
 
 A status, the name in small type, then the roles as the headline: large, one
-to a row, in the grays of a metal. Under them a line of facts and a line of
-skills, and a thin light at the foot of the card. Each language has four
+to a row, lit from above, so that the first one is the brightest. Under them a
+line of facts and a line of skills, and a thin light at the foot of the card. Each language has four
 pictures: a light and a dark theme, each in a wide layout and in a narrow one for
 a phone. The README chooses between them with <picture>; see `tools.readme`.
 
@@ -236,6 +236,7 @@ def problems(code: str, profile: Profile, entries: dict[str, Any]) -> list[str]:
 
 def gradients(shape: Shape, plan: Plan, palette: Palette) -> list[str]:
     """What the headline and the light are filled with."""
+    middle: float = shape.width / 2
     top: float = plan.headline_y - shape.headline.size
     bottom: float = plan.headline_y + (len(plan.headline) - 1) * shape.headline_leading
     fading: str = (
@@ -249,13 +250,9 @@ def gradients(shape: Shape, plan: Plan, palette: Palette) -> list[str]:
     )
     return [
         "<defs>",
-        # the light crosses the headline from its top left to its bottom right
-        metal(
-            key=METAL,
-            palette=palette,
-            start=(shape.margin, top),
-            end=(shape.width - shape.margin, bottom),
-        ),
+        # the light falls straight down the headline: from above its first row to
+        # the baseline of its last, the roles in the order profile.toml gives them
+        metal(key=METAL, palette=palette, start=(middle, top), end=(middle, bottom)),
         f'<linearGradient id="{BEAM}">{fading}</linearGradient>',
         f'<radialGradient id="{BEAM_HALO}">{glowing}</radialGradient>',
         "</defs>",

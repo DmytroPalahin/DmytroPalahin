@@ -11,9 +11,9 @@ manual: the commands, the rules of the repository, the settings of GitHub.
   language adds its sentences. No language can fall behind unnoticed.
 - **A page that reads well everywhere.** GitHub in a light or a dark theme, a computer or a phone, the
   website or the mobile applications.
-- **A look of its own.** The page is drawn like a product page: a black or a light gray card, large
-  type, a headline in the grays of a metal, almost no frame. My LinkedIn banner and my CV have another
-  look, and keep it.
+- **A look of its own.** A card darker or grayer than its page, large type, a headline lit from above,
+  almost no frame. The manner recalls a product page, without its colours or its phrases: the grays are
+  the ones of GitHub. My LinkedIn banner and my CV have another look, and keep it.
 - **Little to break.** Every shape of the page is a picture of the repository: no statistics card, no
   badge, no image hosted elsewhere, no font to load. The page asks nothing of another site.
 - **The same standard as a product repository.** Typed and tested tooling, pinned dependencies, a
@@ -94,11 +94,16 @@ or a blue button can only be a picture. The page has four kinds of them, in one 
 | the stack | `tools.stack` | one card: an area per row, its name in ink, its technologies as gray text |
 | a button | `tools.buttons` | the CV as a blue capsule; LinkedIn and the email as a blue word and a chevron |
 
-- **One look, written once.** `tools.draw` holds the two palettes, the grays of Apple, and the shapes
-  every picture is made of: a card, a line of text, the grays of a metal across a headline.
+- **One look, written once.** `tools.draw` holds the two palettes and the shapes every picture is made
+  of: a card, a line of text, the grays of a metal over a headline.
+- **The grays of the page around.** A card is the inset of a page of GitHub in its theme, its text has
+  the grays of the text of that page, and the dot of the status its green: a picture belongs to the
+  page it is shown on, in place of bringing the colours of another site.
 - **A headline, not a frame.** The top has no capsule and no border: the name is small, the roles are
-  the largest type of the page, one to a row, and one gradient crosses their rows so that the light
-  falls on them as on one piece. A thin light at the foot of the card is all the decoration.
+  the largest type of the page, one to a row, and one gradient goes down their rows: the light falls
+  from above, so the first role is the brightest and the last one the grayest. The order of
+  `profile.toml` is what a reader sees first. A thin light at the foot of the card is all the
+  decoration.
 - **Four pictures per language.** A light and a dark theme, each in a wide layout (880 px) and a narrow
   one (360 px). At these widths a picture is shown at its own size, so its type keeps the sizes of
   `SHAPES`: a picture scaled down from a computer to a phone would have a name of 15 px. A button says the
