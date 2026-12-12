@@ -29,7 +29,7 @@ if TYPE_CHECKING:
 # that draws it, and the table of the language it reads
 PICTURES = (
     (hero, "hero"),
-    (glance, "highlights"),
+    (glance, "glance"),
     (stack, "stack"),
 )
 

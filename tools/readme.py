@@ -1,11 +1,11 @@
 """The Markdown of a README, written from the content of the profile.
 
 The page opens as a poster does: who I am in a picture, the buttons, one sentence.
-Then the figures, the stack, the projects in a table and the experience. GitHub
-keeps only a few HTML elements of a README, and no style: every shape of the page
-is a picture of `assets/`, chosen with <picture> for the theme and the width of
-the reader; the tables and the small labels are the ones of GitHub. The page
-loads nothing from another site.
+Then a paragraph at a glance, the stack, the projects in a table and the
+experience. GitHub keeps only a few HTML elements of a README, and no style:
+every shape of the page is a picture of `assets/`, chosen with <picture> for the
+theme and the width of the reader; the table and the small labels are the ones of
+GitHub. The page loads nothing from another site.
 """
 
 from __future__ import annotations
@@ -114,21 +114,15 @@ def top(language: Language, profile: Profile, texts: Texts) -> list[str]:
     ]
 
 
-def at_a_glance(language: Language, profile: Profile, texts: Texts) -> list[str]:
-    """The figures as a picture, then a table of two columns: a name, what it holds."""
-    rows: list[str] = [
-        f'<tr><th align="left">{texts["glance"][key]["label"]}</th>'
-        f"<td>{texts['glance'][key]['value']}</td></tr>"
-        for key in profile.glance
-    ]
+def at_a_glance(language: Language, texts: Texts) -> list[str]:
+    """Who I am in one paragraph, as a picture: its words are its `alt`."""
     return [
         f"## {texts['headings']['glance']}",
         picture(
             kind=glance.KIND,
             language=language,
-            alt=glance.label_of(profile=profile, entries=texts["highlights"]),
+            alt=glance.label_of(entries=texts["glance"]),
         ),
-        "\n".join(["<table>", *rows, "</table>"]),
     ]
 
 
@@ -216,7 +210,7 @@ def render(language: Language, profile: Profile, texts: Texts) -> str:
     """The README of a language, from its sentences."""
     blocks: list[str] = [
         *top(language=language, profile=profile, texts=texts),
-        *at_a_glance(language=language, profile=profile, texts=texts),
+        *at_a_glance(language=language, texts=texts),
         *technologies(language=language, profile=profile, texts=texts),
         *projects(profile=profile, texts=texts),
         *experience(profile=profile, texts=texts),
