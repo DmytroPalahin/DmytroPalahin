@@ -1,45 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 972" width="880" height="972" role="img">
 <title>Мови: Python, SQL, TypeScript, JavaScript, Java, C, C++, Bash, SAS, Julia, Haskell, MATLAB, PHP, HTML, CSS, XSLT, LaTeX, Pine Script. Data engineering: Apache Spark, PySpark, Apache Airflow, Kedro, dbt, Kafka, Polars, DuckDB, pandas, NumPy, Parquet, boto3, fsspec, ETL / ELT, Data Modelling, Data Warehousing, Data Migration, Data Quality. ШІ та машинне навчання: LLMs, RAG, AI Agents, Generative AI, LangChain, LangGraph, MCP, GitHub Copilot, Prompt Engineering, NLP, Whisper, Deep Learning, TensorFlow, Keras, PyTorch, scikit-learn, LightGBM, XGBoost, MLflow, Feature Engineering, Model Evaluation, Data Mining. Хмара й бази даних: AWS S3, Azure, Azure OpenAI, BigQuery, PostgreSQL, MySQL, Oracle, MongoDB, Cassandra, Redis, Elasticsearch. Платформа й доставка: Docker, Docker Compose, Kubernetes, FastAPI, Flask, REST APIs, Linux, Git, GitHub Actions, GitLab, Jenkins, CI/CD, JupyterHub, code-server, VS Code API, Jira. Якість та інструменти: uv, Ruff, ty, BasedPyright, pytest, pre-commit, zizmor, Make, CMake, Maven, Conda, Automated Testing. Аналітика: Apache Superset, Tableau, Plotly, Matplotlib, seaborn, Jupyter, Excel, Monitoring, Reporting. Computer science і математика: Algorithms, Graph Algorithms, Dynamic Programming, Metaheuristics, Combinatorial Optimisation, MILP, CPLEX, Parallel &amp; Distributed Algorithms, Probability &amp; Statistics, Linear Algebra, Scientific Computing, Software Engineering, UML, Design Patterns, Cloud Computing, UNIX Systems.</title>
 <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif">
-<rect x="0" y="0" width="880" height="972" rx="28" fill="#000000"/>
-<text x="56" y="74.9" font-size="17" font-weight="600" fill="#f5f5f7" textLength="45.2">Мови</text>
-<text x="320" y="74.9" font-size="15" font-weight="400" fill="#98989d" textLength="461.2">Python, SQL, TypeScript, JavaScript, Java, C, C++, Bash, SAS, Julia,</text>
-<text x="320" y="98.9" font-size="15" font-weight="400" fill="#98989d" textLength="418.1">Haskell, MATLAB, PHP, HTML, CSS, XSLT, LaTeX, Pine Script</text>
-<line x1="56" y1="126" x2="824" y2="126" stroke="#3a3a3c"/>
-<text x="56" y="166.9" font-size="17" font-weight="600" fill="#f5f5f7" textLength="133.5">Data engineering</text>
-<text x="320" y="166.9" font-size="15" font-weight="400" fill="#98989d" textLength="447.7">Apache Spark, PySpark, Apache Airflow, Kedro, dbt, Kafka, Polars,</text>
-<text x="320" y="190.9" font-size="15" font-weight="400" fill="#98989d" textLength="406.4">DuckDB, pandas, NumPy, Parquet, boto3, fsspec, ETL / ELT,</text>
-<text x="320" y="214.9" font-size="15" font-weight="400" fill="#98989d" textLength="434.8">Data Modelling, Data Warehousing, Data Migration, Data Quality</text>
-<line x1="56" y1="242" x2="824" y2="242" stroke="#3a3a3c"/>
-<text x="56" y="282.9" font-size="17" font-weight="600" fill="#f5f5f7" textLength="205.1">ШІ та машинне навчання</text>
-<text x="320" y="282.9" font-size="15" font-weight="400" fill="#98989d" textLength="456.9">LLMs, RAG, AI Agents, Generative AI, LangChain, LangGraph, MCP,</text>
-<text x="320" y="306.9" font-size="15" font-weight="400" fill="#98989d" textLength="452.7">GitHub Copilot, Prompt Engineering, NLP, Whisper, Deep Learning,</text>
-<text x="320" y="330.9" font-size="15" font-weight="400" fill="#98989d" textLength="479">TensorFlow, Keras, PyTorch, scikit-learn, LightGBM, XGBoost, MLflow,</text>
-<text x="320" y="354.9" font-size="15" font-weight="400" fill="#98989d" textLength="349.6">Feature Engineering, Model Evaluation, Data Mining</text>
-<line x1="56" y1="382" x2="824" y2="382" stroke="#3a3a3c"/>
-<text x="56" y="422.9" font-size="17" font-weight="600" fill="#f5f5f7" textLength="164.6">Хмара й бази даних</text>
-<text x="320" y="422.9" font-size="15" font-weight="400" fill="#98989d" textLength="480.2">AWS S3, Azure, Azure OpenAI, BigQuery, PostgreSQL, MySQL, Oracle,</text>
-<text x="320" y="446.9" font-size="15" font-weight="400" fill="#98989d" textLength="292.5">MongoDB, Cassandra, Redis, Elasticsearch</text>
-<line x1="56" y1="474" x2="824" y2="474" stroke="#3a3a3c"/>
-<text x="56" y="514.9" font-size="17" font-weight="600" fill="#f5f5f7" textLength="191.9">Платформа й доставка</text>
-<text x="320" y="514.9" font-size="15" font-weight="400" fill="#98989d" textLength="489">Docker, Docker Compose, Kubernetes, FastAPI, Flask, REST APIs, Linux,</text>
-<text x="320" y="538.9" font-size="15" font-weight="400" fill="#98989d" textLength="472.7">Git, GitHub Actions, GitLab, Jenkins, CI/CD, JupyterHub, code-server,</text>
-<text x="320" y="562.9" font-size="15" font-weight="400" fill="#98989d" textLength="118.8">VS Code API, Jira</text>
-<line x1="56" y1="590" x2="824" y2="590" stroke="#3a3a3c"/>
-<text x="56" y="630.9" font-size="17" font-weight="600" fill="#f5f5f7" textLength="180.8">Якість та інструменти</text>
-<text x="320" y="630.9" font-size="15" font-weight="400" fill="#98989d" textLength="464.2">uv, Ruff, ty, BasedPyright, pytest, pre-commit, zizmor, Make, CMake,</text>
-<text x="320" y="654.9" font-size="15" font-weight="400" fill="#98989d" textLength="236.6">Maven, Conda, Automated Testing</text>
-<line x1="56" y1="682" x2="824" y2="682" stroke="#3a3a3c"/>
-<text x="56" y="722.9" font-size="17" font-weight="600" fill="#f5f5f7" textLength="83.9">Аналітика</text>
-<text x="320" y="722.9" font-size="15" font-weight="400" fill="#98989d" textLength="468.7">Apache Superset, Tableau, Plotly, Matplotlib, seaborn, Jupyter, Excel,</text>
-<text x="320" y="746.9" font-size="15" font-weight="400" fill="#98989d" textLength="147.8">Monitoring, Reporting</text>
-<line x1="56" y1="774" x2="824" y2="774" stroke="#3a3a3c"/>
-<text x="56" y="814.9" font-size="17" font-weight="600" fill="#f5f5f7" textLength="151.1">Computer science і</text>
-<text x="56" y="838.9" font-size="17" font-weight="600" fill="#f5f5f7" textLength="101">математика</text>
-<text x="320" y="814.9" font-size="15" font-weight="400" fill="#98989d" textLength="476.7">Algorithms, Graph Algorithms, Dynamic Programming, Metaheuristics,</text>
-<text x="320" y="838.9" font-size="15" font-weight="400" fill="#98989d" textLength="286.8">Combinatorial Optimisation, MILP, CPLEX,</text>
-<text x="320" y="862.9" font-size="15" font-weight="400" fill="#98989d" textLength="490.3">Parallel &amp; Distributed Algorithms, Probability &amp; Statistics, Linear Algebra,</text>
-<text x="320" y="886.9" font-size="15" font-weight="400" fill="#98989d" textLength="455.2">Scientific Computing, Software Engineering, UML, Design Patterns,</text>
-<text x="320" y="910.9" font-size="15" font-weight="400" fill="#98989d" textLength="226.2">Cloud Computing, UNIX Systems</text>
+<rect x="0" y="0" width="880" height="972" rx="28" fill="#010409"/>
+<text x="56" y="74.9" font-size="17" font-weight="600" fill="#f0f6fc" textLength="45.2">Мови</text>
+<text x="320" y="74.9" font-size="15" font-weight="400" fill="#9198a1" textLength="461.2">Python, SQL, TypeScript, JavaScript, Java, C, C++, Bash, SAS, Julia,</text>
+<text x="320" y="98.9" font-size="15" font-weight="400" fill="#9198a1" textLength="418.1">Haskell, MATLAB, PHP, HTML, CSS, XSLT, LaTeX, Pine Script</text>
+<line x1="56" y1="126" x2="824" y2="126" stroke="#3d444d"/>
+<text x="56" y="166.9" font-size="17" font-weight="600" fill="#f0f6fc" textLength="133.5">Data engineering</text>
+<text x="320" y="166.9" font-size="15" font-weight="400" fill="#9198a1" textLength="447.7">Apache Spark, PySpark, Apache Airflow, Kedro, dbt, Kafka, Polars,</text>
+<text x="320" y="190.9" font-size="15" font-weight="400" fill="#9198a1" textLength="406.4">DuckDB, pandas, NumPy, Parquet, boto3, fsspec, ETL / ELT,</text>
+<text x="320" y="214.9" font-size="15" font-weight="400" fill="#9198a1" textLength="434.8">Data Modelling, Data Warehousing, Data Migration, Data Quality</text>
+<line x1="56" y1="242" x2="824" y2="242" stroke="#3d444d"/>
+<text x="56" y="282.9" font-size="17" font-weight="600" fill="#f0f6fc" textLength="205.1">ШІ та машинне навчання</text>
+<text x="320" y="282.9" font-size="15" font-weight="400" fill="#9198a1" textLength="456.9">LLMs, RAG, AI Agents, Generative AI, LangChain, LangGraph, MCP,</text>
+<text x="320" y="306.9" font-size="15" font-weight="400" fill="#9198a1" textLength="452.7">GitHub Copilot, Prompt Engineering, NLP, Whisper, Deep Learning,</text>
+<text x="320" y="330.9" font-size="15" font-weight="400" fill="#9198a1" textLength="479">TensorFlow, Keras, PyTorch, scikit-learn, LightGBM, XGBoost, MLflow,</text>
+<text x="320" y="354.9" font-size="15" font-weight="400" fill="#9198a1" textLength="349.6">Feature Engineering, Model Evaluation, Data Mining</text>
+<line x1="56" y1="382" x2="824" y2="382" stroke="#3d444d"/>
+<text x="56" y="422.9" font-size="17" font-weight="600" fill="#f0f6fc" textLength="164.6">Хмара й бази даних</text>
+<text x="320" y="422.9" font-size="15" font-weight="400" fill="#9198a1" textLength="480.2">AWS S3, Azure, Azure OpenAI, BigQuery, PostgreSQL, MySQL, Oracle,</text>
+<text x="320" y="446.9" font-size="15" font-weight="400" fill="#9198a1" textLength="292.5">MongoDB, Cassandra, Redis, Elasticsearch</text>
+<line x1="56" y1="474" x2="824" y2="474" stroke="#3d444d"/>
+<text x="56" y="514.9" font-size="17" font-weight="600" fill="#f0f6fc" textLength="191.9">Платформа й доставка</text>
+<text x="320" y="514.9" font-size="15" font-weight="400" fill="#9198a1" textLength="489">Docker, Docker Compose, Kubernetes, FastAPI, Flask, REST APIs, Linux,</text>
+<text x="320" y="538.9" font-size="15" font-weight="400" fill="#9198a1" textLength="472.7">Git, GitHub Actions, GitLab, Jenkins, CI/CD, JupyterHub, code-server,</text>
+<text x="320" y="562.9" font-size="15" font-weight="400" fill="#9198a1" textLength="118.8">VS Code API, Jira</text>
+<line x1="56" y1="590" x2="824" y2="590" stroke="#3d444d"/>
+<text x="56" y="630.9" font-size="17" font-weight="600" fill="#f0f6fc" textLength="180.8">Якість та інструменти</text>
+<text x="320" y="630.9" font-size="15" font-weight="400" fill="#9198a1" textLength="464.2">uv, Ruff, ty, BasedPyright, pytest, pre-commit, zizmor, Make, CMake,</text>
+<text x="320" y="654.9" font-size="15" font-weight="400" fill="#9198a1" textLength="236.6">Maven, Conda, Automated Testing</text>
+<line x1="56" y1="682" x2="824" y2="682" stroke="#3d444d"/>
+<text x="56" y="722.9" font-size="17" font-weight="600" fill="#f0f6fc" textLength="83.9">Аналітика</text>
+<text x="320" y="722.9" font-size="15" font-weight="400" fill="#9198a1" textLength="468.7">Apache Superset, Tableau, Plotly, Matplotlib, seaborn, Jupyter, Excel,</text>
+<text x="320" y="746.9" font-size="15" font-weight="400" fill="#9198a1" textLength="147.8">Monitoring, Reporting</text>
+<line x1="56" y1="774" x2="824" y2="774" stroke="#3d444d"/>
+<text x="56" y="814.9" font-size="17" font-weight="600" fill="#f0f6fc" textLength="151.1">Computer science і</text>
+<text x="56" y="838.9" font-size="17" font-weight="600" fill="#f0f6fc" textLength="101">математика</text>
+<text x="320" y="814.9" font-size="15" font-weight="400" fill="#9198a1" textLength="476.7">Algorithms, Graph Algorithms, Dynamic Programming, Metaheuristics,</text>
+<text x="320" y="838.9" font-size="15" font-weight="400" fill="#9198a1" textLength="286.8">Combinatorial Optimisation, MILP, CPLEX,</text>
+<text x="320" y="862.9" font-size="15" font-weight="400" fill="#9198a1" textLength="490.3">Parallel &amp; Distributed Algorithms, Probability &amp; Statistics, Linear Algebra,</text>
+<text x="320" y="886.9" font-size="15" font-weight="400" fill="#9198a1" textLength="455.2">Scientific Computing, Software Engineering, UML, Design Patterns,</text>
+<text x="320" y="910.9" font-size="15" font-weight="400" fill="#9198a1" textLength="226.2">Cloud Computing, UNIX Systems</text>
 </g>
 </svg>
