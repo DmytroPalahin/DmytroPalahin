@@ -11,6 +11,11 @@ version names a state of the page, and its tag publishes a
 
 ## [Unreleased]
 
+### Changed
+
+- The About box of the repository says what the repository is and how it is made, where it repeated
+  the bio of the profile, and links the page of the profile, the one the repository builds.
+
 ## [v1.0.0] - 2026-12-12
 
 The page rebuilt from data files, in a look of its own, and the repository brought to the standard of
