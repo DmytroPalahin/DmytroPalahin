@@ -1,6 +1,7 @@
 [project]
 name = "dmytropalahin"
-version = "1.0.0"
+# the repository is versioned by its git tags (see CHANGELOG.md); nothing is built from this file
+version = "0.0.0"
 description = "Build and quality tooling of my GitHub profile: the READMEs and their pictures, from one set of data files."
 readme = "README.md"
 license = "Apache-2.0"
