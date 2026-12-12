@@ -12,7 +12,7 @@
 </p>
 
 <p>
-<a href="https://github.com/DmytroPalahin/cv-latex/raw/main/src/fr/cv-dmytro-palahin-fr.pdf"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/buttons/cv-dark-narrow.svg"><source media="(max-width: 640px)" srcset="assets/buttons/cv-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/cv-dark.svg"><img src="assets/buttons/cv-light.svg" alt="Download CV"></picture></a>
+<a href="https://github.com/DmytroPalahin/cv-latex/blob/main/README.fr.md"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/buttons/cv-dark-narrow.svg"><source media="(max-width: 640px)" srcset="assets/buttons/cv-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/cv-dark.svg"><img src="assets/buttons/cv-light.svg" alt="View CV"></picture></a>
 <a href="https://www.linkedin.com/in/dmytro-palahin/"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/buttons/linkedin-dark-narrow.svg"><source media="(max-width: 640px)" srcset="assets/buttons/linkedin-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/linkedin-dark.svg"><img src="assets/buttons/linkedin-light.svg" alt="LinkedIn"></picture></a>
 <a href="mailto:dmytro.palahin@gmail.com"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/buttons/email-dark-narrow.svg"><source media="(max-width: 640px)" srcset="assets/buttons/email-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/email-dark.svg"><img src="assets/buttons/email-light.svg" alt="Email"></picture></a>
 </p>
