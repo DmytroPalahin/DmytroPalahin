@@ -1,9 +1,9 @@
-"""The shapes the pictures of the profile are made of: a card, a line, a metal.
+"""The shapes the pictures of the profile are made of: a card, a line, a dot.
 
-The look: a card darker or grayer than its page, large type, a headline lit from
-above, and around it the grays of the pages of GitHub, so that a card belongs to
-the page it is shown on. GitHub removes the styles of a README, so everything
-that has a shape on the page is a picture drawn here.
+The look: a card darker or grayer than its page, large type in one ink, and
+around it the grays of the pages of GitHub, so that a card belongs to the page
+it is shown on. GitHub removes the styles of a README, so everything that has a
+shape on the page is a picture drawn here.
 
 A picture loads nothing: GitHub serves the SVG of a repository with a policy that
 blocks web fonts, so the text is set in the fonts of the system. Each line has the
@@ -49,9 +49,6 @@ class Palette:
     live: str
     # a second line of small type, under a muted one
     faint: str
-    # a headline in the grays of a metal: where each gray is on the way of the light
-    # over the headline, from 0 to 1
-    metal: tuple[tuple[float, str], ...]
     # the thin light at the foot of a card
     beam: str
     beam_opacity: float
@@ -59,8 +56,8 @@ class Palette:
 
 # The grays and the green are the ones of the pages of GitHub, in its light and in
 # its dark theme: a card is the inset of its page, its text the text of the page.
-# No other colour: the action of the page is a box of ink, not of a blue.
-# The light of a headline falls from above: its first gray is its brightest.
+# No other colour: the action of the page is a box of ink, not of a blue, and a
+# headline is written in that ink from its first row to its last.
 PALETTES: dict[str, Palette] = {
     "light": Palette(
         canvas="#f6f8fa",
@@ -69,7 +66,6 @@ PALETTES: dict[str, Palette] = {
         hairline="#d1d9e0",
         live="#1f883d",
         faint="#656d76",
-        metal=((0, "#0d1014"), (0.4, "#262c33"), (1, "#656d76")),
         beam="#1f2328",
         beam_opacity=0.45,
     ),
@@ -80,7 +76,6 @@ PALETTES: dict[str, Palette] = {
         hairline="#3d444d",
         live="#3fb950",
         faint="#7d8590",
-        metal=((0, "#ffffff"), (0.4, "#e6eaef"), (1, "#8b949e")),
         beam="#ffffff",
         beam_opacity=0.85,
     ),
@@ -145,23 +140,6 @@ def disc(x: float, y: float, radius: float, fill: str, opacity: float = 1) -> st
     return (
         f'<circle cx="{number(x)}" cy="{number(y)}" r="{number(radius)}"'
         f' fill="{fill}" opacity="{opacity:.2f}"/>'
-    )
-
-
-def metal(
-    key: str, palette: Palette, start: tuple[float, float], end: tuple[float, float]
-) -> str:
-    """The grays of a metal over a headline, from `start` to `end` in the pixels of
-    the picture: a line filled with url(#key) has them. One gradient for the lines of
-    a headline, so that the light falls on them as on one piece."""
-    stops: str = "".join(
-        f'<stop offset="{offset:g}" stop-color="{colour}"/>'
-        for offset, colour in palette.metal
-    )
-    return (
-        f'<linearGradient id="{key}" gradientUnits="userSpaceOnUse"'
-        f' x1="{number(start[0])}" y1="{number(start[1])}"'
-        f' x2="{number(end[0])}" y2="{number(end[1])}">{stops}</linearGradient>'
     )
 
 
