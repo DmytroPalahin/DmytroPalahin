@@ -6,6 +6,25 @@ The page has no version: GitHub shows the files of `main`, and merging a pull re
 An entry is therefore dated by the day of its merge and names its issue. The sections are the ones of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): Added, Changed, Removed, Fixed.
 
+## 2026-12-12 · Buttons of its own
+
+[#27](https://github.com/DmytroPalahin/DmytroPalahin/issues/27)
+
+### Changed
+
+- *Download CV* is a box full of the ink of its theme, with rounded corners, in place of a blue
+  capsule. *LinkedIn* and *Email* are quiet buttons, a small card with a hairline, in place of a blue
+  word and a chevron.
+
+### Removed
+
+- The blue: the palette has no other colour than its grays and the green of a status.
+
+### Fixed
+
+- A link had no background: with a system in one theme and GitHub in the other, its word was read on
+  a page of the wrong theme. Every button now draws its own.
+
 ## 2026-12-12 · Colours of its own
 
 [#25](https://github.com/DmytroPalahin/DmytroPalahin/issues/25)
