@@ -6,6 +6,16 @@ The page has no version: GitHub shows the files of `main`, and merging a pull re
 An entry is therefore dated by the day of its merge and names its issue. The sections are the ones of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): Added, Changed, Removed, Fixed.
 
+## 2026-12-12 · The buttons on one row on a phone
+
+[#21](https://github.com/DmytroPalahin/DmytroPalahin/issues/21)
+
+### Fixed
+
+- On a phone the three buttons took two rows since *Download CV*: a button now has a smaller picture
+  for a narrow screen, chosen by `<picture>` as the other pictures are, and each one is shown at its own
+  size.
+
 ## 2026-12-12 · The stack as specifications
 
 [#19](https://github.com/DmytroPalahin/DmytroPalahin/issues/19)

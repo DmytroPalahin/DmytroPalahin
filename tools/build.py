@@ -55,9 +55,10 @@ def outputs(profile: Profile, texts: dict[str, Texts]) -> dict[Path, str]:
                     )
     for button in profile.buttons:
         for theme in THEMES:
-            files[path_of(buttons.KIND, button.link, theme)] = buttons.render(
-                button=button, theme=theme
-            )
+            for layout in LAYOUTS:
+                files[path_of(buttons.KIND, button.link, theme, layout)] = (
+                    buttons.render(button=button, theme=theme, layout=layout)
+                )
     for theme in THEMES:
         files[social.source_of(theme=theme)] = social.render(
             profile=profile, entries=texts[DEFAULT.code]["hero"], theme=theme

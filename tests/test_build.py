@@ -10,11 +10,9 @@ from tools.draw import LAYOUTS, THEMES
 from tools.languages import LANGUAGES
 
 BUTTONS: int = len(load_profile().buttons)
-# for each language a README and its pictures by theme and by layout, then the
-# buttons by theme, then the social preview by theme
-DRAWN: int = len(LANGUAGES) * len(PICTURES) * len(THEMES) * len(
-    LAYOUTS
-) + BUTTONS * len(THEMES)
+# the pictures of the build: the ones of a language and the buttons, each in every
+# theme and every layout; then the social preview by theme
+DRAWN: int = (len(LANGUAGES) * len(PICTURES) + BUTTONS) * len(THEMES) * len(LAYOUTS)
 GENERATED: int = len(LANGUAGES) + DRAWN + len(social.THEMES)
 # a picture of a README, as the page names it
 NAMED: re.Pattern[str] = re.compile(r'(?:src|srcset)="(assets/[^"]+)"')

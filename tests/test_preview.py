@@ -86,14 +86,15 @@ def test_a_page_holds_every_picture_of_its_readme(page: str) -> None:
                 ) in page
 
 
-def test_a_button_has_one_picture_per_theme_at_every_width(page: str) -> None:
+def test_a_button_has_a_picture_per_theme_and_per_width(page: str) -> None:
     for theme in THEMES:
-        file: Path = path_of("buttons", "email", theme)
-        data: str = base64.b64encode(file.read_bytes()).decode("ascii")
         for layout in LAYOUTS:
+            file: Path = path_of("buttons", "email", theme, layout)
+            data: str = base64.b64encode(file.read_bytes()).decode("ascii")
+            # shown at its own size: the one of a phone is smaller
             assert (
                 f'<img class="shot {theme} {layout}"'
-                f' src="data:image/svg+xml;base64,{data}" height="42" alt="Email">'
+                f' src="data:image/svg+xml;base64,{data}" alt="Email">'
             ) in page
 
 

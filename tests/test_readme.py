@@ -138,12 +138,17 @@ def test_a_button_is_a_link_around_its_picture(
 ) -> None:
     for language in LANGUAGES:
         for button in profile.buttons:
+            file: str = f"assets/buttons/{button.link}"
+            # the smaller picture of a phone first, and no size on the <img>: each
+            # picture is shown at its own
             assert (
                 f'<a href="{profile.button_url(button=button, language=language)}">'
-                '<picture><source media="(prefers-color-scheme: dark)"'
-                f' srcset="assets/buttons/{button.link}-dark.svg">'
-                f'<img src="assets/buttons/{button.link}-light.svg" height="42"'
-                f' alt="{button.label}"></picture></a>\n'
+                "<picture>"
+                '<source media="(max-width: 640px) and (prefers-color-scheme: dark)"'
+                f' srcset="{file}-dark-narrow.svg">'
+                f'<source media="(max-width: 640px)" srcset="{file}-light-narrow.svg">'
+                f'<source media="(prefers-color-scheme: dark)" srcset="{file}-dark.svg">'
+                f'<img src="{file}-light.svg" alt="{button.label}"></picture></a>\n'
             ) in pages[language.code]
 
 
