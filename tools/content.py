@@ -1,7 +1,7 @@
 """The content of the profile: the facts of profile.toml, the sentences of a language.
 
-content/profile.toml says what is shown: the roles, the buttons, the repositories,
-the missions, the stack. One file per language says it in words, with one entry
+content/profile.toml says what is shown: the roles, the buttons, the facts at a
+glance, the repositories, the missions, the stack. One file per language says it in words, with one entry
 for each of them. `problems` lists what these files disagree on: `python -m
 tools.build` writes nothing while it finds one.
 """
@@ -81,6 +81,8 @@ class Profile:
     name: str
     roles: tuple[str, ...]
     skills: tuple[str, ...]
+    # the facts of the block at a glance, in their order
+    glance: tuple[str, ...]
     links: dict[str, str]
     cv: dict[str, str]
     buttons: tuple[Button, ...]
@@ -114,6 +116,7 @@ class Profile:
     def expected(self) -> dict[str, frozenset[str]]:
         """The entries a language must have, by table."""
         listed: dict[str, Iterable[str]] = {
+            "glance": self.glance,
             "groups": (group.key for group in self.groups),
             "projects": (project.repo for project in self.projects),
             "more": self.more,
@@ -134,6 +137,7 @@ def load_profile(path: Path = PROFILE) -> Profile:
         name=data["name"],
         roles=tuple(data["roles"]),
         skills=tuple(data["skills"]),
+        glance=tuple(data["glance"]),
         links=data["links"],
         cv=data["cv"],
         buttons=tuple(
