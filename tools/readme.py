@@ -71,13 +71,18 @@ def picture(kind: str, language: Language, alt: str) -> str:
 
 
 def button(entry: Button, language: Language, profile: Profile) -> str:
-    """A button: a link around its picture, in the theme of the reader."""
+    """A button: a link around its picture, in the theme and at the width of the
+    reader. The <img> gives no size: each picture is shown at its own, and the one
+    of a phone is smaller, so that the buttons stay on one row."""
+    sources: str = "".join(
+        f'<source media="{media}"'
+        f' srcset="{address(buttons.KIND, entry.link, theme, layout)}">'
+        for media, theme, layout in SOURCES
+    )
     return (
-        f'<a href="{profile.button_url(entry, language)}"><picture>'
-        f'<source media="{DARK}"'
-        f' srcset="{address(buttons.KIND, entry.link, THEMES[1])}">'
+        f'<a href="{profile.button_url(entry, language)}"><picture>{sources}'
         f'<img src="{address(buttons.KIND, entry.link, THEMES[0])}"'
-        f' height="{buttons.HEIGHT}" alt="{html.escape(entry.label)}">'
+        f' alt="{html.escape(entry.label)}">'
         "</picture></a>"
     )
 
