@@ -6,6 +6,16 @@ The page has no version: GitHub shows the files of `main`, and merging a pull re
 An entry is therefore dated by the day of its merge and names its issue. The sections are the ones of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): Added, Changed, Removed, Fixed.
 
+## 2026-12-12 · Version tags that stay where they are
+
+[#39](https://github.com/DmytroPalahin/DmytroPalahin/issues/39)
+
+### Added
+
+- A second ruleset, `release tags`, kept in `.github/rulesets/release-tags.json`: a tag `v*` is never
+  moved or deleted, by the owner either. The tests know both rulesets, and `CONTRIBUTING.md`
+  describes them in one table.
+
 ## 2026-12-12 · Three buttons alike
 
 [#37](https://github.com/DmytroPalahin/DmytroPalahin/issues/37)
