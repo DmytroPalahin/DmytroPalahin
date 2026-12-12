@@ -1,9 +1,9 @@
 """The width of a text and the breaking of a line, known without a browser.
 
-A picture of the profile draws a capsule around a word and breaks a row where the
-next capsule no longer fits: it needs the width of a text before a browser draws
-it. advances.json holds the width of each character, measured once in the system
-font of a Mac (SF Pro, medium, 100 pixels), and `width_of` adds them up.
+A picture of the profile breaks a line where the next word no longer fits, and
+places it by its middle: it needs the width of a text before a browser draws it.
+advances.json holds the width of each character, measured once in the system font
+of a Mac (SF Pro, medium, 100 pixels), and `width_of` adds them up.
 
 The fonts of a reader differ from the measured one. A picture therefore gives each
 line the width computed here (`textLength`, as the badges of shields.io do): the
