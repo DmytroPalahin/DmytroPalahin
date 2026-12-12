@@ -1,7 +1,7 @@
 import pytest
 
-from tests.pictures import SVG, parsed, spans, title, written
-from tools.buttons import SHAPES, Shape, render, width_of_button
+from tests.pictures import SVG, boxes, parsed, spans, title, written
+from tools.buttons import LINE, SHAPES, Shape, render, width_of_button
 from tools.content import Button, load_profile
 from tools.draw import LAYOUTS, PALETTES, THEMES, Palette
 
@@ -29,7 +29,7 @@ def test_the_buttons_of_a_phone_stay_on_one_row() -> None:
 @pytest.mark.parametrize("layout", LAYOUTS)
 @pytest.mark.parametrize("theme", THEMES)
 @pytest.mark.parametrize("button", [MAIN, OTHER])
-def test_a_button_says_its_word_inside_its_picture(
+def test_a_button_says_its_word_in_the_middle_of_its_picture(
     button: Button, theme: str, layout: str
 ) -> None:
     shape: Shape = SHAPES[layout]
@@ -39,10 +39,11 @@ def test_a_button_says_its_word_inside_its_picture(
     assert parsed(svg=svg).attrib["viewBox"] == f"0 0 {width} {shape.height}"
     assert written(svg=svg) == [button.label]
     assert title(svg=svg) == button.label
-    side: int = shape.pad if button.primary else shape.link_pad
+    side: int = shape.pad if button.primary else shape.quiet_pad
     ((left, right),) = spans(svg=svg)
     assert left >= side - 0.1
     assert right <= width - side + 0.1
+    assert (left + right) / 2 == pytest.approx(width / 2, abs=0.1)
 
 
 def test_a_button_is_drawn_wide_unless_asked() -> None:
@@ -56,48 +57,51 @@ def test_a_button_is_drawn_wide_unless_asked() -> None:
 
 @pytest.mark.parametrize("layout", LAYOUTS)
 @pytest.mark.parametrize("theme", THEMES)
-def test_the_main_button_is_a_capsule_of_the_blue(theme: str, layout: str) -> None:
+def test_the_main_button_is_a_box_full_of_ink(theme: str, layout: str) -> None:
     palette: Palette = PALETTES[theme]
+    shape: Shape = SHAPES[layout]
     svg: str = render(button=MAIN, theme=theme, layout=layout)
     root = parsed(svg=svg)
     (box,) = root.iter(f"{SVG}rect")
     (word,) = root.iter(f"{SVG}text")
-    assert box.attrib["fill"] == palette.accent
+    assert box.attrib["fill"] == palette.ink
     assert "stroke" not in box.attrib
-    assert box.attrib["rx"] == str(SHAPES[layout].height // 2)
-    assert word.attrib["fill"] == palette.on_accent
-    # its word is in the middle of the capsule
-    ((left, right),) = spans(svg=svg)
-    assert (left + right) / 2 == pytest.approx(
-        width_of_button(button=MAIN, layout=layout) / 2, abs=0.1
-    )
+    assert box.attrib["rx"] == str(shape.radius)
+    # its word has the colour of a card: the two the page reads best together
+    assert word.attrib["fill"] == palette.canvas
+    assert boxes(svg=svg) == [
+        (0, 0, width_of_button(button=MAIN, layout=layout), shape.height)
+    ]
 
 
 @pytest.mark.parametrize("layout", LAYOUTS)
 @pytest.mark.parametrize("theme", THEMES)
-def test_another_button_is_a_link_with_a_chevron(theme: str, layout: str) -> None:
+def test_another_button_is_a_small_card_with_a_hairline(
+    theme: str, layout: str
+) -> None:
     palette: Palette = PALETTES[theme]
     shape: Shape = SHAPES[layout]
     svg: str = render(button=OTHER, theme=theme, layout=layout)
     root = parsed(svg=svg)
-    # no box: a blue word, then a chevron of the same blue
-    assert list(root.iter(f"{SVG}rect")) == []
+    (box,) = root.iter(f"{SVG}rect")
     (word,) = root.iter(f"{SVG}text")
-    (chevron,) = root.iter(f"{SVG}path")
-    assert word.attrib["fill"] == palette.link
-    assert (chevron.attrib["stroke"], chevron.attrib["fill"]) == (palette.link, "none")
-    left: float = (
-        width_of_button(button=OTHER, layout=layout)
-        - shape.link_pad
-        - shape.chevron_width
+    # its own background, as a card has: it is read on a page of either theme
+    assert box.attrib["fill"] == palette.canvas
+    assert (box.attrib["stroke"], box.attrib["stroke-width"]) == (
+        palette.hairline,
+        str(LINE),
     )
-    top: float = (shape.height - shape.chevron_height) / 2
-    half: float = shape.chevron_height / 2
-    assert chevron.attrib["d"] == (
-        f"M{left:g} {top:g}l{shape.chevron_width} {half:g}"
-        f"-{shape.chevron_width} {half:g}"
-    )
-    # the chevron follows the word, and is as far from the top as from the bottom
-    ((_, right),) = spans(svg=svg)
-    assert right < left
-    assert top + half == shape.height / 2
+    assert word.attrib["fill"] == palette.ink
+    # no arrow and no chevron: a word in a box
+    assert list(root.iter(f"{SVG}path")) == []
+    # the line is whole inside the picture
+    width: int = width_of_button(button=OTHER, layout=layout)
+    ((left, top, right, bottom),) = boxes(svg=svg)
+    assert (left, top) == (LINE / 2, LINE / 2)
+    assert (right, bottom) == (width - LINE / 2, shape.height - LINE / 2)
+
+
+@pytest.mark.parametrize("layout", LAYOUTS)
+def test_no_button_is_a_capsule(layout: str) -> None:
+    shape: Shape = SHAPES[layout]
+    assert 0 < shape.radius < shape.height / 4 + 2
