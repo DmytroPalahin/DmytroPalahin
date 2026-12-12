@@ -139,11 +139,11 @@ def test_the_title_reads_the_figures(profile: Profile, english: dict[str, Any]) 
 def test_a_figure_too_wide_for_a_tile_is_reported(
     profile: Profile, english: dict[str, Any]
 ) -> None:
-    english["migration"]["figure"] = "500+ gigabytes"
+    english["projects"]["figure"] = "10 repositories"
     found: list[str] = problems(code="en", profile=profile, entries=english)
     assert len(found) == len(LAYOUTS)
     assert found[0].startswith(
-        "en.toml: [highlights] migration: '500+ gigabytes' needs "
+        "en.toml: [highlights] projects: '10 repositories' needs "
     )
     assert found[0].endswith(" pixels, a tile of the wide picture has 164")
     assert found[1].endswith(" pixels, a tile of the narrow picture has 142")
@@ -152,12 +152,12 @@ def test_a_figure_too_wide_for_a_tile_is_reported(
 def test_a_word_too_long_for_a_tile_is_reported(
     profile: Profile, english: dict[str, Any]
 ) -> None:
-    english["years"]["caption"] = "at a_place_whose_name_cannot_be_broken_in_two"
+    english["studies"]["caption"] = "at a_place_whose_name_cannot_be_broken_in_two"
     found: list[str] = problems(code="en", profile=profile, entries=english)
     assert len(found) == len(LAYOUTS)
     assert all(
         line.startswith(
-            "en.toml: [highlights] years: 'a_place_whose_name_cannot_be_broken_in_two'"
+            "en.toml: [highlights] studies: 'a_place_whose_name_cannot_be_broken_in_two'"
         )
         for line in found
     )

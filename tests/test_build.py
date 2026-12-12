@@ -180,11 +180,11 @@ def test_a_line_too_long_for_its_picture_stops_the_build(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     texts: dict[str, Texts] = load_all_texts()
-    texts["fr"]["highlights"]["migration"]["figure"] = "500+ gigaoctets"
+    texts["fr"]["highlights"]["projects"]["figure"] = "10 dépôts publics"
     without(texts=texts, monkeypatch=monkeypatch)
     assert main(argv=[]) == 1
     assert capsys.readouterr().err.startswith(
-        "error: fr.toml: [highlights] migration: '500+ gigaoctets' needs "
+        "error: fr.toml: [highlights] projects: '10 dépôts publics' needs "
     )
     assert list(sandbox.iterdir()) == []
 
