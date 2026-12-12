@@ -97,7 +97,7 @@ or a blue button can only be a picture. The page has four kinds of them, in one 
 - **One look, written once.** `tools.draw` holds the two palettes, the grays of Apple, and the shapes
   every picture is made of: a card, a line of text, the grays of a metal across a headline.
 - **A headline, not a frame.** The top has no capsule and no border: the name is small, the roles are
-  the largest type of the page, a sentence each, and one gradient crosses their rows so that the light
+  the largest type of the page, one to a row, and one gradient crosses their rows so that the light
   falls on them as on one piece. A thin light at the foot of the card is all the decoration.
 - **Four pictures per language.** A light and a dark theme, each in a wide layout (880 px) and a narrow
   one (360 px). At these widths a picture is shown at its own size, so its type keeps the sizes of
