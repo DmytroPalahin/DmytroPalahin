@@ -29,7 +29,7 @@ repository: how the page is built, checked and protected.
 
 | File | What it holds |
 | --- | --- |
-| [`content/profile.toml`](content/profile.toml) | what does not depend on the language: the roles and the capsules of the top, the links and the buttons, the repositories and their order, the technologies of each one, the missions, the stack, the addresses of the proofs |
+| [`content/profile.toml`](content/profile.toml) | what does not depend on the language: the roles and the skills of the top, the links and the buttons, the repositories and their order, the technologies of each one, the missions, the stack, the addresses of the proofs |
 | [`content/en.toml`](content/en.toml), `fr.toml`, `ru.toml`, `ua.toml` | the sentences of a language, one entry for each thing `profile.toml` lists |
 
 ```bash
@@ -57,7 +57,7 @@ make preview                                     # dist/preview/<language>.html,
 
   | Picture | Its words |
   | --- | --- |
-  | the top | `name`, `roles` and `pills` of `profile.toml`; `[hero]` of a language: the status, the place, the facts of the last line |
+  | the top | `name`, `roles` and `skills` of `profile.toml`; `[hero]` of a language: the status, the place, the line of facts |
   | the figures | `highlights` of `profile.toml`; `[highlights]` of a language: a figure and the line under it |
   | the stack | `[[stack]]` of `profile.toml`: the technologies of each area; `[stack]` of a language: the name of an area |
   | a button | `[[buttons]]` of `profile.toml`: a word and a key of `[links]`; the CV is the one of the language |
