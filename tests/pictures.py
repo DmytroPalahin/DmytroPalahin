@@ -3,8 +3,6 @@
 from xml.etree import ElementTree as ET
 
 SVG = "{http://www.w3.org/2000/svg}"
-# how much of its width a line has on the left of its `x`, by anchor
-BEFORE: dict[str, float] = {"start": 0, "middle": 0.5}
 
 
 def parsed(svg: str) -> ET.Element:
@@ -17,21 +15,37 @@ def title(svg: str) -> str | None:
     return parsed(svg=svg).findtext(f"{SVG}title")
 
 
+def lines(svg: str) -> list[list[ET.Element]]:
+    """The lines of a picture, in the order it draws them, each as the <text>
+    elements that write it: one, or one per colour in a group without attribute."""
+    found: list[list[ET.Element]] = []
+    waiting: list[ET.Element] = [parsed(svg=svg)]
+    while waiting:
+        node: ET.Element = waiting.pop()
+        if node.tag == f"{SVG}text":
+            found.append([node])
+        elif node.tag == f"{SVG}g" and not node.attrib:
+            found.append(list(node))
+        else:
+            # the last one waiting is read first: the children in their order
+            waiting.extend(reversed(node))
+    return found
+
+
 def written(svg: str) -> list[str]:
-    """The lines of a picture, in the order it draws them."""
-    return ["".join(node.itertext()) for node in parsed(svg=svg).iter(f"{SVG}text")]
+    """The lines of a picture as they are read: a space between two colours."""
+    return [" ".join(part.text or "" for part in line) for line in lines(svg=svg)]
 
 
 def spans(svg: str) -> list[tuple[float, float]]:
     """Where each line begins and ends, from the left of the picture."""
-    found: list[tuple[float, float]] = []
-    for node in parsed(svg=svg).iter(f"{SVG}text"):
-        length: float = float(node.attrib["textLength"])
-        left: float = (
-            float(node.attrib["x"]) - BEFORE[node.attrib["text-anchor"]] * length
+    return [
+        (
+            float(line[0].attrib["x"]),
+            float(line[-1].attrib["x"]) + float(line[-1].attrib["textLength"]),
         )
-        found.append((left, left + length))
-    return found
+        for line in lines(svg=svg)
+    ]
 
 
 def boxes(svg: str) -> list[tuple[float, float, float, float]]:

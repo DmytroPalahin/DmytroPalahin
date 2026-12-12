@@ -1,10 +1,11 @@
 """The Markdown of a README, written from the content of the profile.
 
 The page opens as a poster does: who I am in a picture, the buttons, one sentence.
-Then the figures, the stack, the projects in a table, the experience and the way I
-work. GitHub keeps only a few HTML elements of a README, and no style: every shape
-of the page is a picture of `assets/`, chosen with <picture> for the theme and the
-width of the reader; the tables and the small labels are the ones of GitHub.
+Then the figures, the stack, the projects in a table and the experience. GitHub
+keeps only a few HTML elements of a README, and no style: every shape of the page
+is a picture of `assets/`, chosen with <picture> for the theme and the width of
+the reader; the tables and the small labels are the ones of GitHub. The page
+loads nothing from another site.
 """
 
 from __future__ import annotations
@@ -36,11 +37,6 @@ SOURCES: tuple[tuple[str, str, str], ...] = (
 )
 # the columns of the table of the projects: its name, then what it is
 COLUMNS: tuple[str, ...] = ("project", "about")
-# the service that draws the badge of a workflow with one label for every project:
-# the badge of GitHub itself writes the name of the workflow, which differs
-SHIELDS = "https://img.shields.io"
-# the workflow a pull request of this repository must pass
-CHECKS = "ci.yml"
 
 
 def address(kind: str, name: str, theme: str, layout: str = LAYOUTS[0]) -> str:
@@ -155,29 +151,10 @@ def chips(names: Iterable[str]) -> str:
     )
 
 
-def checks_badge(repo: str, workflow: str, profile: Profile) -> str:
-    """The state of the checks of a repository on its main branch, as a badge that
-    opens the runs of its workflow."""
-    state: str = (
-        f"{SHIELDS}/github/actions/workflow/status/{profile.github}/{repo}/{workflow}"
-        "?branch=main&label=CI&logo=githubactions&logoColor=white"
-    )
-    return (
-        f'<a href="{profile.checks_url(repo=repo, workflow=workflow)}">'
-        f'<img src="{html.escape(state)}" alt="CI: {repo}"></a>'
-    )
-
-
 def project_row(project: Project, profile: Profile, texts: Texts) -> str:
-    """A project: its name and the state of its checks, then what it is, with its
-    stack under the sentence. Two columns leave the sentence its room on a phone."""
-    badge: str = checks_badge(
-        repo=project.repo, workflow=project.checks, profile=profile
-    )
-    name: str = (
-        f'<a href="{profile.repo_url(project.repo)}"><b>{project.repo}</b></a>'
-        f"<br>{badge}"
-    )
+    """A project: its name, then what it is, with its stack under the sentence.
+    Two columns leave the sentence its room on a phone."""
+    name: str = f'<a href="{profile.repo_url(project.repo)}"><b>{project.repo}</b></a>'
     about: str = f"{texts['projects'][project.repo]}<br>{chips(project.stack)}"
     return f"<tr><td>{name}</td><td>{about}</td></tr>"
 
@@ -216,6 +193,7 @@ def experience(profile: Profile, texts: Texts) -> list[str]:
     return [
         f"## {texts['headings']['experience']}",
         entries["role"],
+        entries["summary"].format_map(profile.evidence),
         "\n".join(
             f"- {entries[mission.key]}<br>{chips(mission.stack)}"
             for mission in profile.missions
@@ -224,25 +202,12 @@ def experience(profile: Profile, texts: Texts) -> list[str]:
     ]
 
 
-def practices(profile: Profile, texts: Texts) -> list[str]:
-    return [
-        f"## {texts['headings']['practices']}",
-        texts["text"]["practices"],
-        "\n".join(
-            f"- {texts['practices'][key].format_map(profile.evidence)}"
-            for key in profile.practices
-        ),
-    ]
-
-
 def footer(profile: Profile, texts: Texts) -> list[str]:
-    """The last lines, small and in the middle: how the page is made, and the
-    state of its own checks."""
+    """The last line, small and in the middle: how the page is made."""
     return [
         "---",
         '<div align="center">',
         f"<sub>{texts['text']['footer'].format_map(profile.evidence)}</sub>",
-        checks_badge(repo=profile.github, workflow=CHECKS, profile=profile),
         "</div>",
     ]
 
@@ -255,7 +220,6 @@ def render(language: Language, profile: Profile, texts: Texts) -> str:
         *technologies(language=language, profile=profile, texts=texts),
         *projects(profile=profile, texts=texts),
         *experience(profile=profile, texts=texts),
-        *practices(profile=profile, texts=texts),
         *footer(profile=profile, texts=texts),
     ]
     return "\n\n".join(blocks) + "\n"

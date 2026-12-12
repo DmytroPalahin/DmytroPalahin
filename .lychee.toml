@@ -8,9 +8,8 @@ accept = ["100..=103", "200..=299", "429"]
 include_fragments = "anchor-only" # check #section anchors (lychee 0.24+ takes a mode, not a boolean)
 
 exclude = [
-  # LinkedIn and Telegram refuse automated clients: their answer says nothing about the link.
+  # LinkedIn refuses automated clients: its answer says nothing about the link.
   '^https://www\.linkedin\.com/',
-  '^https://t\.me/',
   # The form of a private report opens for a signed-in reader only.
   '^https://github\.com/DmytroPalahin/DmytroPalahin/security/advisories/new',
 ]

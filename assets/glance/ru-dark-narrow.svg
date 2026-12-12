@@ -1,56 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 328" width="360" height="328" role="img">
-<title>3 года: Data Engineer / MLOps в Société Générale Assurances. 500+ ГБ: SAS-датасетов перенёс в AWS S3 пайплайн, который я автоматизировал. 30+: дата-сайентистов и аналитиков работают с моими расширениями для VS Code. 10: публичных проектов с тестами, документацией и CI.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260" role="img">
+<title>5 лет: математики и computer science, до диплома инженера. 4: языка — английский C1, французский C1, украинский, русский. 10: публичных проектов с тестами, документацией и CI. 3: награды, среди них — лауреат Fondation Georges Besse.</title>
 <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif">
 <defs>
 <radialGradient id="tile-0-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
-<clipPath id="tile-0"><rect x="0" y="0" width="174" height="158" rx="18"/></clipPath>
+<clipPath id="tile-0"><rect x="0" y="0" width="174" height="124" rx="18"/></clipPath>
 </defs>
-<rect x="0" y="0" width="174" height="158" rx="18" fill="#000000"/>
+<rect x="0" y="0" width="174" height="124" rx="18" fill="#000000"/>
 <g clip-path="url(#tile-0)">
-<circle cx="174" cy="178" r="130" fill="url(#tile-0-glow-0)" opacity="0.29"/>
+<circle cx="174" cy="144" r="130" fill="url(#tile-0-glow-0)" opacity="0.29"/>
 </g>
-<text x="16" y="46" font-size="27" font-weight="600" text-anchor="start" textLength="80.5"><tspan fill="#f5f5f7">3 года</tspan></text>
-<text x="16" y="70" font-size="12.5" font-weight="400" text-anchor="start" textLength="132.9"><tspan fill="#98989d">Data Engineer / MLOps</tspan></text>
-<text x="16" y="87" font-size="12.5" font-weight="400" text-anchor="start" textLength="108.3"><tspan fill="#98989d">в Société Générale</tspan></text>
-<text x="16" y="104" font-size="12.5" font-weight="400" text-anchor="start" textLength="68.1"><tspan fill="#98989d">Assurances</tspan></text>
+<text x="16" y="46" font-size="27" font-weight="600" fill="#f5f5f7" textLength="65.6">5 лет</text>
+<text x="16" y="70" font-size="12.5" font-weight="400" fill="#98989d" textLength="85">математики и</text>
+<text x="16" y="87" font-size="12.5" font-weight="400" fill="#98989d" textLength="124.5">computer science, до</text>
+<text x="16" y="104" font-size="12.5" font-weight="400" fill="#98989d" textLength="119.2">диплома инженера</text>
 <defs>
 <radialGradient id="tile-1-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
-<clipPath id="tile-1"><rect x="186" y="0" width="174" height="158" rx="18"/></clipPath>
+<clipPath id="tile-1"><rect x="186" y="0" width="174" height="124" rx="18"/></clipPath>
 </defs>
-<rect x="186" y="0" width="174" height="158" rx="18" fill="#000000"/>
+<rect x="186" y="0" width="174" height="124" rx="18" fill="#000000"/>
 <g clip-path="url(#tile-1)">
-<circle cx="360" cy="178" r="130" fill="url(#tile-1-glow-0)" opacity="0.29"/>
+<circle cx="360" cy="144" r="130" fill="url(#tile-1-glow-0)" opacity="0.29"/>
 </g>
-<text x="202" y="46" font-size="27" font-weight="600" text-anchor="start" textLength="106.1"><tspan fill="#f5f5f7">500+ ГБ</tspan></text>
-<text x="202" y="70" font-size="12.5" font-weight="400" text-anchor="start" textLength="94"><tspan fill="#98989d">SAS-датасетов</tspan></text>
-<text x="202" y="87" font-size="12.5" font-weight="400" text-anchor="start" textLength="111.9"><tspan fill="#98989d">перенёс в AWS S3</tspan></text>
-<text x="202" y="104" font-size="12.5" font-weight="400" text-anchor="start" textLength="126.6"><tspan fill="#98989d">пайплайн, который я</tspan></text>
-<text x="202" y="121" font-size="12.5" font-weight="400" text-anchor="start" textLength="108.7"><tspan fill="#98989d">автоматизировал</tspan></text>
+<text x="202" y="46" font-size="27" font-weight="600" fill="#f5f5f7" textLength="17.3">4</text>
+<text x="202" y="70" font-size="12.5" font-weight="400" fill="#98989d" textLength="125">языка — английский</text>
+<text x="202" y="87" font-size="12.5" font-weight="400" fill="#98989d" textLength="124.3">C1, французский C1,</text>
+<text x="202" y="104" font-size="12.5" font-weight="400" fill="#98989d" textLength="128.7">украинский, русский</text>
 <defs>
 <radialGradient id="tile-2-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
-<clipPath id="tile-2"><rect x="0" y="170" width="174" height="158" rx="18"/></clipPath>
+<clipPath id="tile-2"><rect x="0" y="136" width="174" height="124" rx="18"/></clipPath>
 </defs>
-<rect x="0" y="170" width="174" height="158" rx="18" fill="#000000"/>
+<rect x="0" y="136" width="174" height="124" rx="18" fill="#000000"/>
 <g clip-path="url(#tile-2)">
-<circle cx="174" cy="348" r="130" fill="url(#tile-2-glow-0)" opacity="0.29"/>
+<circle cx="174" cy="280" r="130" fill="url(#tile-2-glow-0)" opacity="0.29"/>
 </g>
-<text x="16" y="216" font-size="27" font-weight="600" text-anchor="start" textLength="51.5"><tspan fill="#f5f5f7">30+</tspan></text>
-<text x="16" y="240" font-size="12.5" font-weight="400" text-anchor="start" textLength="122.1"><tspan fill="#98989d">дата-сайентистов и</tspan></text>
-<text x="16" y="257" font-size="12.5" font-weight="400" text-anchor="start" textLength="133.8"><tspan fill="#98989d">аналитиков работают</tspan></text>
-<text x="16" y="274" font-size="12.5" font-weight="400" text-anchor="start" textLength="51.2"><tspan fill="#98989d">с моими</tspan></text>
-<text x="16" y="291" font-size="12.5" font-weight="400" text-anchor="start" textLength="138.2"><tspan fill="#98989d">расширениями для VS</tspan></text>
-<text x="16" y="308" font-size="12.5" font-weight="400" text-anchor="start" textLength="31.3"><tspan fill="#98989d">Code</tspan></text>
+<text x="16" y="182" font-size="27" font-weight="600" fill="#f5f5f7" textLength="30">10</text>
+<text x="16" y="206" font-size="12.5" font-weight="400" fill="#98989d" textLength="136.8">публичных проектов с</text>
+<text x="16" y="223" font-size="12.5" font-weight="400" fill="#98989d" textLength="53.8">тестами,</text>
+<text x="16" y="240" font-size="12.5" font-weight="400" fill="#98989d" textLength="122.3">документацией и CI</text>
 <defs>
 <radialGradient id="tile-3-glow-0"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#2457d6" stop-opacity="0"/></radialGradient>
-<clipPath id="tile-3"><rect x="186" y="170" width="174" height="158" rx="18"/></clipPath>
+<clipPath id="tile-3"><rect x="186" y="136" width="174" height="124" rx="18"/></clipPath>
 </defs>
-<rect x="186" y="170" width="174" height="158" rx="18" fill="#000000"/>
+<rect x="186" y="136" width="174" height="124" rx="18" fill="#000000"/>
 <g clip-path="url(#tile-3)">
-<circle cx="360" cy="348" r="130" fill="url(#tile-3-glow-0)" opacity="0.29"/>
+<circle cx="360" cy="280" r="130" fill="url(#tile-3-glow-0)" opacity="0.29"/>
 </g>
-<text x="202" y="216" font-size="27" font-weight="600" text-anchor="start" textLength="30"><tspan fill="#f5f5f7">10</tspan></text>
-<text x="202" y="240" font-size="12.5" font-weight="400" text-anchor="start" textLength="136.8"><tspan fill="#98989d">публичных проектов с</tspan></text>
-<text x="202" y="257" font-size="12.5" font-weight="400" text-anchor="start" textLength="53.8"><tspan fill="#98989d">тестами,</tspan></text>
-<text x="202" y="274" font-size="12.5" font-weight="400" text-anchor="start" textLength="122.3"><tspan fill="#98989d">документацией и CI</tspan></text>
+<text x="202" y="182" font-size="27" font-weight="600" fill="#f5f5f7" textLength="16.8">3</text>
+<text x="202" y="206" font-size="12.5" font-weight="400" fill="#98989d" textLength="133.7">награды, среди них —</text>
+<text x="202" y="223" font-size="12.5" font-weight="400" fill="#98989d" textLength="110.7">лауреат Fondation</text>
+<text x="202" y="240" font-size="12.5" font-weight="400" fill="#98989d" textLength="87.5">Georges Besse</text>
 </g>
 </svg>

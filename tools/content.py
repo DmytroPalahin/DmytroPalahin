@@ -1,7 +1,7 @@
 """The content of the profile: the facts of profile.toml, the sentences of a language.
 
-content/profile.toml says what is shown: the roles, the repositories, the missions,
-the stack, the practices. One file per language says it in words, with one entry
+content/profile.toml says what is shown: the roles, the buttons, the repositories,
+the missions, the stack. One file per language says it in words, with one entry
 for each of them. `problems` lists what these files disagree on: `python -m
 tools.build` writes nothing while it finds one.
 """
@@ -30,12 +30,10 @@ PROFILE: Path = CONTENT / "profile.toml"
 # the entries every language has, whatever profile.toml lists
 FIXED: dict[str, frozenset[str]] = {
     "hero": frozenset({"status", "place", "facts"}),
-    "text": frozenset({"intro", "practices", "footer"}),
-    "headings": frozenset(
-        {"glance", "stack", "projects", "more", "experience", "practices"}
-    ),
+    "text": frozenset({"intro", "footer"}),
+    "headings": frozenset({"glance", "stack", "projects", "more", "experience"}),
     "table": frozenset({"project", "about"}),
-    "experience": frozenset({"role", "publication_label", "publication"}),
+    "experience": frozenset({"role", "summary", "publication_label", "publication"}),
 }
 # the tables whose entries are tables themselves, with the fields of each entry
 SHAPED: dict[str, frozenset[str]] = {
@@ -43,7 +41,7 @@ SHAPED: dict[str, frozenset[str]] = {
     "glance": frozenset({"label", "value"}),
 }
 # the tables whose sentences name a proof with {name}
-LINKED: tuple[str, ...] = ("text", "experience", "practices")
+LINKED: tuple[str, ...] = ("text", "experience")
 # the button of the CV: its address depends on the language of the page
 CV = "cv"
 EMAIL = "email"
@@ -60,8 +58,6 @@ class Button:
 @dataclass(frozen=True)
 class Project:
     repo: str
-    # the workflow a pull request of the repository must pass
-    checks: str
     stack: tuple[str, ...]
 
 
@@ -98,7 +94,6 @@ class Profile:
     more: tuple[str, ...]
     missions: tuple[Mission, ...]
     stack: tuple[Area, ...]
-    practices: tuple[str, ...]
     evidence: dict[str, str]
 
     @property
@@ -112,10 +107,6 @@ class Profile:
 
     def repo_url(self, repo: str) -> str:
         return f"{GITHUB_URL}/{self.github}/{repo}"
-
-    def checks_url(self, repo: str, workflow: str) -> str:
-        """The runs of a workflow of a repository."""
-        return f"{self.repo_url(repo)}/actions/workflows/{workflow}"
 
     def cv_url(self, language: Language) -> str:
         return self.cv.get(language.code, self.cv[DEFAULT.code])
@@ -136,7 +127,6 @@ class Profile:
             "more": self.more,
             "experience": (mission.key for mission in self.missions),
             "stack": (area.key for area in self.stack),
-            "practices": self.practices,
         }
         tables: dict[str, frozenset[str]] = dict(FIXED)
         for table, keys in listed.items():
@@ -168,11 +158,7 @@ def load_profile(path: Path = PROFILE) -> Profile:
             Group(
                 key=group["key"],
                 projects=tuple(
-                    Project(
-                        repo=project["repo"],
-                        checks=project["checks"],
-                        stack=tuple(project["stack"]),
-                    )
+                    Project(repo=project["repo"], stack=tuple(project["stack"]))
                     for project in group["projects"]
                 ),
             )
@@ -186,7 +172,6 @@ def load_profile(path: Path = PROFILE) -> Profile:
         stack=tuple(
             Area(key=area["key"], items=tuple(area["items"])) for area in data["stack"]
         ),
-        practices=tuple(data["practices"]),
         evidence=data["evidence"],
     )
 

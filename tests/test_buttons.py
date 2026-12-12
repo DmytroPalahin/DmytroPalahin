@@ -33,7 +33,7 @@ def test_the_main_button_is_filled(theme: str) -> None:
     palette: Palette = PALETTES[theme]
     root = parsed(svg=render(button=MAIN, theme=theme))
     (box,) = root.iter(f"{SVG}rect")
-    (word,) = root.iter(f"{SVG}tspan")
+    (word,) = root.iter(f"{SVG}text")
     # the reverse of the page: ink for the box, the colour of a card for the word
     assert box.attrib["fill"] == palette.ink
     assert "stroke" not in box.attrib
@@ -46,7 +46,7 @@ def test_another_button_is_a_capsule_with_a_hairline(theme: str) -> None:
     palette: Palette = PALETTES[theme]
     root = parsed(svg=render(button=OTHER, theme=theme))
     (box,) = root.iter(f"{SVG}rect")
-    (word,) = root.iter(f"{SVG}tspan")
+    (word,) = root.iter(f"{SVG}text")
     assert box.attrib["fill"] == palette.capsule
     assert box.attrib["stroke"] == palette.hairline
     assert word.attrib["fill"] == palette.ink

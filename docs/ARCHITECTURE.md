@@ -14,9 +14,7 @@ manual: the commands, the rules of the repository, the settings of GitHub.
 - **A look of its own.** The page is drawn like my LinkedIn banner and the social preview of cv-latex: a
   dark or a light card, two soft lights in a corner, capsules with a hairline, the grays of Apple.
 - **Little to break.** Every shape of the page is a picture of the repository: no statistics card, no
-  image hosted elsewhere, no font to load. One thing comes from a service: the state of the checks of a
-  project, as a badge under its name. Without the service, the name, the sentence and the stack of the
-  project are still there.
+  badge, no image hosted elsewhere, no font to load. The page asks nothing of another site.
 - **The same standard as a product repository.** Typed and tested tooling, pinned dependencies, a
   protected `main`, checks before a commit and before a merge.
 
@@ -70,13 +68,13 @@ content/<lang>.toml  ─┴─> tools.content ──> problems? ── yes ─�
 
 1. **Read.** `tools.content` reads `profile.toml` into frozen records (`Profile`, `Button`, `Group`,
    `Project`, `Mission`, `Area`) and each language into tables of sentences.
-2. **Check.** `problems` compares them: every figure, repository, mission, area and practice of
+2. **Check.** `problems` compares them: every figure, row, repository, mission and area of
    `profile.toml` has its entry in each language, and no language has one more; no repository, technology
    or button is listed twice; every `{name}` of a sentence has an address in `[evidence]`, and a
    translation links the same proofs as English. The modules of the pictures add the lines, the figures
    and the capsules too wide for their picture. One problem stops the build.
 3. **Write.** `tools.build.outputs` returns every generated file with its content: four READMEs,
-   fifty-six pictures and the two pictures of the social preview. `make build` writes them, and removes a
+   fifty-four pictures and the two pictures of the social preview. `make build` writes them, and removes a
    picture that is no longer built. `make build-check` writes nothing and names the files that differ.
 
 The generated files are committed because GitHub runs nothing to show a profile: it reads `README.md`.
@@ -93,7 +91,7 @@ only be a picture. The page has four kinds of them, in one look.
 | the top | `tools.hero` | a status, the name, the roles, the main skills as capsules, a line of facts |
 | the figures | `tools.glance` | a few figures, each on its tile with a line under it |
 | the stack | `tools.stack` | one card: an area per row, a capsule per technology |
-| a button | `tools.buttons` | a capsule around a word: the CV, LinkedIn, the email, Telegram |
+| a button | `tools.buttons` | a capsule around a word: the CV, LinkedIn, the email |
 
 - **One look, written once.** `tools.draw` holds the two palettes, which are the colours of the banner
   (`linkedin-banner.tex` of cv-latex), and the shapes every picture is made of: a card and its lights, a
@@ -115,6 +113,10 @@ only be a picture. The page has four kinds of them, in one look.
   them up. A reader has other fonts, so each line carries the width computed for it (`textLength`): the
   browser spreads the letters over it, and the layout is the same on every system. The badges of
   shields.io are drawn this way.
+- **One `<text>` per colour.** A line of two colours, the roles and the gray dots between them, is a group
+  of `<text>` elements, each written from its left end at its own width. Safari gives the `textLength` of
+  a line to each `<tspan>` inside it, and a line placed by its middle then leaves its place: the roles
+  did. A picture is therefore looked at in WebKit too (`qlmanage -t` draws an SVG with it on a Mac).
 - **A line fits before it is drawn.** Each module has its `problems`: the build refuses a line, a figure
   or a capsule that would leave its picture, and names the entry of `content/` to shorten.
 - **Every word is said twice.** The `<title>` of a picture and the `alt` of its `<img>` carry all the
@@ -127,21 +129,19 @@ The wide picture of the top is twice as wide as it is high, the shape GitHub ask
 picture into the image to upload. The build refuses a top of another shape: a line of facts too long
 for one row would make the picture higher, and the image would no longer be the page.
 
-### The tables and the badges
+### The tables
 
-A table is one of the few HTML elements GitHub keeps. The projects are one: the name of a project and the
-state of its checks, then what it is, with its stack as `<code>` labels under the sentence. Two columns
-leave the sentence its room on a phone. The badge is the only picture of the page that comes from a
-service (shields.io): it shows something that changes, the last run of the workflow a pull request of
-that project must pass, and it links to the runs.
+A table is one of the few HTML elements GitHub keeps. The projects are one: the name of a project, then
+what it is, with its stack as `<code>` labels under the sentence. Two columns leave the sentence its room
+on a phone. The rows under the figures are another: a name, then a few words.
 
 ### The preview
 
 `tools.preview` renders each README with markdown-it-py into one page that needs no other file. For the
 `<picture>` it does what a browser does: for each theme and layout, the first `<source>` whose condition
 holds, else the `<img>`; a mistake in the order of the sources shows in the preview. The pictures are
-inside the page; the badges are the only thing it loads. Its styles approximate github.com: enough to
-judge the page, not a copy of it.
+inside the page, which loads nothing. Its styles approximate github.com: enough to judge the page, not a
+copy of it.
 
 ## 🌍 Languages
 
@@ -188,14 +188,18 @@ There is no delivery step: merging into `main` is the publication. The ruleset o
   key, and a change of the page no longer touches code.
 - **Facts apart from sentences.** `profile.toml` decides what is shown and in which order; a language
   cannot add or drop a project. The check is then a comparison of keys.
-- **Pictures drawn here, not a wall of badges.** A row of badges from a service takes the place of the
-  content, has the colours of each brand and fails with the service. The technologies are capsules the
-  build draws, in the colours of the page. One badge per project stays, because it says something that
-  changes: the state of its checks.
+- **Pictures drawn here, no badge.** A row of badges from a service takes the place of the content, has
+  the colours of each brand and fails with the service. The technologies are capsules the build draws, in
+  the colours of the page. The page first had one badge per project, the state of its checks: it was the
+  only thing in another look, and the page of the project says it one click away.
 - **A name, not a logo.** A capsule holds the name of a technology. A logo would be a file to download
   and a trademark to follow, and forty of them would have forty colours.
-- **Every claim links its proof.** A practice of *How I work* names the file that shows it: the ruleset,
-  the hooks, the workflow.
+- **Who I am, then what I did.** The tiles and the rows at a glance are about me: the studies, the
+  languages, the projects, the awards. The apprenticeship is told once, under *Experience*, with the
+  missions of my CV.
+- **A claim links its proof.** The experience links the report that describes each mission, the
+  publication its repository. A stack lists what my CV, that report, the courses of the school and the
+  public repositories name.
 - **Every public repository, in two tiers.** The ones brought to the standard have a sentence and their
   technologies; the others have a line. A private repository is never listed.
 - **Standard library for the build.** `python -m tools.build --check` runs with Python alone; only the

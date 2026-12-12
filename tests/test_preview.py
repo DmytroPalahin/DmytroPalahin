@@ -97,10 +97,8 @@ def test_a_button_has_one_picture_per_theme_at_every_width(page: str) -> None:
             ) in page
 
 
-def test_a_page_loads_the_badges_and_nothing_else(page: str) -> None:
-    loaded: list[str] = re.findall(r'\ssrc(?:set)?="(?!data:)([^"]*)"', page)
-    assert loaded
-    assert all(address.startswith(f"{readme.SHIELDS}/") for address in loaded)
+def test_a_page_loads_nothing(page: str) -> None:
+    assert re.findall(r'\ssrc(?:set)?="(?!data:)([^"]*)"', page) == []
     for loader in ("<link", "@import", "url(", "<iframe"):
         assert loader not in page
 

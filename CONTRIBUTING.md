@@ -20,17 +20,16 @@ repository: how the page is built, checked and protected.
   hand fails CI: change `content/`, then build.
 - **Every language, one change.** English is the source. A change lands in `en.toml`, `fr.toml`, `ru.toml`
   and `ua.toml` in the same pull request: the build refuses a language that lacks a sentence.
-- **Facts that can be shown.** A project, a figure or a practice of the page points to its proof: a public
+- **Facts that can be shown.** A project, a figure or a mission of the page points to its proof: a public
   repository, a file, a document. A private repository is never listed.
 - **One look.** Every shape of the page is a picture the build draws, in the colours of
-  [`tools/draw.py`](tools/draw.py). The only pictures from a service are the badges of the checks, one
-  per project: no other badge, no logo, no statistics card.
+  [`tools/draw.py`](tools/draw.py). Nothing comes from a service: no badge, no logo, no statistics card.
 
 ## 📄 Changing the page
 
 | File | What it holds |
 | --- | --- |
-| [`content/profile.toml`](content/profile.toml) | what does not depend on the language: the roles and the capsules of the top, the links and the buttons, the repositories and their order, the technologies and the workflow of each one, the stack, the addresses of the proofs |
+| [`content/profile.toml`](content/profile.toml) | what does not depend on the language: the roles and the capsules of the top, the links and the buttons, the repositories and their order, the technologies of each one, the missions, the stack, the addresses of the proofs |
 | [`content/en.toml`](content/en.toml), `fr.toml`, `ru.toml`, `ua.toml` | the sentences of a language, one entry for each thing `profile.toml` lists |
 
 ```bash
@@ -47,11 +46,12 @@ make preview                                     # dist/preview/<language>.html,
   a sentence names a proof that `[evidence]` does not have, or when a line, a figure or a capsule is too
   wide for its picture.
 - A repository moves from **More repositories** to a group of **Projects** once it has its checks and
-  its documentation: move its name in `profile.toml`, with its technologies and the workflow of its
-  checks, and its sentence from `[more]` to `[projects]` in each language. Its badge shows the last run
-  of that workflow on `main`.
-- A sentence of **How I work** names its proof with `{name}`; `[evidence]` of `profile.toml` gives the
-  address of each name. A translation links the same proofs as the English sentence.
+  its documentation: move its name in `profile.toml`, with its technologies, and its sentence from
+  `[more]` to `[projects]` in each language.
+- A sentence of `[text]` or `[experience]` names its proof with `{name}`; `[evidence]` of `profile.toml`
+  gives the address of each name. A translation links the same proofs as the English sentence.
+- **At a glance** says who I am: its tiles and its rows do not repeat the experience. A row is a few
+  words, not a sentence.
 - The pictures take their words from four places. Sizes are in the module of each picture, colours in
   [`tools/draw.py`](tools/draw.py).
 

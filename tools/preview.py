@@ -5,8 +5,8 @@
 GitHub shows a README only once it is pushed. The preview shows it before: one page
 per language, in one file, with a button for the theme. A page chooses each picture
 the way a browser reads <picture>: the first <source> whose condition holds, else
-the <img>; so a mistake in the order of the sources shows here. The badges of the
-projects are the only pictures it loads from the network.
+the <img>; so a mistake in the order of the sources shows here. The pictures are
+inside the page: it loads nothing.
 
 The styles approximate the ones of github.com. They tell whether the page is
 readable and balanced, not where each pixel falls.

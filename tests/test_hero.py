@@ -123,10 +123,13 @@ def test_a_picture_is_drawn_in_the_colours_of_its_theme(
     assert background is not None
     assert background.attrib["fill"] == PALETTES[theme].canvas
     fills: dict[str | None, str] = {
-        span.text: span.attrib["fill"] for span in root.iter(f"{SVG}tspan")
+        node.text: node.attrib["fill"] for node in root.iter(f"{SVG}text")
     }
     assert fills[profile.name] == PALETTES[theme].ink
-    assert fills[f" · {english['place']}"] == PALETTES[theme].muted
+    assert fills[f"· {english['place']}"] == PALETTES[theme].muted
+    # the dot between two roles is gray, the roles are not
+    assert fills["·"] == PALETTES[theme].muted
+    assert fills[profile.roles[0]] == PALETTES[theme].ink
     assert f'fill="{PALETTES[theme].live}"' in svg
 
 
