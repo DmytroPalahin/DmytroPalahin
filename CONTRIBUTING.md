@@ -61,7 +61,7 @@ make preview                                     # dist/preview/<language>.html,
   | the top | `name`, `roles` and `skills` of `profile.toml`; `[hero]` of a language: the status, the place, the line of facts |
   | at a glance | `[glance]` of a language: `statement`, the paragraph and its bright words |
   | the stack | `[[stack]]` of `profile.toml`: the technologies of each area; `[stack]` of a language: the name of an area |
-  | a button | `[[buttons]]` of `profile.toml`: a word and a key of `[links]`; the CV is the one of the language |
+  | a button | `[[buttons]]` of `profile.toml`: a word and a key of `[links]`; the CV is the page of its project, in the language |
 
 - A new technology goes into one area of `[[stack]]`: the build writes it after the others and breaks
   the lines again. The table of widths ([`tools/advances.json`](tools/advances.json)) covers Latin and Cyrillic
