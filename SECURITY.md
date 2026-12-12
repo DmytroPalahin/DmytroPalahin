@@ -13,7 +13,8 @@ nothing.
 
 ## Supported versions
 
-Only the `main` branch is maintained: the repository has no releases.
+Only the `main` branch is maintained. GitHub shows its files: a release names a state of the page, not
+a version that is supported apart.
 
 ## Reporting a vulnerability
 
@@ -27,9 +28,12 @@ you prefer otherwise.
 
 - `main` only changes through a pull request whose checks passed, with signed commits. Nobody pushes to
   `main` directly; the owner alone can merge a pull request before its checks pass.
-- Every GitHub Action is pinned to a commit hash, and the token of a workflow run is read-only.
+- Every GitHub Action is pinned to a commit hash, and the token of a workflow run is read-only. One job
+  asks for more, to create a release from a version tag: it installs nothing and runs no third-party
+  action.
 - Secret scanning and push protection are on, and Dependabot proposes the security updates.
-- The repository stores no secret and publishes nothing by itself: GitHub shows the files of `main`.
+- The repository stores no secret. GitHub shows the files of `main`; a release is published by a
+  version tag only, and a tag `v*` is never moved or deleted.
 
 [CONTRIBUTING.md](CONTRIBUTING.md#-branch-and-tag-rules) describes the rules and the
 [settings](CONTRIBUTING.md#-security-settings).

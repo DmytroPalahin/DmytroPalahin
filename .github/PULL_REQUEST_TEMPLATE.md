@@ -24,4 +24,6 @@ For a change of the tooling (tools, workflows, hooks, settings):
 
 ## Documentation
 
-<!-- The documents that follow the change: CONTRIBUTING.md, docs/ARCHITECTURE.md. "None" is an answer. -->
+- [ ] `CHANGELOG.md` has a line for the change, under `## [Unreleased]`
+
+<!-- The other documents that follow the change: CONTRIBUTING.md, docs/ARCHITECTURE.md. "None" is an answer. -->

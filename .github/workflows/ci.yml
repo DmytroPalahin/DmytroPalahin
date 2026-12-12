@@ -1,7 +1,8 @@
 name: CI
 
 # The checks of the repository: the hooks on every file, the tests, and a build of the
-# preview of the READMEs. They run on every pull request and on main.
+# preview of the READMEs. They run on every pull request and on main, and on the
+# tagged commit of a release, called by release.yml.
 
 on:
   push:
@@ -10,6 +11,7 @@ on:
   # below, which must report on each one
   pull_request:
   workflow_dispatch: # manual run from the Actions tab
+  workflow_call: # release.yml: no release when a check fails
 
 permissions: {} # each job asks for what it needs
 
@@ -21,6 +23,8 @@ env:
   UV_LOCKED: "1" # uv uses the versions of uv.lock and fails if it is out of date
 
 concurrency:
+  # called by release.yml, this group reads "Release-<ref>": the group of release.yml
+  # must not be the same name, in any case of letters, or GitHub cancels the run
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
@@ -125,7 +129,7 @@ jobs:
           if-no-files-found: error
 
   # One result for the whole run: the only check required to merge into main. The jobs
-  # above can be renamed or split without touching the ruleset.
+  # above can be renamed or split without touching the ruleset of main.
   ci:
     name: CI # named in .github/rulesets/main.json: both change together
     needs: [lint, test, preview]

@@ -10,6 +10,7 @@ repository: how the page is built, checked and protected.
 | change the page | [Ground rules](#-ground-rules), [Changing the page](#-changing-the-page), [Issues and pull requests](#-issues-and-pull-requests) |
 | work on the tooling | [Development setup](#-development-setup), [Automation](#-automation), [Dependencies](#-dependencies) |
 | write a commit | [Commit messages](#-commit-messages) |
+| make a release | [Changelog and releases](#-changelog-and-releases) |
 | understand a refusal of GitHub | [Branch and tag rules](#-branch-and-tag-rules), [Security settings](#-security-settings) |
 | get out of an error | [Troubleshooting](#-troubleshooting) |
 
@@ -107,6 +108,7 @@ make test                                        # the tests; make coverage adds
 make build                                       # the READMEs and their pictures, from content/
 make preview                                     # dist/preview/<language>.html
 make social                                      # social-preview/social-preview-{dark,light}.png
+make notes VERSION=v1.0.0                        # the notes of a release, from CHANGELOG.md
 make help                                        # every target
 ```
 
@@ -132,7 +134,7 @@ them on every file.
 | pre-commit-hooks | YAML, TOML and JSON that parse; no merge marker, no private key, no file over 1 MB; LF endings, one newline at the end of a file, no trailing space |
 | markdownlint-cli2 | the Markdown rules of [`.markdownlint-cli2.yaml`](.markdownlint-cli2.yaml) |
 | check-jsonschema | the workflows and `dependabot.yml` against the schemas of GitHub |
-| actionlint | the syntax and the expressions of the workflows, and the shell of their `run` steps, with shellcheck |
+| actionlint | the syntax and the expressions of the workflows, and the shell of their `run` steps, with shellcheck; [`actionlint.yaml`](.github/actionlint.yaml) holds its one exception, the way `release.yml` calls `ci.yml` |
 | ruff check, ruff format | the Python code: errors, style, formatting |
 | ty | the types |
 | pytest | the tests, when a file they read changes |
@@ -164,6 +166,8 @@ git switch main && git pull                      # 7. main, with the merge
   maintainer merges.
 - The pull request names the issue it closes (`Closes #123`).
 - Run `make check` before the push, then fill in the template of the pull request.
+- The pull request adds a line to [CHANGELOG.md](CHANGELOG.md), under `## [Unreleased]`:
+  [Changelog and releases](#-changelog-and-releases) says how.
 - CI builds the preview of the READMEs for every pull request: download it from the artifacts of the run
   to read the page before the merge.
 
@@ -176,6 +180,7 @@ before a commit, then CI on a pull request.
 | --- | --- | --- |
 | Before each commit, on the files of the commit | the [pre-commit hooks](#pre-commit-hooks), once `make setup` has installed them | [`.pre-commit-config.yaml`](.pre-commit-config.yaml) |
 | On every pull request, and on each push to `main` | **Lint**: the hooks on every file, and the messages of the commits of the pull request; **Test**: the tests, with the coverage of `tools/` in the summary of the run; **Preview of the READMEs**: the generated files are up to date, and the preview is kept 14 days with the run; **CI**: one result for the whole run, [required to merge](#-branch-and-tag-rules) | [`ci.yml`](.github/workflows/ci.yml) |
+| On a version tag (`vX.Y.Z`) | the jobs of CI on the tagged commit and, once they all passed, **Publish the release**: the [release](#-changelog-and-releases) of the version, with its notes from `CHANGELOG.md` and the two images of the social preview | [`release.yml`](.github/workflows/release.yml) |
 | On a pull request that changes a Markdown file, and every Monday | the links and the anchors of the Markdown files, with lychee; [`.lychee.toml`](.lychee.toml) lists the few addresses it leaves out | [`links.yml`](.github/workflows/links.yml) |
 | On the 1st and the 15th of the month | Dependabot: pull requests for the GitHub Actions, the Python packages and the hooks | [`dependabot.yml`](.github/dependabot.yml) |
 
@@ -187,10 +192,14 @@ before a commit, then CI on a pull request.
 - Every action of the workflows is pinned to a commit hash, with its version in a comment
   (`uses: actions/checkout@<hash> # v7.0.1`): a tag can be moved to other code, a commit cannot. `make test`
   checks it, and GitHub refuses a run that calls an action by tag ([Security settings](#-security-settings)).
-- Each workflow starts with `permissions: {}`, and each job asks for what it needs: here, to read the
-  repository.
+- Each workflow starts with `permissions: {}`, and each job asks for what it needs: to read the
+  repository, and for one job of `release.yml` to write, since it creates a release.
+- The workflows are checked like the code: actionlint and zizmor are two of the
+  [hooks](#pre-commit-hooks), and `make test` reads `release.yml`, which only runs on a tag: a
+  mistake in it shows before the tag.
 - Nothing is deployed: GitHub shows the files of `main`. The READMEs and the pictures are committed, and
-  CI only checks that they are the ones `content/` builds.
+  CI only checks that they are the ones `content/` builds. A release puts nothing on the page: it
+  names a state of it.
 - A run that fails sends an email; the **Actions** tab shows the failing step and its output. CI and Links
   can also be started by hand from that tab.
 
@@ -264,7 +273,7 @@ their reference, and `make github-settings` applies them.
 | Dependabot security updates | a pull request as soon as a dependency has a known vulnerability, without waiting for the scheduled run | **Advanced Security > Dependabot security updates** |
 | Private vulnerability reporting | the form [`SECURITY.md`](SECURITY.md) sends a reporter to: the report stays private until the fix is merged | **Advanced Security > Private vulnerability reporting** |
 | Require actions to be pinned to a full-length commit SHA | GitHub refuses a run whose workflow calls an action by tag or by branch | **Actions > General > Actions permissions** |
-| Workflow permissions: Read repository contents and packages permissions | the token of a run can only read the repository, unless a job asks for more | **Actions > General > Workflow permissions** |
+| Workflow permissions: Read repository contents and packages permissions | the token of a run can only read the repository, unless a job asks for more: `contents: write`, in the job that publishes a release only | **Actions > General > Workflow permissions** |
 | Allow GitHub Actions to create and approve pull requests: off | no workflow can open a pull request or approve one | **Actions > General > Workflow permissions** |
 
 - All seven are free for a public repository. The security updates need **Dependabot alerts**, on as well.
@@ -326,6 +335,7 @@ short summary in English, in the imperative. The form is that of
 | 🎨 | `style` | formatting, no change of meaning | `🎨 style(tools): wrap the comments at 88 columns` |
 | 👷 | `build`, `ci` | the `Makefile` and the dependencies; the workflows, the hooks and Dependabot | `👷 ci(workflows): upload the preview of the READMEs` |
 | 🔧 | `chore` | configuration and housekeeping | `🔧 chore(editorconfig): take the template` |
+| 🚀 | `chore(release)` | the commit of a release | `🚀 chore(release): v1.0.0` |
 | ⏪ | `revert` | a revert | `⏪ revert(content): restore the former title` |
 
 | Scope | What it covers |
@@ -340,6 +350,7 @@ short summary in English, in the imperative. The form is that of
 | `git`, `editorconfig`, `markdownlint`, `lychee` | the `.gitignore` and `.gitattributes` of the repository; `.editorconfig`; the rules of markdownlint; the settings of lychee |
 | `workflows`, `dependabot`, `rulesets` | the workflows, or one of them by its name; `dependabot.yml`; the rulesets |
 | `github` | the issue forms, the template of a pull request, `CODEOWNERS` |
+| `release` | the commit that gives `CHANGELOG.md` the heading of a version |
 
 - One topic per commit: several small commits rather than one large one. A change of `content/` goes with
   the READMEs and the pictures it builds, in one commit.
@@ -349,6 +360,68 @@ short summary in English, in the imperative. The form is that of
   the second line is empty. The emoji and the scope are not required by it: `fix: …` from a contributor
   passes. The messages Git writes itself (`Merge …`, `Revert "…"`, `fixup! …`) pass too.
 - Published history is never rewritten to change a message.
+
+## 📓 Changelog and releases
+
+[CHANGELOG.md](CHANGELOG.md) lists what changes for a reader of the page or for someone who works on
+the repository: the content and the look of the page, the commands and the checks. Its format is
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+- With each change, add a line under `## [Unreleased]`, in the group that fits: `Added`, `Changed`,
+  `Removed` or `Fixed`.
+- Write the line for someone who did not follow the work: what changed and why, in a sentence. The
+  commits keep the details.
+- `make test` checks the form of the file: the heading of each section, the order of the versions, the
+  names of the groups.
+
+### Versions
+
+GitHub shows the files of `main`: a change is on the page as soon as it is merged, release or not. A
+version names a state of the page, and dates it.
+
+| Number | When | Example |
+| --- | --- | --- |
+| `MAJOR` | a new look or a new structure of the page | the page rebuilt from data files, `v1.0.0` |
+| `MINOR` | a new section, new content, a new command or check | a project added to the page |
+| `PATCH` | wording and small fixes | a date corrected, a translation, a bug of a tool |
+
+### Make a release
+
+```bash
+# 1. main is up to date and passes every check
+git switch main && git pull
+make check
+# 2. on a branch: in CHANGELOG.md, rename "## [Unreleased]" to "## [vX.Y.Z] - YYYY-MM-DD",
+#    and write a new "## [Unreleased]" above it
+git switch -c release/vX.Y.Z
+make notes VERSION=vX.Y.Z                        # the notes, as the release will show them
+git add CHANGELOG.md
+git commit -m "🚀 chore(release): vX.Y.Z"
+git push -u origin release/vX.Y.Z
+# 3. the pull request; once CI is green, merge it
+gh pr create --fill
+gh pr merge --merge --delete-branch
+# 4. tag the merge commit on main and push the tag
+git switch main && git pull
+git log -1                                       # the commit the tag will name, for good
+git tag vX.Y.Z
+git push origin vX.Y.Z
+# -> the Release workflow runs the checks of CI on the tag, then publishes the release
+```
+
+- A release needs no issue: its pull request holds one commit, the new heading of `CHANGELOG.md`.
+- The notes of the release are the section of `CHANGELOG.md` whose heading names the tag
+  (`## [v1.0.0] - 2026-12-12` for `v1.0.0`). Without that section the Release workflow fails, and nothing
+  is published.
+- The release holds `social-preview-dark.png` and `social-preview-light.png`, the top of the page as
+  that version draws it: run `make social` before the release when the top changed.
+- The workflow publishes with `gh release create`, the GitHub CLI of the runner, and reads the notes
+  with the Python of the runner: no third-party action runs and nothing is installed in the only job
+  that can write. It stops when the tag is not on GitHub, and a release that exists is not overwritten.
+- A release tag cannot be moved or deleted afterwards ([ruleset](#-branch-and-tag-rules)): one on the
+  wrong commit stays, and the fix gets the next `PATCH` version.
+- The release tags are not signed: their ruleset protects them.
+- A change of the tooling or of a document can wait in `[Unreleased]` for the next release.
 
 ## 🩹 Troubleshooting
 
@@ -363,5 +436,6 @@ short summary in English, in the imperative. The form is that of
 | the repository is in iCloud Drive, and the environment is slow or loses files | a folder whose name ends in `.nosync` is not synced: `uv venv .venv.nosync`, then `ln -s .venv.nosync .venv`; `.gitignore` lists both |
 | GitHub refuses a push to `main` | [the ruleset of `main`](#-branch-and-tag-rules): push a branch and open a pull request |
 | GitHub refuses to move or to delete a tag `v*` | [the ruleset of the tags](#-branch-and-tag-rules): a tag stays where it is, the fix takes the next number |
+| the *Release* workflow fails with `CHANGELOG.md has no section '## [vX.Y.Z] - YYYY-MM-DD'` | the tag names a version the file does not have, and nothing was published: give the section its heading in a pull request, then tag the next `PATCH` version |
 | a pull request cannot be merged: "Commits must have verified signatures" | [sign the commits](#signed-commits) of the branch |
 | the *Links* workflow no longer runs | GitHub pauses a scheduled workflow after 60 days without a commit: `gh workflow enable links.yml` |

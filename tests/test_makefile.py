@@ -106,3 +106,11 @@ def test_ci_runs_the_commands_a_contributor_runs() -> None:
     )
     called: list[str] = [call["name"] for call in CALL.finditer(string=workflow)]
     assert called == ["lint", "commits", "coverage", "build-check", "preview"]
+
+
+def test_a_release_reads_its_notes_with_the_command_of_a_contributor() -> None:
+    """`make notes` before the tag shows what the workflow will publish."""
+    workflow: str = (ROOT / ".github" / "workflows" / "release.yml").read_text(
+        encoding="utf-8"
+    )
+    assert [call["name"] for call in CALL.finditer(string=workflow)] == ["notes"]

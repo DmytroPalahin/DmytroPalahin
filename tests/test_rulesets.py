@@ -16,6 +16,7 @@ from tools import ROOT
 
 RULESETS: Path = ROOT / ".github" / "rulesets"
 WORKFLOW: Path = ROOT / ".github" / "workflows" / "ci.yml"
+RELEASE: Path = ROOT / ".github" / "workflows" / "release.yml"
 # the app of GitHub Actions: a status of the same name sent by another tool does not
 # count
 GITHUB_ACTIONS = 15368
@@ -122,3 +123,18 @@ def test_a_release_tag_is_never_moved_or_deleted() -> None:
     )
     # nobody steps over the rule, the owner included
     assert tags["bypass_actors"] == []
+
+
+def test_a_tag_that_publishes_a_release_is_protected() -> None:
+    """release.yml starts on the tags vX.Y.Z: the ruleset holds every tag v*."""
+    started: re.Match[str] | None = re.search(
+        pattern=r'^    tags: \["(?P<tags>[^"]+)"\]',
+        string=RELEASE.read_text(encoding="utf-8"),
+        flags=re.MULTILINE,
+    )
+    assert started, "release.yml starts on no tag"
+    assert started["tags"].startswith("v")
+    included: list[str] = ruleset(name="release-tags.json")["conditions"]["ref_name"][
+        "include"
+    ]
+    assert included == ["refs/tags/v*"]
