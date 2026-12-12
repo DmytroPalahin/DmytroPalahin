@@ -56,8 +56,8 @@ class Palette:
 
 # The grays and the green are the ones of the pages of GitHub, in its light and in
 # its dark theme: a card is the inset of its page, its text the text of the page.
-# No other colour: the action of the page is a box of ink, not of a blue, and a
-# headline is written in that ink from its first row to its last.
+# No other colour: a button is a small card with its word in ink, not a box of a
+# blue, and a headline is written in that ink from its first row to its last.
 PALETTES: dict[str, Palette] = {
     "light": Palette(
         canvas="#f6f8fa",
