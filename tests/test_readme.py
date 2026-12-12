@@ -3,11 +3,11 @@ import re
 
 import pytest
 
-from tools import ROOT, glance, hero, readme, stack
+from tools import glance, hero, readme, stack
 from tools.content import Profile, Texts, load_all_texts, load_profile
 from tools.languages import DEFAULT, LANGUAGES
 
-SECTIONS: tuple[str, ...] = ("glance", "stack", "projects", "experience", "practices")
+SECTIONS: tuple[str, ...] = ("glance", "stack", "projects", "experience")
 PICTURES: tuple[str, ...] = (hero.KIND, glance.KIND, stack.KIND)
 PICTURE: re.Pattern[str] = re.compile(
     r"<p>\n<picture>\n(.*?)</picture>\n</p>", re.DOTALL
@@ -46,16 +46,6 @@ def skeleton(page: str) -> list[str]:
         else:
             kinds.append(first if first in ("", "##", "###", "-", "---") else "text")
     return kinds
-
-
-def badge(repo: str, workflow: str, profile: Profile) -> str:
-    """The badge of the checks of a repository, as a page writes it."""
-    return (
-        f'<a href="{profile.repo_url(repo=repo)}/actions/workflows/{workflow}">'
-        f'<img src="{readme.SHIELDS}/github/actions/workflow/status/{profile.github}'
-        f"/{repo}/{workflow}?branch=main&amp;label=CI&amp;logo=githubactions"
-        f'&amp;logoColor=white" alt="CI: {repo}"></a>'
-    )
 
 
 def test_every_language_has_the_same_structure(pages: dict[str, str]) -> None:
@@ -193,17 +183,14 @@ def test_the_projects_are_one_table_with_a_row_for_each_group(
         ) == [texts[code]["groups"][group.key] for group in profile.groups]
 
 
-def test_a_project_has_its_checks_its_sentence_and_its_stack(
+def test_a_project_has_its_name_its_sentence_and_its_stack(
     pages: dict[str, str], profile: Profile, texts: dict[str, Texts]
 ) -> None:
     for code, page in pages.items():
         for project in profile.projects:
             address: str = profile.repo_url(repo=project.repo)
-            state: str = badge(
-                repo=project.repo, workflow=project.checks, profile=profile
-            )
             assert (
-                f'<tr><td><a href="{address}"><b>{project.repo}</b></a><br>{state}</td>'
+                f'<tr><td><a href="{address}"><b>{project.repo}</b></a></td>'
                 f"<td>{texts[code]['projects'][project.repo]}<br>"
                 f"{readme.chips(names=project.stack)}</td></tr>\n"
             ) in page
@@ -238,15 +225,14 @@ def test_another_repository_takes_one_line(
             ) in page
 
 
-def test_the_badges_are_the_only_pictures_from_elsewhere(
-    pages: dict[str, str], profile: Profile
+def test_every_picture_of_a_page_is_a_file_of_the_repository(
+    pages: dict[str, str],
 ) -> None:
-    service: str = f"{readme.SHIELDS}/github/actions/workflow/status/{profile.github}/"
     for page in pages.values():
-        remote: list[str] = re.findall(r'<img src="(https?://[^"]*)"', page)
-        # one per project, and the one of this repository
-        assert len(remote) == len(profile.projects) + 1
-        assert all(address.startswith(service) for address in remote)
+        shown: list[str] = re.findall(r'\ssrc(?:set)?="([^"]*)"', page)
+        assert shown
+        # no badge, no statistics card, no logo from a service
+        assert all(address.startswith("assets/") for address in shown)
         assert "![" not in page
 
 
@@ -269,15 +255,25 @@ def test_every_proof_has_its_address(pages: dict[str, str], profile: Profile) ->
             assert f"]({address})" in page
 
 
-def test_a_page_ends_with_how_it_is_made_and_its_own_checks(
+def test_the_experience_opens_with_the_role_and_what_it_covered(
     pages: dict[str, str], profile: Profile, texts: dict[str, Texts]
 ) -> None:
-    assert (ROOT / ".github" / "workflows" / readme.CHECKS).is_file()
-    state: str = badge(repo=profile.github, workflow=readme.CHECKS, profile=profile)
+    for code, page in pages.items():
+        entries: dict[str, str] = texts[code]["experience"]
+        summary: str = entries["summary"].format_map(profile.evidence)
+        assert (
+            f"## {texts[code]['headings']['experience']}\n\n{entries['role']}\n\n"
+            f"{summary}\n\n- "
+        ) in page
+
+
+def test_a_page_ends_with_how_it_is_made(
+    pages: dict[str, str], profile: Profile, texts: dict[str, Texts]
+) -> None:
     for code, page in pages.items():
         made: str = texts[code]["text"]["footer"].format_map(profile.evidence)
         assert page.endswith(
-            f'\n\n---\n\n<div align="center">\n\n<sub>{made}</sub>\n\n{state}\n\n</div>\n'
+            f'\n\n---\n\n<div align="center">\n\n<sub>{made}</sub>\n\n</div>\n'
         )
 
 
