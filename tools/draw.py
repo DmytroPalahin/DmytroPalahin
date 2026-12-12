@@ -35,6 +35,8 @@ FONTS = (
 # where the baseline of a word is, under the middle of its capsule, as a part of the
 # size of the type
 BASELINE = 0.35
+# how much of its width a line has on the left of its `x`, by anchor
+BEFORE: dict[str, float] = {"start": 0, "middle": 0.5}
 
 
 @dataclass(frozen=True)
@@ -134,16 +136,32 @@ def path_of(kind: str, name: str, theme: str, layout: str = LAYOUTS[0]) -> Path:
 
 
 def rich(runs: Sequence[Run], x: float, y: float, kind: Type, anchor: str) -> str:
-    """A line of several colours, at the width `tools.typeset` gives it."""
+    """A line of several colours, at the width `tools.typeset` gives it.
+
+    `anchor` says what `x` is: the left end of the line, or its middle. Each colour
+    is a <text> of its own, written from its left end at its own width: Safari
+    gives the `textLength` of a line to each <tspan> inside it, and a line placed
+    by its middle then leaves its place. The spaces around a colour are room
+    before and after it, since an SVG drops the spaces at the ends of a <text>.
+    A line of several colours is a group without attribute.
+    """
     line: str = "".join(run.words for run in runs)
-    spans: str = "".join(
-        f'<tspan fill="{run.fill}">{escape(run.words)}</tspan>' for run in runs
-    )
-    return (
-        f'<text x="{number(x)}" y="{number(y)}" font-size="{number(kind.size)}"'
-        f' font-weight="{kind.weight}" text-anchor="{anchor}"'
-        f' textLength="{number(width_of(line=line, kind=kind))}">{spans}</text>'
-    )
+    left: float = x - BEFORE[anchor] * width_of(line=line, kind=kind)
+    parts: list[str] = []
+    for run in runs:
+        words: str = run.words.strip(" ")
+        if words:
+            indent: str = run.words[: len(run.words) - len(run.words.lstrip(" "))]
+            start: float = left + width_of(line=indent, kind=kind)
+            parts.append(
+                f'<text x="{number(start)}" y="{number(y)}"'
+                f' font-size="{number(kind.size)}" font-weight="{kind.weight}"'
+                f' fill="{run.fill}"'
+                f' textLength="{number(width_of(line=words, kind=kind))}">'
+                f"{escape(words)}</text>"
+            )
+        left += width_of(line=run.words, kind=kind)
+    return parts[0] if len(parts) == 1 else f"<g>{''.join(parts)}</g>"
 
 
 def text(
