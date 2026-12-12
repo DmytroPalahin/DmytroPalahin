@@ -1,8 +1,8 @@
 """The picture at the top of a README: who I am, as a product page says it.
 
 A status, the name in small type, then the roles as the headline: large, one
-to a row, lit from above, so that the first one is the brightest. Under them a
-line of facts and a line of skills, and a thin light at the foot of the card. Each language has four
+to a row, the three in one ink. Under them a line of facts and a line of
+skills, and a thin light at the foot of the card. Each language has four
 pictures: a light and a dark theme, each in a wide layout and in a narrow one for
 a phone. The README chooses between them with <picture>; see `tools.readme`.
 
@@ -15,7 +15,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from tools.draw import PALETTES, Run, card, disc, document, metal, number, rich, text
+from tools.draw import PALETTES, Run, card, disc, document, number, rich, text
 from tools.typeset import Type, balanced, joined, width_of
 
 if TYPE_CHECKING:
@@ -31,8 +31,7 @@ SEPARATOR = " · "
 DOT = 0.28
 HALO = 0.54
 DOT_ROOM = 1.6
-# the names of the gradients of a picture
-METAL = "metal"
+# the names of the gradients of the light at the foot of the card
 BEAM = "beam"
 BEAM_HALO = "beam-halo"
 
@@ -234,11 +233,8 @@ def problems(code: str, profile: Profile, entries: dict[str, Any]) -> list[str]:
     return found
 
 
-def gradients(shape: Shape, plan: Plan, palette: Palette) -> list[str]:
-    """What the headline and the light are filled with."""
-    middle: float = shape.width / 2
-    top: float = plan.headline_y - shape.headline.size
-    bottom: float = plan.headline_y + (len(plan.headline) - 1) * shape.headline_leading
+def gradients(palette: Palette) -> list[str]:
+    """What the light at the foot of the card is filled with."""
     fading: str = (
         f'<stop offset="0" stop-color="{palette.beam}" stop-opacity="0"/>'
         f'<stop offset="0.5" stop-color="{palette.beam}"/>'
@@ -250,9 +246,6 @@ def gradients(shape: Shape, plan: Plan, palette: Palette) -> list[str]:
     )
     return [
         "<defs>",
-        # the light falls straight down the headline: from above its first row to
-        # the baseline of its last, the roles in the order profile.toml gives them
-        metal(key=METAL, palette=palette, start=(middle, top), end=(middle, bottom)),
         f'<linearGradient id="{BEAM}">{fading}</linearGradient>',
         f'<radialGradient id="{BEAM_HALO}">{glowing}</radialGradient>',
         "</defs>",
@@ -326,7 +319,7 @@ def render(
     shape: Shape = SHAPES[layout]
     plan: Plan = plan_of(profile=profile, entries=entries, layout=layout)
     body: list[str] = [
-        *gradients(shape=shape, plan=plan, palette=palette),
+        *gradients(palette=palette),
         card(
             width=shape.width,
             height=plan.height,
@@ -347,7 +340,8 @@ def render(
             y=plan.headline_y,
             leading=shape.headline_leading,
             kind=shape.headline,
-            fill=f"url(#{METAL})",
+            # a role is not above another: the three have the ink of the name
+            fill=palette.ink,
             shape=shape,
         ),
         *lines(

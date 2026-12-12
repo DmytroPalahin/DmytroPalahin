@@ -7,7 +7,7 @@ from tests.pictures import SVG, boxes, parsed, spans, title, written
 from tools.content import Profile, Texts, load_all_texts, load_profile
 from tools.draw import LAYOUTS, PALETTES, THEMES
 from tools.hero import (
-    METAL,
+    BEAM,
     SHAPES,
     Plan,
     label_of,
@@ -163,7 +163,7 @@ def test_a_picture_is_drawn_in_the_colours_of_its_theme(
 
 @pytest.mark.parametrize("layout", LAYOUTS)
 @pytest.mark.parametrize("theme", THEMES)
-def test_the_headline_has_the_grays_of_a_metal(
+def test_the_roles_are_written_in_one_ink(
     theme: str, layout: str, profile: Profile, english: dict[str, Any]
 ) -> None:
     svg: str = render(profile=profile, entries=english, theme=theme, layout=layout)
@@ -172,22 +172,10 @@ def test_the_headline_has_the_grays_of_a_metal(
     fills: dict[str | None, str] = {
         node.text: node.attrib["fill"] for node in root.iter(f"{SVG}text")
     }
-    assert {fills[line] for line in plan.headline} == {f"url(#{METAL})"}
-    (gradient,) = (
-        node for node in root.iter(f"{SVG}linearGradient") if node.attrib["id"] == METAL
-    )
-    assert [stop.attrib["stop-color"] for stop in gradient] == [
-        colour for _, colour in PALETTES[theme].metal
-    ]
-    # one gradient for the rows: from above the first one to the baseline of the last,
-    # straight down the middle of the card
-    shape = SHAPES[layout]
-    assert float(gradient.attrib["x1"]) == shape.width / 2
-    assert float(gradient.attrib["x2"]) == shape.width / 2
-    assert float(gradient.attrib["y1"]) == plan.headline_y - shape.headline.size
-    assert float(gradient.attrib["y2"]) == (
-        plan.headline_y + (len(plan.headline) - 1) * shape.headline_leading
-    )
+    # no role is brighter than another: the three have the ink of the name
+    assert {fills[line] for line in plan.headline} == {PALETTES[theme].ink}
+    # the only gradient left along a line is the light at the foot of the card
+    assert [node.attrib["id"] for node in root.iter(f"{SVG}linearGradient")] == [BEAM]
 
 
 @pytest.mark.parametrize("layout", LAYOUTS)

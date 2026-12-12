@@ -6,6 +6,20 @@ The page has no version: GitHub shows the files of `main`, and merging a pull re
 An entry is therefore dated by the day of its merge and names its issue. The sections are the ones of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): Added, Changed, Removed, Fixed.
 
+## 2026-12-12 · The roles in one colour
+
+[#29](https://github.com/DmytroPalahin/DmytroPalahin/issues/29)
+
+### Changed
+
+- The three roles of the headline have one colour, the ink of the name above them. Lit from above,
+  *Analytics* was gray and read as the least of the three.
+- The two images of the social preview are drawn again.
+
+### Removed
+
+- The gradient of the headline and its grays: the palette holds what a picture uses.
+
 ## 2026-12-12 · Buttons of its own
 
 [#27](https://github.com/DmytroPalahin/DmytroPalahin/issues/27)

@@ -11,8 +11,8 @@ manual: the commands, the rules of the repository, the settings of GitHub.
   language adds its sentences. No language can fall behind unnoticed.
 - **A page that reads well everywhere.** GitHub in a light or a dark theme, a computer or a phone, the
   website or the mobile applications.
-- **A look of its own.** A card darker or grayer than its page, large type, a headline lit from above,
-  almost no frame. The manner recalls a product page, without its colours or its phrases: the grays are
+- **A look of its own.** A card darker or grayer than its page, large type in one ink, almost no
+  frame. The manner recalls a product page, without its colours or its phrases: the grays are
   the ones of GitHub. My LinkedIn banner and my CV have another look, and keep it.
 - **Little to break.** Every shape of the page is a picture of the repository: no statistics card, no
   badge, no image hosted elsewhere, no font to load. The page asks nothing of another site.
@@ -37,7 +37,7 @@ tools/
   languages.py          the languages: code, name, README, file of sentences
   content.py            reads content/ into typed records, and lists what the files disagree on
   typeset.py            the width of a text and the breaking of a line, from advances.json
-  draw.py               the two palettes and the shapes of a picture: a card, a line, a metal
+  draw.py               the two palettes and the shapes of a picture: a card, a line, a dot
   hero.py glance.py stack.py buttons.py    the pictures of a README, as SVG
   readme.py             the Markdown of a README
   build.py              writes the READMEs and the pictures; --check compares instead
@@ -84,8 +84,8 @@ fails a hook, a test and a job of CI.
 
 ### The pictures
 
-GitHub removes the styles of a README: a rounded card, large type, a headline in the grays of a metal
-or a button can only be a picture. The page has four kinds of them, in one look.
+GitHub removes the styles of a README: a rounded card, large type, a line in two colours or a button
+can only be a picture. The page has four kinds of them, in one look.
 
 | Picture | Module | What it shows |
 | --- | --- | --- |
@@ -95,15 +95,13 @@ or a button can only be a picture. The page has four kinds of them, in one look.
 | a button | `tools.buttons` | the CV as a box full of ink; LinkedIn and the email as small cards with a hairline |
 
 - **One look, written once.** `tools.draw` holds the two palettes and the shapes every picture is made
-  of: a card, a line of text, the grays of a metal over a headline.
+  of: a card, a line of text in one colour or in several, the dot of a status.
 - **The grays of the page around.** A card is the inset of a page of GitHub in its theme, its text has
   the grays of the text of that page, and the dot of the status its green: a picture belongs to the
   page it is shown on, in place of bringing the colours of another site.
 - **A headline, not a frame.** The top has no capsule and no border: the name is small, the roles are
-  the largest type of the page, one to a row, and one gradient goes down their rows: the light falls
-  from above, so the first role is the brightest and the last one the grayest. The order of
-  `profile.toml` is what a reader sees first. A thin light at the foot of the card is all the
-  decoration.
+  the largest type of the page, one to a row, the three in the ink of the name: a role lit less than
+  another would read as a lesser one. A thin light at the foot of the card is all the decoration.
 - **Four pictures per language.** A light and a dark theme, each in a wide layout (880 px) and a narrow
   one (360 px). At these widths a picture is shown at its own size, so its type keeps the sizes of
   `SHAPES`: a picture scaled down from a computer to a phone would have a name of 15 px. A button says the
