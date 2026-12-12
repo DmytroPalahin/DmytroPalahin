@@ -6,6 +6,23 @@ The page has no version: GitHub shows the files of `main`, and merging a pull re
 An entry is therefore dated by the day of its merge and names its issue. The sections are the ones of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): Added, Changed, Removed, Fixed.
 
+## 2026-12-12 · A sentence and four facts at a glance
+
+[#35](https://github.com/DmytroPalahin/DmytroPalahin/issues/35)
+
+### Changed
+
+- The block at a glance says what I build in one sentence of large type, then gives four facts in a
+  row, each a small gray name above its words: the place, the way of working, the degree, the
+  languages. On a phone the facts are one under the other. It was one centred paragraph in two
+  colours, where no fact had a place of its own.
+- `profile.toml` lists the facts of the block; a language names each one and gives its words. A
+  language that misses a fact, and facts too wide for their row, stop the build.
+
+### Removed
+
+- The asterisks that marked the bright words of a statement.
+
 ## 2026-12-12 · A stack easier to read
 
 [#33](https://github.com/DmytroPalahin/DmytroPalahin/issues/33)
