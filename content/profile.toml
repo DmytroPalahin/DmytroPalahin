@@ -40,21 +40,22 @@ more = [
 email = "dmytro.palahin@gmail.com"
 linkedin = "https://www.linkedin.com/in/dmytro-palahin/"
 
-# The CV of cv-latex exists in English and in French: a language without its own PDF links
-# the English one.
+# The page of the project of the CV, cv-latex: it shows the CV and offers its PDF in each
+# of its languages, where the address of a PDF would start a download. That project has a
+# page in English and one in French: a language without its own links the English one.
 [cv]
-en = "https://github.com/DmytroPalahin/cv-latex/raw/main/src/en/cv-dmytro-palahin-en.pdf"
-fr = "https://github.com/DmytroPalahin/cv-latex/raw/main/src/fr/cv-dmytro-palahin-fr.pdf"
+en = "https://github.com/DmytroPalahin/cv-latex"
+fr = "https://github.com/DmytroPalahin/cv-latex/blob/main/README.fr.md"
 
 # ---- buttons ----
 # The buttons under the picture of the top, in their order. `link` is a key of [links], or
-# "cv" for the CV of the language of the page; it also names the picture of the button. A
-# button says the same word in every language. The main one is the action of the page, a
-# box full of ink; the others are quiet, a small card with a hairline.
+# "cv" for the page of the CV in the language of the reader; it also names the picture of
+# the button. A button says the same word in every language. The main one is the action of
+# the page, a box full of ink; the others are quiet, a small card with a hairline.
 
 [[buttons]]
 link = "cv"
-label = "Download CV"
+label = "View CV"
 primary = true
 
 [[buttons]]

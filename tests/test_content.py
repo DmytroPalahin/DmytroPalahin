@@ -190,7 +190,9 @@ def test_a_repository_has_its_address(profile: Profile) -> None:
     )
 
 
-def test_a_language_without_its_cv_links_the_english_one(profile: Profile) -> None:
+def test_a_language_without_its_page_of_the_cv_links_the_english_one(
+    profile: Profile,
+) -> None:
     assert profile.cv_url(language=by_code(code="fr")) == profile.cv["fr"]
     assert profile.cv_url(language=by_code(code="ru")) == profile.cv["en"]
     assert profile.cv_url(language=by_code(code="ua")) == profile.cv["en"]

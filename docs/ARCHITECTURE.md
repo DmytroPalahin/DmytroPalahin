@@ -118,6 +118,10 @@ can only be a picture. The page has four kinds of them, in one look.
   the action of the page, the only box full of ink; LinkedIn and the email are quiet, a small card
   with a hairline. No colour says it: the page has its grays and the green of a status, and a button
   has rounded corners, not the half circles of a capsule.
+- **The CV is shown, not downloaded.** Its button opens the page of the project of the CV, which
+  shows the CV and offers its PDF in each of its languages. The address of a PDF would start a
+  download without a word, and hand the English file to the reader of a page that has no CV of its
+  own.
 - **The fonts of the system.** GitHub serves the SVG of a repository with a policy that blocks web fonts
   and scripts: a picture loads nothing, and names the same fonts as the page around it.
 - **A text is measured without a browser.** A line is broken where the next word no longer fits, and

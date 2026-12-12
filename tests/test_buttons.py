@@ -5,7 +5,7 @@ from tools.buttons import LINE, SHAPES, Shape, render, width_of_button
 from tools.content import Button, load_profile
 from tools.draw import LAYOUTS, PALETTES, THEMES, Palette
 
-MAIN: Button = Button(link="cv", label="Download CV", primary=True)
+MAIN: Button = Button(link="cv", label="View CV", primary=True)
 OTHER: Button = Button(link="email", label="Email", primary=False)
 # what the page of GitHub leaves the buttons on a phone 360 pixels wide, and the
 # space a README puts between two pictures
@@ -23,7 +23,9 @@ def test_the_buttons_of_a_phone_stay_on_one_row() -> None:
         width_of_button(button=button, layout="narrow") for button in buttons
     )
     wide: int = sum(width_of_button(button=button) for button in buttons)
-    assert narrow + SPACE * (len(buttons) - 1) <= PHONE < wide
+    spaces: int = SPACE * (len(buttons) - 1)
+    # the smaller pictures are what makes the row fit: the wide ones would not
+    assert narrow + spaces <= PHONE < wide + spaces
 
 
 @pytest.mark.parametrize("layout", LAYOUTS)
