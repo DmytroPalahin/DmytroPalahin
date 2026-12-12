@@ -17,16 +17,8 @@ projects = "Projets"
 more = "Autres dépôts"
 experience = "Expérience"
 
-[highlights]
-studies = { figure = "Bac+5", caption = "en mathématiques et informatique, jusqu’au diplôme d’ingénieur" }
-languages = { figure = "4", caption = "langues — français C1, anglais C1, ukrainien, russe" }
-projects = { figure = "10", caption = "projets publics avec tests, documentation et CI" }
-awards = { figure = "3", caption = "distinctions, dont lauréat de la Fondation Georges Besse" }
-
 [glance]
-focus = { label = "Domaines", value = "Pipelines de données · Agents IA · Analytics" }
-education = { label = "Formation", value = "Diplôme d’ingénieur en informatique · Sup Galilée · 2026" }
-interests = { label = "Centres d’intérêt", value = "Optimisation · Recherche quantitative · Trading systématique" }
+statement = "Basé à *Paris.* Ouvert aux postes *sur site, hybrides ou à distance.* *Diplôme d’ingénieur* en informatique, Sup Galilée, 2026. *Français* et *anglais* au niveau C1, *ukrainien* langue maternelle, *russe* bilingue. Conçoit des *pipelines de données,* des *agents IA* et *l’outillage* qui les entoure."
 
 [table]
 project = "Projet"

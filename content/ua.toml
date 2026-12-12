@@ -17,16 +17,8 @@ projects = "Проєкти"
 more = "Інші репозиторії"
 experience = "Досвід"
 
-[highlights]
-studies = { figure = "5 років", caption = "математики та computer science, до диплома інженера" }
-languages = { figure = "4", caption = "мови — англійська C1, французька C1, українська, російська" }
-projects = { figure = "10", caption = "публічних проєктів із тестами, документацією та CI" }
-awards = { figure = "3", caption = "нагороди, серед них — лауреат Fondation Georges Besse" }
-
 [glance]
-focus = { label = "Фокус", value = "Пайплайни даних · ШІ-агенти · Аналітика" }
-education = { label = "Освіта", value = "Диплом інженера, Computer Science (рівень магістра) · Sup Galilée · 2026" }
-interests = { label = "Інтереси", value = "Оптимізація · Кількісні дослідження · Систематичний трейдинг" }
+statement = "Живу в *Парижі.* Відкритий до роботи *в офісі, гібридно чи віддалено.* *Диплом інженера,* Computer Science, Sup Galilée, 2026. *Французька* й *англійська* — C1, *українська* та *російська* — рідні. Створюю *пайплайни даних,* *ШІ-агентів* та *інструменти* довкола них."
 
 [table]
 project = "Проєкт"
