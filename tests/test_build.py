@@ -178,12 +178,12 @@ def test_a_sentence_that_cannot_be_drawn_stops_the_build(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     texts: dict[str, Texts] = load_all_texts()
-    texts["fr"]["glance"]["statement"] = "Basé à *Paris. Ouvert aux postes à distance."
+    texts["fr"]["glance"]["languages"] = {"label": "Langues", "lines": []}
     without(texts=texts, monkeypatch=monkeypatch)
     assert main(argv=[]) == 1
     assert capsys.readouterr().err == (
-        "error: fr.toml: [glance] statement: a '*' opens bright words that no '*'"
-        " closes\n"
+        "error: fr.toml: [glance] languages: a fact is a 'label' and its 'lines',"
+        " one at least\n"
     )
     assert list(sandbox.iterdir()) == []
 
