@@ -48,7 +48,7 @@ tools/
 tests/                  one file per tool, and the files that no tool owns: workflows, ruleset, links
 README.md README.fr.md README.ru.md README.ua.md    generated
 assets/hero/ assets/glance/ assets/stack/           generated: <language>-<theme>[-narrow].svg
-assets/buttons/         generated: <link>-<theme>.svg
+assets/buttons/         generated: <link>-<theme>[-narrow].svg
 social-preview/         generated: the picture and the image of the social preview, by theme
 docs/ARCHITECTURE.md    this file
 CHANGELOG.md            what changed, by pull request
@@ -62,7 +62,7 @@ content/profile.toml ─┐
 content/<lang>.toml  ─┴─> tools.content ──> problems? ── yes ──> the build stops and lists them
                                 │ no
                                 ├──> tools.hero, glance, stack ──> assets/<kind>/<lang>-<theme>[-narrow].svg
-                                ├──> tools.buttons ──> assets/buttons/<link>-<theme>.svg
+                                ├──> tools.buttons ──> assets/buttons/<link>-<theme>[-narrow].svg
                                 ├──> tools.social  ──> social-preview/social-preview-<theme>.svg
                                 └──> tools.readme  ──> README[.<lang>].md
 ```
@@ -75,7 +75,7 @@ content/<lang>.toml  ─┴─> tools.content ──> problems? ── yes ─�
    translation links the same proofs as English. The modules of the pictures add the lines and the
    words too wide for their picture. One problem stops the build.
 3. **Write.** `tools.build.outputs` returns every generated file with its content: four READMEs,
-   fifty-four pictures and the two pictures of the social preview. `make build` writes them, and removes a
+   sixty pictures and the two pictures of the social preview. `make build` writes them, and removes a
    picture that is no longer built. `make build-check` writes nothing and names the files that differ.
 
 The generated files are committed because GitHub runs nothing to show a profile: it reads `README.md`.
@@ -102,7 +102,8 @@ or a blue button can only be a picture. The page has four kinds of them, in one 
 - **Four pictures per language.** A light and a dark theme, each in a wide layout (880 px) and a narrow
   one (360 px). At these widths a picture is shown at its own size, so its type keeps the sizes of
   `SHAPES`: a picture scaled down from a computer to a phone would have a name of 15 px. A button says the
-  same word in every language and at every width: it has one picture per theme.
+  same word in every language, so it has four pictures in all; the one of a phone is smaller, and the
+  `<img>` gives no size, so that the three buttons stay on one row in the 293 px a phone leaves them.
 - **Chosen by the browser.** The README names the files in a `<picture>`: `<source>` elements with
   `prefers-color-scheme` and `max-width` conditions, then an `<img>` for the light, wide one. GitHub keeps
   these attributes.
