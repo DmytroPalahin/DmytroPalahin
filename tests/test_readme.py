@@ -152,12 +152,23 @@ def test_a_button_is_a_link_around_its_picture(
             ) in pages[language.code]
 
 
-def test_the_cv_is_the_one_of_the_language(
+def test_the_cv_is_shown_not_downloaded(profile: Profile) -> None:
+    # the address of a file of a repository, /raw/, starts a download
+    for address in profile.cv.values():
+        assert address.startswith(profile.repo_url(repo="cv-latex"))
+        assert "/raw/" not in address
+        assert not address.endswith(".pdf")
+
+
+def test_the_page_of_the_cv_is_the_one_of_the_language(
     pages: dict[str, str], profile: Profile
 ) -> None:
-    assert f'<a href="{profile.cv["fr"]}">' in pages["fr"]
+    # the link of a button holds its picture: the table of the projects links the
+    # English page of the CV from every language
+    assert f'<a href="{profile.cv["fr"]}"><picture>' in pages["fr"]
+    assert f'<a href="{profile.cv["en"]}"><picture>' not in pages["fr"]
     for code in ("en", "ru", "ua"):
-        assert f'<a href="{profile.cv["en"]}">' in pages[code]
+        assert f'<a href="{profile.cv["en"]}"><picture>' in pages[code]
         assert profile.cv["fr"] not in pages[code]
 
 
