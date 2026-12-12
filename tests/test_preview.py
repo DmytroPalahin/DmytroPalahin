@@ -93,7 +93,7 @@ def test_a_button_has_one_picture_per_theme_at_every_width(page: str) -> None:
         for layout in LAYOUTS:
             assert (
                 f'<img class="shot {theme} {layout}"'
-                f' src="data:image/svg+xml;base64,{data}" height="40" alt="Email">'
+                f' src="data:image/svg+xml;base64,{data}" height="42" alt="Email">'
             ) in page
 
 
