@@ -75,10 +75,10 @@ clean: ## Remove build outputs and caches
 	rm -rf dist .pytest_cache .ruff_cache
 
 github-settings: ## Apply the settings kept on GitHub only: description, link, topics, merge methods, security (needs gh)
-	@# what the repository is and how it is made: the bio of the profile says who I am.
-	@# The link is the page the repository builds.
+	@# what the repository is, in two words: the bio of the profile says who I am, and the
+	@# README how the page is made. The link is the page the repository builds.
 	gh repo edit $(REPO) \
-		--description "GitHub profile README | English · Français · Русский · Українська, drawn as SVG from data files" \
+		--description "GitHub profile" \
 		--homepage "https://github.com/DmytroPalahin" \
 		--enable-wiki=false --enable-projects=false
 	@# the topics are these ones and no other: what I do, then what the repository is made of
