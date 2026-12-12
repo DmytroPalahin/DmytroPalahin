@@ -11,7 +11,6 @@ from tools.draw import (
     card,
     disc,
     document,
-    metal,
     number,
     path_of,
     rich,
@@ -54,41 +53,6 @@ def test_the_text_of_a_theme_is_readable(theme: str) -> None:
     assert contrast(one=palette.ink, other=palette.canvas) >= READABLE
     assert contrast(one=palette.muted, other=palette.canvas) >= READABLE
     assert contrast(one=palette.faint, other=palette.canvas) >= READABLE
-    # a headline in the grays of a metal is readable from its first gray to its last
-    for _, gray in palette.metal:
-        assert contrast(one=gray, other=palette.canvas) >= READABLE
-
-
-@pytest.mark.parametrize("theme", THEMES)
-def test_the_light_of_a_headline_falls_from_above(theme: str) -> None:
-    palette: Palette = PALETTES[theme]
-    strengths: list[float] = [
-        contrast(one=gray, other=palette.canvas) for _, gray in palette.metal
-    ]
-    # the first gray stands out the most against the card, the last one the least
-    assert strengths == sorted(strengths, reverse=True)
-    assert len(set(strengths)) == len(strengths)
-
-
-def test_the_grays_of_a_metal_go_from_one_point_to_another() -> None:
-    palette: Palette = PALETTES["dark"]
-    gradient: str = metal(key="m", palette=palette, start=(56, 134.5), end=(824, 274))
-    (node,) = parsed(svg=drawn(gradient)).iter(f"{SVG}linearGradient")
-    # in the pixels of the picture: the lines of a headline share one light
-    assert node.attrib == {
-        "id": "m",
-        "gradientUnits": "userSpaceOnUse",
-        "x1": "56",
-        "y1": "134.5",
-        "x2": "824",
-        "y2": "274",
-    }
-    assert [(stop.attrib["offset"], stop.attrib["stop-color"]) for stop in node] == [
-        (f"{offset:g}", colour) for offset, colour in palette.metal
-    ]
-    offsets: list[float] = [offset for offset, _ in palette.metal]
-    assert offsets == sorted(offsets)
-    assert (offsets[0], offsets[-1]) == (0, 1)
 
 
 @pytest.mark.parametrize(
