@@ -1,23 +1,23 @@
-from copy import deepcopy
-import math
 from typing import Any
 
 import pytest
 
 from tests.pictures import SVG, boxes, parsed, spans, title, written
 from tools.content import Profile, Texts, load_all_texts, load_profile
-from tools.draw import LAYOUTS, THEMES
+from tools.draw import LAYOUTS, PALETTES, THEMES
 from tools.glance import (
     SHAPES,
-    Shape,
-    captions_of,
+    Word,
     label_of,
+    lines_of,
     problems,
     render,
     size_of,
-    tile_height,
+    words_of,
 )
 from tools.languages import DEFAULT
+
+STATEMENT = "Based in *Paris.* Open to *on-site or remote* roles."
 
 
 @pytest.fixture(scope="module")
@@ -30,134 +30,138 @@ def texts() -> dict[str, Texts]:
     return load_all_texts()
 
 
-@pytest.fixture
+@pytest.fixture(scope="module")
 def english(texts: dict[str, Texts]) -> dict[str, Any]:
-    # copied for each test: a test changes a figure to see what is reported
-    return deepcopy(texts[DEFAULT.code]["highlights"])
+    return texts[DEFAULT.code]["glance"]
 
 
-def test_the_figures_of_the_repository_fit_their_tiles(
+def test_the_statements_of_the_repository_can_be_drawn(
     profile: Profile, texts: dict[str, Texts]
 ) -> None:
     for code, tables in texts.items():
-        assert problems(code=code, profile=profile, entries=tables["highlights"]) == []
+        assert problems(code=code, profile=profile, entries=tables["glance"]) == []
+
+
+def test_the_words_between_two_marks_are_bright() -> None:
+    words: list[Word] = words_of(statement=STATEMENT)
+    assert [word.letters for word in words if word.bright] == [
+        "Paris.",
+        "on-site",
+        "or",
+        "remote",
+    ]
+    assert [word.letters for word in words if not word.bright] == [
+        "Based",
+        "in",
+        "Open",
+        "to",
+        "roles.",
+    ]
+
+
+def test_a_screen_reader_is_given_the_statement_without_its_marks(
+    english: dict[str, Any],
+) -> None:
+    assert label_of(entries={"statement": STATEMENT}) == (
+        "Based in Paris. Open to on-site or remote roles."
+    )
+    svg: str = render(
+        profile=load_profile(), entries=english, theme="light", layout="wide"
+    )
+    assert title(svg=svg) == label_of(entries=english)
+    assert "*" not in label_of(entries=english)
 
 
 @pytest.mark.parametrize("layout", LAYOUTS)
 @pytest.mark.parametrize("theme", THEMES)
-def test_a_picture_has_a_tile_for_each_figure(
+def test_a_picture_writes_the_statement_line_by_line(
     theme: str, layout: str, profile: Profile, texts: dict[str, Texts]
 ) -> None:
     for tables in texts.values():
-        entries: dict[str, Any] = tables["highlights"]
+        entries: dict[str, Any] = tables["glance"]
         svg: str = render(profile=profile, entries=entries, theme=theme, layout=layout)
-        root = parsed(svg=svg)
-        width, height = size_of(profile=profile, entries=entries, layout=layout)
-        assert root.attrib["viewBox"] == f"0 0 {width} {height}"
-        # each tile cuts its own light: a name per tile
-        assert [node.attrib["id"] for node in root.iter(f"{SVG}clipPath")] == [
-            f"tile-{position}" for position in range(len(profile.highlights))
+        lines: list[list[Word]] = lines_of(entries=entries, shape=SHAPES[layout])
+        assert written(svg=svg) == [
+            " ".join(word.letters for word in line) for line in lines
         ]
-
-
-@pytest.mark.parametrize("layout", LAYOUTS)
-def test_the_tiles_have_one_size_and_fill_the_width(
-    layout: str, profile: Profile, english: dict[str, Any]
-) -> None:
-    shape: Shape = SHAPES[layout]
-    svg: str = render(profile=profile, entries=english, theme="light", layout=layout)
-    # a tile is drawn twice: its background, and the edge its light is cut at
-    tiles: list[tuple[float, float, float, float]] = list(dict.fromkeys(boxes(svg=svg)))
-    assert len(tiles) == len(profile.highlights)
-    assert (
-        len({(right - left, bottom - top) for left, top, right, bottom in tiles}) == 1
-    )
-    assert len({left for left, _, _, _ in tiles}) == shape.columns
-    assert min(left for left, _, _, _ in tiles) == 0
-    assert max(right for _, _, right, _ in tiles) == shape.width
-
-
-def test_the_narrow_picture_has_two_tiles_per_row(
-    profile: Profile, english: dict[str, Any]
-) -> None:
-    shape: Shape = SHAPES["narrow"]
-    tile: int = tile_height(
-        captions=captions_of(profile=profile, entries=english, shape=shape), shape=shape
-    )
-    rows: int = math.ceil(len(profile.highlights) / 2)
-    assert size_of(profile=profile, entries=english, layout="narrow") == (
-        shape.width,
-        rows * tile + (rows - 1) * shape.gap,
-    )
-    wide: Shape = SHAPES["wide"]
-    assert size_of(profile=profile, entries=english, layout="wide") == (
-        wide.width,
-        tile_height(
-            captions=captions_of(profile=profile, entries=english, shape=wide),
-            shape=wide,
-        ),
-    )
-
-
-@pytest.mark.parametrize("layout", LAYOUTS)
-def test_a_tile_writes_its_figure_then_its_line(
-    layout: str, profile: Profile, texts: dict[str, Texts]
-) -> None:
-    for tables in texts.values():
-        entries: dict[str, Any] = tables["highlights"]
-        svg: str = render(profile=profile, entries=entries, theme="dark", layout=layout)
-        assert " ".join(written(svg=svg)) == " ".join(
-            f"{entries[key]['figure']} {entries[key]['caption']}"
-            for key in profile.highlights
+        assert " ".join(written(svg=svg)) == label_of(entries=entries)
+        width, height = size_of(entries=entries, layout=layout)
+        assert parsed(svg=svg).attrib["viewBox"] == f"0 0 {width} {height}"
+        assert height == (
+            SHAPES[layout].top
+            + (len(lines) - 1) * SHAPES[layout].leading
+            + SHAPES[layout].bottom
         )
 
 
+def test_the_lines_have_about_one_width(english: dict[str, Any]) -> None:
+    wide: list[list[Word]] = lines_of(entries=english, shape=SHAPES["wide"])
+    narrow: list[list[Word]] = lines_of(entries=english, shape=SHAPES["narrow"])
+    assert len(narrow) > len(wide) > 1
+    # no last word alone
+    assert min(len(line) for line in (*wide, *narrow)) > 1
+
+
 @pytest.mark.parametrize("layout", LAYOUTS)
-def test_the_lines_stay_inside_their_tile(
+def test_every_line_is_in_the_middle_of_the_card(
     layout: str, profile: Profile, texts: dict[str, Texts]
 ) -> None:
-    shape: Shape = SHAPES[layout]
+    shape = SHAPES[layout]
     for code, tables in texts.items():
         svg: str = render(
-            profile=profile, entries=tables["highlights"], theme="light", layout=layout
+            profile=profile, entries=tables["glance"], theme="dark", layout=layout
         )
         for left, right in spans(svg=svg):
-            # a line begins at the inner edge of its tile
-            assert left % (shape.tile + shape.gap) == pytest.approx(shape.pad), code
-            assert right - left <= shape.room + 0.1, code
+            assert left >= shape.margin, code
+            assert right <= shape.width - shape.margin, code
+            assert (left + right) / 2 == pytest.approx(shape.width / 2, abs=0.3), code
+        ((left, top, right, bottom),) = boxes(svg=svg)
+        assert (left, top) == (0, 0)
+        assert (right, bottom) == size_of(entries=tables["glance"], layout=layout)
 
 
-def test_the_title_reads_the_figures(profile: Profile, english: dict[str, Any]) -> None:
-    label: str = label_of(profile=profile, entries=english)
-    svg: str = render(profile=profile, entries=english, theme="light", layout="wide")
-    assert title(svg=svg) == label
-    first: dict[str, str] = english[profile.highlights[0]]
-    assert label.startswith(f"{first['figure']}: {first['caption']}. ")
-    assert label.count(": ") == len(profile.highlights)
-
-
-def test_a_figure_too_wide_for_a_tile_is_reported(
-    profile: Profile, english: dict[str, Any]
+@pytest.mark.parametrize("theme", THEMES)
+def test_the_bright_words_are_in_ink_the_others_in_gray(
+    theme: str, profile: Profile
 ) -> None:
-    english["projects"]["figure"] = "10 repositories"
-    found: list[str] = problems(code="en", profile=profile, entries=english)
-    assert len(found) == len(LAYOUTS)
-    assert found[0].startswith(
-        "en.toml: [highlights] projects: '10 repositories' needs "
+    svg: str = render(
+        profile=profile, entries={"statement": STATEMENT}, theme=theme, layout="wide"
     )
-    assert found[0].endswith(" pixels, a tile of the wide picture has 164")
-    assert found[1].endswith(" pixels, a tile of the narrow picture has 142")
+    root = parsed(svg=svg)
+    background = root.find(f"{SVG}g/{SVG}rect")
+    assert background is not None
+    assert background.attrib["fill"] == PALETTES[theme].canvas
+    # the words that follow one another in one light are one <text>
+    assert [(node.text, node.attrib["fill"]) for node in root.iter(f"{SVG}text")] == [
+        ("Based in", PALETTES[theme].faint),
+        ("Paris.", PALETTES[theme].ink),
+        ("Open to", PALETTES[theme].faint),
+        ("on-site or remote", PALETTES[theme].ink),
+        ("roles.", PALETTES[theme].faint),
+    ]
+    assert "<tspan" not in svg
 
 
-def test_a_word_too_long_for_a_tile_is_reported(
-    profile: Profile, english: dict[str, Any]
-) -> None:
-    english["studies"]["caption"] = "at a_place_whose_name_cannot_be_broken_in_two"
-    found: list[str] = problems(code="en", profile=profile, entries=english)
-    assert len(found) == len(LAYOUTS)
-    assert all(
-        line.startswith(
-            "en.toml: [highlights] studies: 'a_place_whose_name_cannot_be_broken_in_two'"
-        )
-        for line in found
+def test_a_mark_that_nothing_closes_is_reported(profile: Profile) -> None:
+    entries: dict[str, Any] = {"statement": "Based in *Paris. Open to roles."}
+    assert problems(code="fr", profile=profile, entries=entries) == [
+        "fr.toml: [glance] statement: a '*' opens bright words that no '*' closes"
+    ]
+
+
+def test_a_mark_inside_a_word_is_reported(profile: Profile) -> None:
+    # the picture would write the two halves of the word apart
+    entries: dict[str, Any] = {"statement": "Builds data *pipe*lines and agents."}
+    assert problems(code="fr", profile=profile, entries=entries) == [
+        "fr.toml: [glance] statement: a '*' is inside a word, put it before or after"
+    ]
+
+
+def test_a_word_too_long_for_a_line_is_reported(profile: Profile) -> None:
+    word: str = "Donaudampfschifffahrtsgesellschaftskapitän"
+    found: list[str] = problems(
+        code="en", profile=profile, entries={"statement": f"Based in *{word}* today."}
     )
+    (reported,) = found
+    assert reported.startswith(f"en.toml: [glance] statement: '{word}' needs ")
+    assert reported.endswith(" pixels, a line of the narrow picture has 316")
