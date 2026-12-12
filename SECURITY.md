@@ -31,5 +31,5 @@ you prefer otherwise.
 - Secret scanning and push protection are on, and Dependabot proposes the security updates.
 - The repository stores no secret and publishes nothing by itself: GitHub shows the files of `main`.
 
-[CONTRIBUTING.md](CONTRIBUTING.md#-branch-rules) describes the rules and the
+[CONTRIBUTING.md](CONTRIBUTING.md#-branch-and-tag-rules) describes the rules and the
 [settings](CONTRIBUTING.md#-security-settings).
