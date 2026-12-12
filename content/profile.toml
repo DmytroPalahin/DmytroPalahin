@@ -55,11 +55,12 @@ fr = "https://github.com/DmytroPalahin/cv-latex/raw/main/src/fr/cv-dmytro-palahi
 # ---- buttons ----
 # The buttons under the picture of the top, in their order. `link` is a key of [links], or
 # "cv" for the CV of the language of the page; it also names the picture of the button. A
-# button says the same word in every language. The main one is filled.
+# button says the same word in every language. The main one is the action of the page, a
+# blue capsule; the others are links.
 
 [[buttons]]
 link = "cv"
-label = "CV · PDF"
+label = "Download CV"
 primary = true
 
 [[buttons]]
