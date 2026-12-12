@@ -62,7 +62,18 @@ def test_the_text_of_a_theme_is_readable(theme: str) -> None:
         assert contrast(one=gray, other=palette.canvas) >= READABLE
 
 
-def test_the_grays_of_a_metal_cross_a_headline() -> None:
+@pytest.mark.parametrize("theme", THEMES)
+def test_the_light_of_a_headline_falls_from_above(theme: str) -> None:
+    palette: Palette = PALETTES[theme]
+    strengths: list[float] = [
+        contrast(one=gray, other=palette.canvas) for _, gray in palette.metal
+    ]
+    # the first gray stands out the most against the card, the last one the least
+    assert strengths == sorted(strengths, reverse=True)
+    assert len(set(strengths)) == len(strengths)
+
+
+def test_the_grays_of_a_metal_go_from_one_point_to_another() -> None:
     palette: Palette = PALETTES["dark"]
     gradient: str = metal(key="m", palette=palette, start=(56, 134.5), end=(824, 274))
     (node,) = parsed(svg=drawn(gradient)).iter(f"{SVG}linearGradient")
@@ -173,17 +184,17 @@ def test_a_colour_of_spaces_alone_only_moves_what_follows() -> None:
 
 
 def test_a_disc_is_a_circle_of_one_colour() -> None:
-    assert disc(x=5, y=6.25, radius=2.5, fill="#34c759", opacity=0.28) == (
-        '<circle cx="5" cy="6.2" r="2.5" fill="#34c759" opacity="0.28"/>'
+    assert disc(x=5, y=6.25, radius=2.5, fill="#1f883d", opacity=0.28) == (
+        '<circle cx="5" cy="6.2" r="2.5" fill="#1f883d" opacity="0.28"/>'
     )
-    assert 'opacity="1.00"' in disc(x=5, y=6, radius=2, fill="#34c759")
+    assert 'opacity="1.00"' in disc(x=5, y=6, radius=2, fill="#1f883d")
 
 
 def test_a_card_is_one_box_of_the_colour_of_its_theme() -> None:
     assert card(width=200, height=100, radius=20, palette=PALETTES["light"]) == (
-        '<rect x="0" y="0" width="200" height="100" rx="20" fill="#f5f5f7"/>'
+        '<rect x="0" y="0" width="200" height="100" rx="20" fill="#f6f8fa"/>'
     )
-    assert 'rx="0" fill="#000000"' in card(
+    assert 'rx="0" fill="#010409"' in card(
         width=880, height=440, radius=0, palette=PALETTES["dark"]
     )
 
