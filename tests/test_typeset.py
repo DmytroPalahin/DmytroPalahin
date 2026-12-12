@@ -49,7 +49,7 @@ def test_the_table_knows_every_character_the_pictures_write() -> None:
             ]
         )
         lines.extend(tables["stack"].values())
-        lines.append(label_of(entries=tables["glance"]))
+        lines.append(label_of(profile=profile, entries=tables["glance"]))
     assert {character for line in lines for character in line} <= set(ADVANCES)
 
 

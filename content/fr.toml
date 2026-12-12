@@ -18,7 +18,23 @@ more = "Autres dépôts"
 experience = "Expérience"
 
 [glance]
-statement = "Basé à *Paris.* Ouvert aux postes *sur site, hybrides ou à distance.* *Diplôme d’ingénieur* en informatique, Sup Galilée, 2026. *Français* et *anglais* au niveau C1, *ukrainien* langue maternelle, *russe* bilingue. Conçoit des *pipelines de données,* des *agents IA* et *l’outillage* qui les entoure."
+statement = "Conçoit des pipelines de données, des agents IA et leur outillage"
+
+[glance.place]
+label = "Basé à"
+lines = ["Paris, France"]
+
+[glance.mode]
+label = "Ouvert à"
+lines = ["Sur site, hybride", "ou à distance"]
+
+[glance.degree]
+label = "Diplôme"
+lines = ["Ingénieur,", "Sup Galilée, 2026"]
+
+[glance.languages]
+label = "Langues"
+lines = ["Français, anglais,", "ukrainien, russe"]
 
 [table]
 project = "Projet"

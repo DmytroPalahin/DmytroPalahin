@@ -90,7 +90,7 @@ can only be a picture. The page has four kinds of them, in one look.
 | Picture | Module | What it shows |
 | --- | --- | --- |
 | the top | `tools.hero` | a status, the name, the roles as a headline, a line of facts, a line of skills |
-| at a glance | `tools.glance` | one paragraph of large type: its words that matter in ink, the others in gray |
+| at a glance | `tools.glance` | what I build in one sentence of large type, then four facts: a gray name above its words in ink |
 | the stack | `tools.stack` | one card: an area per row, its name in bold, its technologies as text in the same ink |
 | a button | `tools.buttons` | the CV as a box full of ink; LinkedIn and the email as small cards with a hairline |
 
@@ -177,7 +177,7 @@ there, a file of sentences in `content/`, and a build.
 | Gate | What it stops |
 | --- | --- |
 | `tools.content.problems` | a missing or an extra sentence; a repository, a technology or a button listed twice; a proof without address |
-| `problems` of `tools.hero`, `tools.glance`, `tools.stack` | a line or a word too wide for its picture; a bright word left open |
+| `problems` of `tools.hero`, `tools.glance`, `tools.stack` | a line or a word too wide for its picture; a fact at a glance without its words |
 | `tools.social.shape_problems` | a top that is no longer twice as wide as it is high |
 | `make build-check` | a generated file that is not the one `content/` builds |
 | Ruff, ty | style, likely bugs, types; the rules are in `pyproject.toml` |
@@ -219,13 +219,19 @@ There is no delivery step: merging into `main` is the publication. The ruleset o
 - **A stack in ink.** The technologies were first gray, a size under the names: what the block is
   read for was its faintest text. They have the ink of the names and 16 px; the weight alone tells a
   name from what it holds.
-- **Who I am, then what I did.** The paragraph at a glance is about me: where I am, the degree, the
+- **Who I am, then what I did.** The block at a glance is about me: where I am, the degree, the
   languages, what I build. The apprenticeship is told once, under *Experience*, with the missions of my
   CV.
-- **A paragraph, not figures.** The block first had four tiles with a figure each, then a table of three
-  rows. A figure made large has to deserve it, and *4 languages* or *10 projects* did not; the table
-  repeated the top. One paragraph is read in two seconds by its bright words, and in ten in full. A
-  sentence marks them between two asterisks, so a translation chooses its own.
+- **A sentence and four facts.** The block first had four tiles with a figure each, then a table of
+  three rows, then one paragraph with its words that matter in ink and the others in gray. A figure
+  made large has to deserve it, and *4 languages* or *10 projects* did not; the table repeated the top;
+  the paragraph was read as a texture, and gave no fact a place. The block now says what I build in
+  one sentence, and gives each fact a reader looks for a column of its own: the place, the way of
+  working, the degree, the languages.
+- **A row as wide as its words.** A language gives the words of a fact line by line, and a column is
+  as wide as its widest line: the room left is shared between the columns, so the row begins where
+  the sentence does and ends where the hairline does, in English as in Russian, whose words are
+  longer. On a phone the facts are one under the other, each on as few lines as its words need.
 - **A claim links its proof.** The experience links the report that describes each mission, the
   publication its repository. A stack lists what my CV, that report, the courses of the school and the
   public repositories name.

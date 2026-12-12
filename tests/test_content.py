@@ -71,18 +71,25 @@ def test_a_missing_table_is_reported_entry_by_entry(
     ]
 
 
-def test_a_language_says_its_statement_and_each_area(profile: Profile) -> None:
+def test_a_language_says_its_statement_each_fact_and_each_area(
+    profile: Profile,
+) -> None:
     expected: dict[str, frozenset[str]] = profile.expected()
-    assert expected["glance"] == frozenset({"statement"})
+    assert expected["glance"] == frozenset({"statement", *profile.glance})
+    assert profile.glance == ("place", "mode", "degree", "languages")
     assert expected["stack"] == frozenset(area.key for area in profile.stack)
 
 
-def test_a_language_without_its_statement_is_reported(
+def test_a_language_without_its_statement_or_a_fact_is_reported(
     profile: Profile, texts: dict[str, Texts]
 ) -> None:
     del texts["ru"]["glance"]["statement"]
+    del texts["ru"]["glance"]["degree"]
+    texts["ua"]["glance"]["age"] = {"label": "Вік", "lines": ["25"]}
     assert problems(profile=profile, texts=texts) == [
-        "ru.toml: [glance] has no entry 'statement'"
+        "ru.toml: [glance] has no entry 'degree'",
+        "ru.toml: [glance] has no entry 'statement'",
+        "ua.toml: [glance] has an entry 'age' profile.toml does not list",
     ]
 
 

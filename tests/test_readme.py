@@ -119,7 +119,7 @@ def test_a_picture_says_in_words_what_it_shows(
     for code, page in pages.items():
         labels: list[str] = [
             hero.label_of(profile=profile, entries=texts[code]["hero"]),
-            glance.label_of(entries=texts[code]["glance"]),
+            glance.label_of(profile=profile, entries=texts[code]["glance"]),
             stack.label_of(profile=profile, entries=texts[code]["stack"]),
         ]
         for label in labels:

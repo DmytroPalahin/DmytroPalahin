@@ -28,7 +28,7 @@ From data migration to tooling for data teams, the same standard: rigorous valid
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/glance/en-dark-narrow.svg">
   <source media="(max-width: 640px)" srcset="assets/glance/en-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/glance/en-dark.svg">
-  <img src="assets/glance/en-light.svg" width="100%" alt="Based in Paris. Open to on-site, hybrid or remote roles. Engineering degree in computer science, Sup Galilée, 2026. French and English at C1, native Ukrainian, bilingual Russian. Builds data pipelines, AI agents and the tooling around them.">
+  <img src="assets/glance/en-light.svg" width="100%" alt="Builds data pipelines, AI agents and the tooling around them. Based in: Paris, France. Open to: On-site, hybrid or remote. Degree: Engineering, Sup Galilée, 2026. Languages: French, English, Ukrainian, Russian.">
 </picture>
 </p>
 

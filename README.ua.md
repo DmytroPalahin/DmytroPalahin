@@ -28,7 +28,7 @@
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/glance/ua-dark-narrow.svg">
   <source media="(max-width: 640px)" srcset="assets/glance/ua-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/glance/ua-dark.svg">
-  <img src="assets/glance/ua-light.svg" width="100%" alt="Живу в Парижі. Відкритий до роботи в офісі, гібридно чи віддалено. Диплом інженера, Computer Science, Sup Galilée, 2026. Французька й англійська — C1, українська та російська — рідні. Створюю пайплайни даних, ШІ-агентів та інструменти довкола них.">
+  <img src="assets/glance/ua-light.svg" width="100%" alt="Створюю пайплайни даних, ШІ-агентів та інструменти довкола них. Місто: Париж, Франція. Формат: Офіс, гібрид або віддалено. Диплом: Інженер, Sup Galilée, 2026. Мови: Французька, англійська, українська, російська.">
 </picture>
 </p>
 

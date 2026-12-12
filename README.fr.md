@@ -28,7 +28,7 @@ De la migration de données à l’outillage des équipes, une même exigence : 
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/glance/fr-dark-narrow.svg">
   <source media="(max-width: 640px)" srcset="assets/glance/fr-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/glance/fr-dark.svg">
-  <img src="assets/glance/fr-light.svg" width="100%" alt="Basé à Paris. Ouvert aux postes sur site, hybrides ou à distance. Diplôme d’ingénieur en informatique, Sup Galilée, 2026. Français et anglais au niveau C1, ukrainien langue maternelle, russe bilingue. Conçoit des pipelines de données, des agents IA et l’outillage qui les entoure.">
+  <img src="assets/glance/fr-light.svg" width="100%" alt="Conçoit des pipelines de données, des agents IA et leur outillage. Basé à: Paris, France. Ouvert à: Sur site, hybride ou à distance. Diplôme: Ingénieur, Sup Galilée, 2026. Langues: Français, anglais, ukrainien, russe.">
 </picture>
 </p>
 

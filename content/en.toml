@@ -19,9 +19,26 @@ more = "More repositories"
 experience = "Experience"
 
 [glance]
-# who I am in one paragraph of large type: the words between two asterisks are bright, the
-# others gray
-statement = "Based in *Paris.* Open to *on-site, hybrid or remote* roles. *Engineering degree* in computer science, Sup Galilée, 2026. *French* and *English* at C1, native *Ukrainian,* bilingual *Russian.* Builds *data pipelines,* *AI agents* and the *tooling* around them."
+# what I build, in one sentence of large type, without a period
+statement = "Builds data pipelines, AI agents and the tooling around them"
+
+# The facts profile.toml lists: a name in small type, and its words on the lines the row of
+# a computer shows them. A phone writes a fact on as few lines as its words need.
+[glance.place]
+label = "Based in"
+lines = ["Paris, France"]
+
+[glance.mode]
+label = "Open to"
+lines = ["On-site, hybrid", "or remote"]
+
+[glance.degree]
+label = "Degree"
+lines = ["Engineering,", "Sup Galilée, 2026"]
+
+[glance.languages]
+label = "Languages"
+lines = ["French, English,", "Ukrainian, Russian"]
 
 [table]
 # the header of the table of the projects

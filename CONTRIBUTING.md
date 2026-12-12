@@ -50,16 +50,17 @@ make preview                                     # dist/preview/<language>.html,
   `[more]` to `[projects]` in each language.
 - A sentence of `[text]` or `[experience]` names its proof with `{name}`; `[evidence]` of `profile.toml`
   gives the address of each name. A translation links the same proofs as the English sentence.
-- **At a glance** says who I am in one paragraph, and does not repeat the experience: `statement` of
-  `[glance]`. The words between two asterisks are drawn in ink, the others in gray: mark what a reader
-  must keep, a few words at a time, and put an asterisk before or after a word, never inside it.
+- **At a glance** says what I build in one sentence, `statement` of `[glance]`, without a period, then
+  the facts `glance` of `profile.toml` lists, and does not repeat the experience. A fact is a table
+  `[glance.<fact>]` of a language: its `label`, a word or two, and its `lines`, the words as the row
+  of a computer shows them, two lines at most. The build fails when the facts are too wide for one row.
 - The pictures take their words from four places. Sizes are in the module of each picture, colours in
   [`tools/draw.py`](tools/draw.py).
 
   | Picture | Its words |
   | --- | --- |
   | the top | `name`, `roles` and `skills` of `profile.toml`; `[hero]` of a language: the status, the place, the line of facts |
-  | at a glance | `[glance]` of a language: `statement`, the paragraph and its bright words |
+  | at a glance | `glance` of `profile.toml`: the facts and their order; `[glance]` of a language: `statement`, then the name and the words of each fact |
   | the stack | `[[stack]]` of `profile.toml`: the technologies of each area; `[stack]` of a language: the name of an area |
   | a button | `[[buttons]]` of `profile.toml`: a word and a key of `[links]`; the CV is the page of its project, in the language |
 
@@ -326,7 +327,7 @@ short summary in English, in the imperative. The form is that of
 | --- | --- |
 | `content` | the facts of `content/profile.toml`, or the same change in the four languages |
 | `en`, `fr`, `ru`, `ua` | the sentences of one language |
-| `hero`, `glance`, `stack`, `buttons`, `draw`, `typeset` | a picture of the page: the top, the paragraph at a glance, the stack, a button; the shapes and the colours they share; the measure of a text |
+| `hero`, `glance`, `stack`, `buttons`, `draw`, `typeset` | a picture of the page: the top, the block at a glance, the stack, a button; the shapes and the colours they share; the measure of a text |
 | `readme`, `preview`, `social` | the Markdown of the READMEs, the local preview, the social preview |
 | `tools`, `tests` | the tools of `tools/`, or one of them by its name; the tests |
 | `contributing`, `architecture`, `changelog`, `security`, `conduct` | the documents of the project |
