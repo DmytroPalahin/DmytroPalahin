@@ -11,6 +11,8 @@ version names a state of the page, and its tag publishes a
 
 ## [Unreleased]
 
+## [v1.0.0] - 2026-12-12
+
 The page rebuilt from data files, in a look of its own, and the repository brought to the standard of
 my other ones. The issues [#6](https://github.com/DmytroPalahin/DmytroPalahin/issues/6) to
 [#41](https://github.com/DmytroPalahin/DmytroPalahin/issues/41) tell the way there, one change each.
