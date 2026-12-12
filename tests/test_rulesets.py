@@ -1,13 +1,16 @@
-"""The ruleset of .github/rulesets/ and the workflow it relies on agree.
+"""The rulesets of .github/rulesets/ and the workflow they rely on agree.
 
-GitHub holds a copy of the ruleset; the file is the reference. A required check that
-no job reports any more would leave every pull request waiting for ever.
+GitHub holds a copy of each ruleset; the files are the reference. A required check
+that no job reports any more would leave every pull request waiting for ever, and a
+tag that can be moved names nothing.
 """
 
 import json
 from pathlib import Path
 import re
 from typing import Any
+
+import pytest
 
 from tools import ROOT
 
@@ -53,7 +56,8 @@ def pull_request_trigger() -> str:
 def test_every_ruleset_of_the_folder_is_known() -> None:
     """A ruleset added to the folder has no test until its name is written here."""
     assert sorted(path.name for path in RULESETS.glob(pattern="*.json")) == [
-        "main.json"
+        "main.json",
+        "release-tags.json",
     ]
 
 
@@ -82,9 +86,10 @@ def test_the_workflow_runs_on_every_pull_request() -> None:
     assert "branches" not in trigger or "main" in trigger
 
 
-def test_the_ruleset_is_enforced() -> None:
+@pytest.mark.parametrize(argnames="name", argvalues=["main.json", "release-tags.json"])
+def test_a_ruleset_is_enforced(name: str) -> None:
     """A ruleset "disabled" or in "evaluate" mode keeps its rules and applies none."""
-    assert ruleset(name="main.json")["enforcement"] == "active"
+    assert ruleset(name=name)["enforcement"] == "active"
 
 
 def test_the_branch_is_up_to_date_before_the_merge() -> None:
@@ -103,3 +108,17 @@ def test_main_changes_through_signed_pull_requests_only() -> None:
 def test_the_owner_is_bound_by_the_rules_of_main() -> None:
     actors: list[dict[str, Any]] = ruleset(name="main.json")["bypass_actors"]
     assert all(actor["bypass_mode"] == "pull_request" for actor in actors)
+
+
+def test_a_release_tag_is_never_moved_or_deleted() -> None:
+    tags: dict[str, Any] = ruleset(name="release-tags.json")
+    assert tags["target"] == "tag"
+    assert tags["conditions"]["ref_name"] == {
+        "include": ["refs/tags/v*"],
+        "exclude": [],
+    }
+    assert {"deletion", "non_fast_forward", "update"} <= set(
+        rules_of(name="release-tags.json")
+    )
+    # nobody steps over the rule, the owner included
+    assert tags["bypass_actors"] == []
