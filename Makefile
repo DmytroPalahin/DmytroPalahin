@@ -74,9 +74,12 @@ update: ## Update the rev of the pre-commit hooks and the versions of uv.lock, a
 clean: ## Remove build outputs and caches
 	rm -rf dist .pytest_cache .ruff_cache
 
-github-settings: ## Apply the settings kept on GitHub only: description, topics, merge methods, security (needs gh)
+github-settings: ## Apply the settings kept on GitHub only: description, link, topics, merge methods, security (needs gh)
+	@# what the repository is and how it is made: the bio of the profile says who I am.
+	@# The link is the page the repository builds.
 	gh repo edit $(REPO) \
-		--description "Dmytro Palahin · Data Engineer · AI Engineer · Analytics | my GitHub profile in English · Français · Русский · Українська, drawn from data files by tested code" \
+		--description "GitHub profile README | English · Français · Русский · Українська, drawn as SVG from data files" \
+		--homepage "https://github.com/DmytroPalahin" \
 		--enable-wiki=false --enable-projects=false
 	@# the topics are these ones and no other: what I do, then what the repository is made of
 	gh api --method PUT repos/$(REPO)/topics --silent \
