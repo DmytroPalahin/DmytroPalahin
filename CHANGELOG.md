@@ -6,6 +6,15 @@ The page has no version: GitHub shows the files of `main`, and merging a pull re
 An entry is therefore dated by the day of its merge and names its issue. The sections are the ones of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): Added, Changed, Removed, Fixed.
 
+## 2026-12-12 · A stack easier to read
+
+[#33](https://github.com/DmytroPalahin/DmytroPalahin/issues/33)
+
+### Changed
+
+- The technologies of the stack have the ink of the names of their areas, in place of a gray, and a
+  larger type: 16 px on a computer, 14.5 px on a phone. A name is told by its weight.
+
 ## 2026-12-12 · The CV shown, not downloaded
 
 [#31](https://github.com/DmytroPalahin/DmytroPalahin/issues/31)
