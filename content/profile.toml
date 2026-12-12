@@ -12,7 +12,7 @@ name = "Dmytro Palahin"
 # belongs to that table.
 
 # ---- the picture of the top ----
-# The roles are its headline, a sentence each; the skills are its last line.
+# The roles are its headline, one to a row; the skills are its last line.
 roles = ["Data Engineer", "AI Engineer", "Analytics"]
 skills = [
     "Python", "SQL", "AWS S3", "Azure", "Airflow", "dbt", "Git",
