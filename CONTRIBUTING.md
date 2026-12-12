@@ -277,8 +277,9 @@ their reference, and `make github-settings` applies them.
 | Allow GitHub Actions to create and approve pull requests: off | no workflow can open a pull request or approve one | **Actions > General > Workflow permissions** |
 
 - All seven are free for a public repository. The security updates need **Dependabot alerts**, on as well.
-- `make github-settings` also writes the description and the topics of the repository, switches the Wiki
-  and Projects off, and keeps two ways to merge: a merge commit and a squash.
+- `make github-settings` also writes the description, the link and the topics of the repository,
+  switches the Wiki and Projects off, and keeps two ways to merge: a merge commit and a squash. The
+  link is the page of the profile, the one the repository builds.
 - The repository stores no secret: the workflows only use the token of their run, which expires when the
   job ends. A pull request from a fork gets a read-only token, whatever its workflow asks for.
 - A refused push never reached GitHub: remove the secret from the file, `git commit --amend --all` when it
