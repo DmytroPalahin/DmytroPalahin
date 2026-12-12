@@ -45,14 +45,14 @@ tools/
   social.py chrome.py   the social preview: the picture of the top, drawn by Chrome into an image
   commit_msg.py         the check of a commit message
   slug.py               the anchors GitHub gives to headings, for the test of the links
-tests/                  one file per tool, and the files that no tool owns: workflows, ruleset, links
+tests/                  one file per tool, and the files that no tool owns: workflows, rulesets, links
 README.md README.fr.md README.ru.md README.ua.md    generated
 assets/hero/ assets/glance/ assets/stack/           generated: <language>-<theme>[-narrow].svg
 assets/buttons/         generated: <link>-<theme>[-narrow].svg
 social-preview/         generated: the picture and the image of the social preview, by theme
 docs/ARCHITECTURE.md    this file
 CHANGELOG.md            what changed, by pull request
-.github/                workflows, Dependabot, ruleset, issue forms, template of a pull request
+.github/                workflows, Dependabot, rulesets, issue forms, template of a pull request
 ```
 
 ## 🔄 Content pipeline
@@ -183,12 +183,13 @@ there, a file of sentences in `content/`, and a build.
 | `tools.social.shape_problems` | a top that is no longer twice as wide as it is high |
 | `make build-check` | a generated file that is not the one `content/` builds |
 | Ruff, ty | style, likely bugs, types; the rules are in `pyproject.toml` |
-| pytest | the tools; the links between the documents; the workflows, the ruleset and the hooks, read as files |
+| pytest | the tools; the links between the documents; the workflows, the rulesets and the hooks, read as files |
 | markdownlint, check-jsonschema, actionlint, zizmor | the Markdown, the workflows and their security |
 | commit-msg | a commit message that does not follow the convention |
 
 The tests read what no run checks: that every action is pinned to a commit, that the check the ruleset
-requires is a job of the workflow, that the tests start before a commit that changes a file they read.
+of `main` requires is a job of the workflow, that a tag `v*` cannot be moved, that the tests start
+before a commit that changes a file they read.
 
 ## 🚀 CI/CD
 
@@ -198,8 +199,8 @@ requires is a job of the workflow, that the tests start before a commit that cha
 | [`links.yml`](../.github/workflows/links.yml) | on a pull request that changes Markdown, and every Monday | lychee on every link |
 
 There is no delivery step: merging into `main` is the publication. The ruleset of `main` requires the
-**CI** job, signed commits and a pull request; see
-[Branch rules](../CONTRIBUTING.md#-branch-rules).
+**CI** job, signed commits and a pull request, and a second ruleset keeps a tag `v*` on its commit; see
+[Branch and tag rules](../CONTRIBUTING.md#-branch-and-tag-rules).
 
 ## 🧭 Design decisions
 
