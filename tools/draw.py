@@ -55,16 +55,11 @@ class Palette:
     # the thin light at the foot of a card
     beam: str
     beam_opacity: float
-    # the one action of the page, and the word written on it
-    accent: str
-    on_accent: str
-    # a link drawn without a card, on the page of GitHub in this theme
-    link: str
-    page: str
 
 
 # The grays and the green are the ones of the pages of GitHub, in its light and in
 # its dark theme: a card is the inset of its page, its text the text of the page.
+# No other colour: the action of the page is a box of ink, not of a blue.
 # The light of a headline falls from above: its first gray is its brightest.
 PALETTES: dict[str, Palette] = {
     "light": Palette(
@@ -77,10 +72,6 @@ PALETTES: dict[str, Palette] = {
         metal=((0, "#0d1014"), (0.4, "#262c33"), (1, "#656d76")),
         beam="#1f2328",
         beam_opacity=0.45,
-        accent="#0071e3",
-        on_accent="#ffffff",
-        link="#0066cc",
-        page="#ffffff",
     ),
     "dark": Palette(
         canvas="#010409",
@@ -92,10 +83,6 @@ PALETTES: dict[str, Palette] = {
         metal=((0, "#ffffff"), (0.4, "#e6eaef"), (1, "#8b949e")),
         beam="#ffffff",
         beam_opacity=0.85,
-        accent="#0071e3",
-        on_accent="#ffffff",
-        link="#2997ff",
-        page="#0d1117",
     ),
 }
 
