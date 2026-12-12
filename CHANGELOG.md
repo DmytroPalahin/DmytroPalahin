@@ -6,6 +6,19 @@ The page has no version: GitHub shows the files of `main`, and merging a pull re
 An entry is therefore dated by the day of its merge and names its issue. The sections are the ones of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): Added, Changed, Removed, Fixed.
 
+## 2026-12-12 · Three buttons alike
+
+[#37](https://github.com/DmytroPalahin/DmytroPalahin/issues/37)
+
+### Changed
+
+- *View CV* is a small card with a hairline, as *LinkedIn* and *Email*. It was a box full of ink,
+  the only one of the three: it read as a thing apart, not as the first of three buttons.
+
+### Removed
+
+- The `primary` key of a button in `profile.toml`: no button is the main one.
+
 ## 2026-12-12 · A sentence and four facts at a glance
 
 [#35](https://github.com/DmytroPalahin/DmytroPalahin/issues/35)

@@ -136,7 +136,7 @@ def test_a_button_listed_twice_is_reported(
 def test_a_button_without_address_is_reported(
     profile: Profile, texts: dict[str, Texts]
 ) -> None:
-    other: Button = Button(link="mastodon", label="Mastodon", primary=False)
+    other: Button = Button(link="mastodon", label="Mastodon")
     lost: Profile = replace(profile, buttons=(*profile.buttons, other))
     assert problems(profile=lost, texts=texts) == [
         "profile.toml: the button 'mastodon' has no address in [links]"

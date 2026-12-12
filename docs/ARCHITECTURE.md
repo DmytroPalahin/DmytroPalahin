@@ -106,18 +106,20 @@ can only be a picture. The page has four kinds of them, in one look.
   one (360 px). At these widths a picture is shown at its own size, so its type keeps the sizes of
   `SHAPES`: a picture scaled down from a computer to a phone would have a name of 15 px. A button says the
   same word in every language, so it has four pictures in all; the one of a phone is smaller, and the
-  `<img>` gives no size, so that the three buttons stay on one row in the 293 px a phone leaves them.
+  `<img>` gives no size, so that the three buttons stay on one row in the 238 px a phone 320 px wide
+  leaves them.
 - **Chosen by the browser.** The README names the files in a `<picture>`: `<source>` elements with
   `prefers-color-scheme` and `max-width` conditions, then an `<img>` for the light, wide one. GitHub keeps
   these attributes.
 - **Its own background.** A client that ignores the theme of the reader shows the light picture on a dark
   page; the text stays readable on the card the picture draws. So does a reader whose system and whose
   GitHub do not share a theme: the page follows one, the pictures the other. A button is no exception:
-  it is a box of ink or a small card, never a word alone on the page.
-- **One action, then quiet buttons.** Three boxes of one weight say nothing of what to press. The CV is
-  the action of the page, the only box full of ink; LinkedIn and the email are quiet, a small card
-  with a hairline. No colour says it: the page has its grays and the green of a status, and a button
-  has rounded corners, not the half circles of a capsule.
+  it is a small card, never a word alone on the page.
+- **Three buttons alike.** The CV, LinkedIn and the email are the same small card with a hairline,
+  their word in ink. The CV was a box full of ink, the only one: beside two cards it read as a thing
+  apart, not as the first of three, and was the brightest shape of the page after the headline. The
+  order of the buttons says which comes first. A button has rounded corners, not the half circles of
+  a capsule.
 - **The CV is shown, not downloaded.** Its button opens the page of the project of the CV, which
   shows the CV and offers its PDF in each of its languages. The address of a PDF would start a
   download without a word, and hand the English file to the reader of a page that has no CV of its

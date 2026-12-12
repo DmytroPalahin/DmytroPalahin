@@ -48,7 +48,6 @@ class Button:
     # a key of [links] of profile.toml, or CV; the name of the picture of the button
     link: str
     label: str
-    primary: bool
 
 
 @dataclass(frozen=True)
@@ -141,11 +140,7 @@ def load_profile(path: Path = PROFILE) -> Profile:
         links=data["links"],
         cv=data["cv"],
         buttons=tuple(
-            Button(
-                link=button["link"],
-                label=button["label"],
-                primary=button.get("primary", False),
-            )
+            Button(link=button["link"], label=button["label"])
             for button in data["buttons"]
         ),
         groups=tuple(

@@ -1,13 +1,12 @@
-"""The buttons under the picture of the top: one action, then quiet buttons.
+"""The buttons under the picture of the top: three small cards, alike.
 
-A README has no button: a link is text, or a picture. One button is the action of
-the page: a box full of the ink of its theme, its word in the colour of a card.
-The others are quiet: a small card with a hairline around it, its word in ink.
-Each one draws its own background, so it is read on a page of either theme. A
-button has a light and a dark picture, in a wide layout and in a smaller one for
-a phone, where the three must stay on one row. The pictures of a layout have one
-height, so that their words share a line. A button says the same word in every
-language.
+A README has no button: a link is text, or a picture. A button is a small card
+with a hairline around it, its word in ink. The three are alike: none is a box of
+another colour, and their order says which comes first. Each one draws its own
+background, so it is read on a page of either theme. A button has a light and a
+dark picture, in a wide layout and in a smaller one for a phone, where the three
+must stay on one row. The pictures of a layout have one height, so that their
+words share a line. A button says the same word in every language.
 """
 
 from __future__ import annotations
@@ -24,7 +23,7 @@ if TYPE_CHECKING:
     from tools.draw import Palette
 
 KIND = "buttons"
-# the line around a quiet button, in pixels
+# the line around a button, in pixels
 LINE = 1
 
 
@@ -36,28 +35,25 @@ class Shape:
     # the corners of the box: rounded, not the half circle of a capsule
     radius: int
     label: Type
-    # inside the action, on each side of its word
+    # inside the box, on each side of its word
     pad: int
-    # inside a quiet button, on each side of its word
-    quiet_pad: int
 
 
-# The page of GitHub has 293 pixels for the buttons on a phone 375 pixels wide, and
-# 278 on one of 360: the narrow buttons need 268 with the spaces between them.
+# The page of GitHub has 278 pixels for the buttons on a phone 360 pixels wide, and
+# 238 on one of 320: the narrow buttons need 230 with the spaces between them, the
+# wide ones 275.
 SHAPES: dict[str, Shape] = {
     "wide": Shape(
         height=42,
         radius=11,
         label=Type(size=16, weight=500),
-        pad=20,
-        quiet_pad=16,
+        pad=16,
     ),
     "narrow": Shape(
         height=36,
         radius=10,
         label=Type(size=14, weight=500),
-        pad=14,
-        quiet_pad=12,
+        pad=12,
     ),
 }
 
@@ -65,17 +61,11 @@ SHAPES: dict[str, Shape] = {
 def width_of_button(button: Button, layout: str = LAYOUTS[0]) -> int:
     shape: Shape = SHAPES[layout]
     word: int = math.ceil(width_of(line=button.label, kind=shape.label))
-    return word + 2 * (shape.pad if button.primary else shape.quiet_pad)
+    return word + 2 * shape.pad
 
 
-def box(button: Button, shape: Shape, width: int, palette: Palette) -> str:
-    """The box of a button: full of ink for the action, a card with a hairline for
-    a quiet one."""
-    if button.primary:
-        return (
-            f'<rect width="{width}" height="{shape.height}" rx="{shape.radius}"'
-            f' fill="{palette.ink}"/>'
-        )
+def box(shape: Shape, width: int, palette: Palette) -> str:
+    """The box of a button: a card with a hairline around it."""
     # a line is drawn half on each side of its path: the path is inside the picture
     inset: float = LINE / 2
     return (
@@ -96,11 +86,11 @@ def render(button: Button, theme: str, layout: str = LAYOUTS[0]) -> str:
         x=width / 2,
         y=shape.height / 2 + BASELINE * shape.label.size,
         kind=shape.label,
-        fill=palette.canvas if button.primary else palette.ink,
+        fill=palette.ink,
     )
     return document(
         width=width,
         height=shape.height,
         label=button.label,
-        body=[box(button=button, shape=shape, width=width, palette=palette), word],
+        body=[box(shape=shape, width=width, palette=palette), word],
     )
