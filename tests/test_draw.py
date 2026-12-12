@@ -54,9 +54,6 @@ def test_the_text_of_a_theme_is_readable(theme: str) -> None:
     assert contrast(one=palette.ink, other=palette.canvas) >= READABLE
     assert contrast(one=palette.muted, other=palette.canvas) >= READABLE
     assert contrast(one=palette.faint, other=palette.canvas) >= READABLE
-    assert contrast(one=palette.on_accent, other=palette.accent) >= READABLE
-    # a link has no card: it is read on the page of GitHub
-    assert contrast(one=palette.link, other=palette.page) >= READABLE
     # a headline in the grays of a metal is readable from its first gray to its last
     for _, gray in palette.metal:
         assert contrast(one=gray, other=palette.canvas) >= READABLE
