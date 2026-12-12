@@ -8,6 +8,9 @@ Added, Changed, Removed or Fixed. A tag publishes the section of its name as the
 notes of a release. A heading that misses the form would be read as text of the
 section above it: `problems` reads the whole file, and a test calls it.
 
+The file wraps its lines, and GitHub shows a release with a line break wherever its
+notes have one: the notes carry each paragraph and each entry on one line.
+
 The module needs the standard library only: the job that publishes a release runs
 it with the Python of the runner, and installs nothing.
 """
@@ -38,6 +41,10 @@ VERSION: re.Pattern[str] = re.compile(pattern=r"v(\d+)\.(\d+)\.(\d+)")
 DATE: re.Pattern[str] = re.compile(pattern=r"\d{4}-\d{2}-\d{2}")
 GROUP: re.Pattern[str] = re.compile(pattern=r"^### (.+)$", flags=re.MULTILINE)
 ENTRY: re.Pattern[str] = re.compile(pattern=r"^- \S", flags=re.MULTILINE)
+# a line that starts a block of its own: a heading, an entry of a list, a row of a table
+BLOCK: re.Pattern[str] = re.compile(pattern=r"\s*(?:#{1,6} |[-*+] |\d+[.)] |\|)")
+# the line that opens or closes a block of code
+FENCE = "```"
 GROUPS: tuple[str, ...] = (
     "Added",
     "Changed",
@@ -129,15 +136,43 @@ def problems(text: str) -> list[str]:
     return issues
 
 
+def unwrapped(body: str) -> str:
+    """A text with each paragraph and each entry of a list on one line.
+
+    A line goes after the one before it when it continues its sentence: both hold
+    text, and neither is a heading, a row of a table or a line of a block of code.
+    """
+    lines: list[str] = []
+    in_code: bool = False
+    for line in body.splitlines():
+        fence: bool = line.lstrip().startswith(FENCE)
+        continues: bool = (
+            bool(lines)
+            and not in_code
+            and not fence
+            and line.strip() != ""
+            and not BLOCK.match(string=line)
+            and lines[-1].strip() != ""
+            and not lines[-1].lstrip().startswith(("#", "|", FENCE))
+        )
+        if continues:
+            lines[-1] = f"{lines[-1]} {line.strip()}"
+        else:
+            lines.append(line)
+        if fence:
+            in_code = not in_code
+    return "\n".join(lines)
+
+
 def notes(text: str, version: str) -> str:
-    """The section of a version: the notes of its release."""
+    """The section of a version, unwrapped: the notes of its release."""
     if number(version=version) is None:
         raise ValueError(f"'{version}' is not a version: vX.Y.Z")
     for section in sections(text=text):
         if section.name == version:
             if not ENTRY.search(string=section.body):
                 raise ValueError(f"the section [{version}] of CHANGELOG.md is empty")
-            return section.body + "\n"
+            return unwrapped(body=section.body) + "\n"
     raise ValueError(f"CHANGELOG.md has no section '## [{version}] - YYYY-MM-DD'")
 
 
