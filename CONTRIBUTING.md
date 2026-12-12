@@ -134,7 +134,7 @@ them on every file.
 | pre-commit-hooks | YAML, TOML and JSON that parse; no merge marker, no private key, no file over 1 MB; LF endings, one newline at the end of a file, no trailing space |
 | markdownlint-cli2 | the Markdown rules of [`.markdownlint-cli2.yaml`](.markdownlint-cli2.yaml) |
 | check-jsonschema | the workflows and `dependabot.yml` against the schemas of GitHub |
-| actionlint | the syntax and the expressions of the workflows, and the shell of their `run` steps, with shellcheck |
+| actionlint | the syntax and the expressions of the workflows, and the shell of their `run` steps, with shellcheck; [`actionlint.yaml`](.github/actionlint.yaml) holds its one exception, the way `release.yml` calls `ci.yml` |
 | ruff check, ruff format | the Python code: errors, style, formatting |
 | ty | the types |
 | pytest | the tests, when a file they read changes |
