@@ -11,6 +11,8 @@ version names a state of the page, and its tag publishes a
 
 ## [Unreleased]
 
+## [v1.0.1] - 2026-12-13
+
 ### Added
 
 - `CONTRIBUTING.md` has a first run, step by step: every command in the order to run it, what it
