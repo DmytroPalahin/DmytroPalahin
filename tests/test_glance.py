@@ -1,3 +1,4 @@
+from dataclasses import replace
 from typing import Any
 
 import pytest
@@ -48,13 +49,17 @@ def test_the_blocks_of_the_repository_can_be_drawn(
 def test_a_screen_reader_is_given_the_sentence_then_each_fact(
     profile: Profile, english: dict[str, Any]
 ) -> None:
-    assert label_of(profile=profile, entries=english) == (
-        "Builds data pipelines, AI agents and the tooling around them."
-        " Based in: Paris, France."
-        " Open to: On-site, hybrid or remote."
-        " Degree: Engineering, Sup Galilée, 2026."
-        " Languages: French, English, Ukrainian, Russian."
+    # words of the test, not the ones of the page: a change of the page keeps the test
+    two: Profile = replace(profile, glance=("place", "degree"))
+    entries: dict[str, Any] = {
+        "statement": "Builds pipelines",
+        "place": {"label": "Based in", "lines": ["Paris,", "France"]},
+        "degree": {"label": "Degree", "lines": ["Engineering"]},
+    }
+    assert label_of(profile=two, entries=entries) == (
+        "Builds pipelines. Based in: Paris, France. Degree: Engineering."
     )
+    # the picture of the page says what its own words give
     svg: str = render(profile=profile, entries=english, theme="light", layout="wide")
     assert title(svg=svg) == label_of(profile=profile, entries=english)
 
