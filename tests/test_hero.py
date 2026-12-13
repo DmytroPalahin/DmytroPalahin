@@ -88,9 +88,9 @@ def test_the_roles_are_the_headline_one_to_a_row(
     layout: str, profile: Profile, english: dict[str, Any]
 ) -> None:
     plan: Plan = plan_of(profile=profile, entries=english, layout=layout)
-    # as profile.toml writes them: a role is not a sentence, it has no period
-    assert plan.headline == ("Data Engineer", "AI Engineer", "Analytics")
     assert plan.headline == profile.roles
+    # as profile.toml writes them: a role is not a sentence, it has no period
+    assert not [role for role in plan.headline if role.endswith(".")]
 
 
 def test_a_role_more_is_a_row_more(profile: Profile, english: dict[str, Any]) -> None:
@@ -105,10 +105,24 @@ def test_a_role_more_is_a_row_more(profile: Profile, english: dict[str, Any]) ->
 def test_the_facts_share_a_line_where_they_fit(
     profile: Profile, english: dict[str, Any]
 ) -> None:
-    wide: Plan = plan_of(profile=profile, entries=english, layout="wide")
-    narrow: Plan = plan_of(profile=profile, entries=english, layout="narrow")
-    assert wide.facts == (" · ".join(english["facts"]),)
-    assert narrow.facts == tuple(english["facts"])
+    # facts of the test, not the ones of the page: short ones, then three that a
+    # computer writes on one line and a phone one under the other
+    short: dict[str, Any] = {**english, "facts": ["One", "Two", "Three"]}
+    long: dict[str, Any] = {
+        **english,
+        "facts": [
+            "Computer Science Engineer",
+            "A School of Engineering in Paris",
+            "Three years in an insurance company",
+        ],
+    }
+    for layout in LAYOUTS:
+        plan: Plan = plan_of(profile=profile, entries=short, layout=layout)
+        assert plan.facts == ("One · Two · Three",)
+    wide: Plan = plan_of(profile=profile, entries=long, layout="wide")
+    narrow: Plan = plan_of(profile=profile, entries=long, layout="narrow")
+    assert wide.facts == (" · ".join(long["facts"]),)
+    assert narrow.facts == tuple(long["facts"])
 
 
 def test_the_skills_are_spread_over_their_lines(
