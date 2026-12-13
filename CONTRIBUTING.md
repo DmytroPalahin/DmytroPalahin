@@ -7,6 +7,7 @@ repository: how the page is built, checked and protected.
 
 | To | Read |
 | --- | --- |
+| run the repository for the first time | [First run, step by step](#first-run-step-by-step) |
 | change the page | [Ground rules](#-ground-rules), [Changing the page](#-changing-the-page), [Issues and pull requests](#-issues-and-pull-requests) |
 | work on the tooling | [Development setup](#-development-setup), [Automation](#-automation), [Dependencies](#-dependencies) |
 | write a commit | [Commit messages](#-commit-messages) |
@@ -99,18 +100,61 @@ make social THEME=dark                           # one theme
 Requirements: [uv](https://docs.astral.sh/uv/), Git and GNU Make; Google Chrome or Chromium for the social
 preview only.
 
-```bash
-make setup                                       # Python environment and Git hooks
-make check                                       # the Lint and Test jobs of CI: the three lines below
-make lint                                        # every hook on every file, except the tests
-make commits                                     # the messages of the commits the branch adds to main
-make test                                        # the tests; make coverage adds what they do not reach
-make build                                       # the READMEs and their pictures, from content/
-make preview                                     # dist/preview/<language>.html
-make social                                      # social-preview/social-preview-{dark,light}.png
-make notes VERSION=v1.0.0                        # the notes of a release, from CHANGELOG.md
-make help                                        # every target
-```
+### First run, step by step
+
+For a first contact with the repository: every command, in the order to run it, with what a successful
+run prints. All of them run from the root of the repository.
+
+#### Once
+
+| Step | Command | What it does | What to expect |
+| :---: | --- | --- | --- |
+| 1 | `brew install uv` | installs uv, the only tool to install by hand: it brings Python and every package. Git and GNU Make are on a Mac already; for another system, see [the page of uv](https://docs.astral.sh/uv/getting-started/installation/) | `uv --version` then prints a version |
+| 2 | `make help` | lists every command | the list; nothing is installed or built |
+| 3 | `make setup` | creates `.venv`, with the Python of `.python-version` and the packages of `uv.lock`, then installs the Git hooks: before each commit, Git checks the files of the commit and its message (see [Pre-commit hooks](#pre-commit-hooks)) | `Resolved … packages` and the packages it installs, then `pre-commit installed at .git/hooks/pre-commit`, and the same line for `commit-msg`. The first time, each hook builds its environment: a few minutes |
+| 4 | `make check` | proves that the clone works, before any change: every hook on every file, the commit messages of the branch, the tests | one `Passed` line per hook, `✓ 0 commit message(s) of origin/main..HEAD follow the convention`, then `… passed` |
+
+#### After every change of the page (`content/`)
+
+| Step | Command | What it does | What to expect |
+| :---: | --- | --- | --- |
+| 5 | `make build` | writes the four READMEs and their pictures from `content/` | `wrote README.md`, then one line per file. When `content/` has a fault, one line says which, such as `error: fr.toml: [text] has no entry 'intro'`, and nothing is written |
+| 6 | `make preview` | writes the page of each language, to read in a browser before the push: `open dist/preview/en.html` | `wrote dist/preview/en.html`, and the same line for `fr`, `ru` and `ua` |
+| 7 | `make social` | only after a change of the top: Chrome draws the two images of the [social preview](#social-preview) | `✓ social-preview/social-preview-dark.png (… kB)`, and the same line for `light` |
+| 8 | `make check` | the gate before the push, as in step 4: one of the hooks compares the READMEs and the pictures with what `content/` builds | as in step 4, with the number of commits of the branch |
+| 9 | a branch, `git commit`, `git push`, a pull request ([the seven commands](#-issues-and-pull-requests)) | publishes the change: the hooks of step 3 check the files of the commit and its message, CI repeats step 8 on the pull request | one `Passed` or `Skipped` line per hook, then a green **CI** check on the pull request: merge it |
+
+Steps 5, 6 and 8 in one line: `make build && make preview && make check`.
+
+#### After a change of the tooling (`tools/`, `tests/`, a workflow)
+
+| Step | Command | What it does | What to expect |
+| :---: | --- | --- | --- |
+| 10 | `make test` | runs the tests | `… passed`. A failure names its test, the file and the line |
+| 11 | `make coverage` | the tests again, with the lines of `tools/` that no test runs | `TOTAL … 100.00%`. A line without a test is listed under `Missing`: write its test |
+| 12 | `make lint` | every hook on every file: Ruff corrects and formats the Python code, ty checks the types, the workflows and the Markdown are read | one `Passed` line per hook. A hook that corrected a file says `Failed` and shows the change: run the command again, it passes |
+| 13 | `make check` | once more before the push: steps 12 and 10, and the commit messages of the branch | as in step 4 |
+
+#### When needed
+
+| Command | What it does | What to expect |
+| --- | --- | --- |
+| `make build-check` | compares the READMEs and the pictures with what `content/` builds, and writes nothing: the check of CI | `ok: … generated files are up to date`, or one `out of date: …` line per file, then `run: python -m tools.build` |
+| `make commits` | checks the messages of the commits the branch adds to `main` (see [Commit messages](#-commit-messages)) | `✓ 3 commit message(s) of origin/main..HEAD follow the convention`, or the message that does not, with the form expected |
+| `make links` | requests every link of the Markdown files: needs lychee (`brew install lychee`) and the network | a count of the links by result: what counts is that `Errors` is 0 |
+| `make notes VERSION=v1.0.0` | prints the notes of a release, from `CHANGELOG.md` | the section of the version, each paragraph on one line |
+| `make update` | updates the hooks and the packages, as Dependabot does | the new versions, written in `.pre-commit-config.yaml` and `uv.lock` |
+| `make clean` | deletes the previews and the caches: nothing Git tracks is removed | `rm -rf dist .pytest_cache .ruff_cache` |
+
+- The hooks read the files Git tracks: `git add` a new file before `make lint` or `make check`, or it
+  is checked for the first time by CI.
+- A change of the words of the page needs no change of a test: the tests read `content/`, or use words
+  of their own.
+- `make github-settings`, `make rulesets` and `make rulesets-check` talk to GitHub and are for the owner
+  of the repository: see [Branch and tag rules](#-branch-and-tag-rules) and
+  [Security settings](#-security-settings).
+- A command that fails says why in its last lines: [Troubleshooting](#-troubleshooting) gives the fix for
+  the messages met most often.
 
 The architecture of the tooling is described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 

@@ -11,6 +11,11 @@ version names a state of the page, and its tag publishes a
 
 ## [Unreleased]
 
+### Added
+
+- `CONTRIBUTING.md` has a first run, step by step: every command in the order to run it, what it
+  does, and what a successful run prints.
+
 ### Changed
 
 - The About box of the repository says what the repository is in two words, *GitHub profile*, where
