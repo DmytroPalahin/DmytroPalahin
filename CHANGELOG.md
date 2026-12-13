@@ -17,6 +17,12 @@ version names a state of the page, and its tag publishes a
   it repeated the bio of the profile, and links the page of the profile, the one the repository
   builds.
 
+### Fixed
+
+- A change of a role, of a fact of the top, or of the sentence and the facts of *At a glance* no
+  longer fails a test: three tests quoted the words of the page, and now check the same on words of
+  their own.
+
 ## [v1.0.0] - 2026-12-12
 
 The page rebuilt from data files, in a look of its own, and the repository brought to the standard of
