@@ -53,7 +53,6 @@ De la migration de données à l’outillage des équipes, une même exigence : 
 <tr><td colspan="2"><b>Outillage et documentation as code</b></td></tr>
 <tr><td><a href="https://github.com/DmytroPalahin/git-cheat-sheet"><b>git-cheat-sheet</b></a></td><td>Une référence Git moderne, du premier commit à la réécriture d’historique, en quatre langues. Une seule source Markdown produit le site web et les PDF prêts à imprimer.<br><code>Markdown</code> <code>Python</code> <code>GitHub&nbsp;Actions</code> <code>GitHub&nbsp;Pages</code></td></tr>
 <tr><td><a href="https://github.com/DmytroPalahin/cv-latex"><b>cv-latex</b></a></td><td>Mon CV en LaTeX, en anglais et en français, compilé et vérifié par GitHub Actions : une page, extraction du texte contrôlée avec six parseurs PDF, liens testés chaque semaine.<br><code>LaTeX</code> <code>Python</code> <code>GitHub&nbsp;Actions</code></td></tr>
-<tr><td><a href="https://github.com/DmytroPalahin/apprenticeship-report"><b>apprenticeship-report</b></a></td><td>Rapport d’alternance 2023–2026 en français et en anglais : 19 missions de data engineering et de MLOps chez Société Générale Assurances. Une structure, deux éditions, des schémas écrits en code.<br><code>LuaLaTeX</code> <code>KOMA-Script</code> <code>TikZ</code> <code>Python</code> <code>GitHub&nbsp;Actions</code></td></tr>
 <tr><td colspan="2"><b>Algorithmes et programmation système</b></td></tr>
 <tr><td><a href="https://github.com/DmytroPalahin/aco-tsp"><b>aco-tsp</b></a></td><td>Optimisation par colonies de fourmis pour le problème du voyageur de commerce : une bibliothèque C11 testée et un outil en ligne de commande.<br><code>C11</code> <code>CMake</code></td></tr>
 <tr><td><a href="https://github.com/DmytroPalahin/battleship"><b>battleship</b></a></td><td>Bataille navale en C11 et GTK 3 : architecture MVC, moteur de jeu sans dépendance et trois niveaux d’IA dont la force est mesurée.<br><code>C11</code> <code>GTK&nbsp;3</code> <code>CMake</code> <code>sanitizers</code></td></tr>
@@ -80,7 +79,7 @@ De la migration de données à l’outillage des équipes, une même exigence : 
 
 **Data Engineer / MLOps, alternance** · Société Générale Assurances, La Défense · 09/2023 – 08/2026
 
-19 missions en trois ans au Data Lab : outillage de la plateforme Data, analyse de données, data engineering et passage de SAS à Python. Le [rapport d’alternance](https://github.com/DmytroPalahin/apprenticeship-report) décrit chacune.
+19 missions en trois ans au Data Lab : outillage de la plateforme Data, analyse de données, data engineering et passage de SAS à Python.
 
 - **Système de migration SAS → Python par agents IA (GitHub Copilot)** : workflow en 5 étapes, Skills spécialisées, contexte persistant, module remplaçant les macros SAS et tests à deux niveaux.<br><code>Python</code> <code>Polars</code> <code>DuckDB</code> <code>Parquet</code> <code>pytest</code> <code>GitHub&nbsp;Copilot</code> <code>AWS&nbsp;S3</code>
 - **Pipeline de migration de 500+ Go de datasets SAS**, des partages réseau SMB vers AWS S3 : 4 bibliothèques Python comparées, upload multipart en streaming pour les fichiers de plus de 5 Go.<br><code>Python</code> <code>boto3</code> <code>fsspec</code> <code>s3fs</code> <code>smbprotocol</code> <code>Linux</code> <code>Bash</code>

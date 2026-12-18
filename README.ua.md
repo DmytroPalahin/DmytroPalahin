@@ -53,7 +53,6 @@
 <tr><td colspan="2"><b>Інструменти й документація як код</b></td></tr>
 <tr><td><a href="https://github.com/DmytroPalahin/git-cheat-sheet"><b>git-cheat-sheet</b></a></td><td>Сучасний довідник із Git, від першого коміту до переписування історії, чотирма мовами. З одного джерела в Markdown збираються сайт і PDF для друку.<br><code>Markdown</code> <code>Python</code> <code>GitHub&nbsp;Actions</code> <code>GitHub&nbsp;Pages</code></td></tr>
 <tr><td><a href="https://github.com/DmytroPalahin/cv-latex"><b>cv-latex</b></a></td><td>Моє резюме в LaTeX англійською та французькою, яке збирає й перевіряє GitHub Actions: одна сторінка, вилучення тексту перевіряється шістьма PDF-парсерами, посилання тестуються щотижня.<br><code>LaTeX</code> <code>Python</code> <code>GitHub&nbsp;Actions</code></td></tr>
-<tr><td><a href="https://github.com/DmytroPalahin/apprenticeship-report"><b>apprenticeship-report</b></a></td><td>Звіт про дуальне навчання 2023–2026 французькою та англійською: 19 місій у data engineering і MLOps у Société Générale Assurances. Одна структура, два видання, схеми як код.<br><code>LuaLaTeX</code> <code>KOMA-Script</code> <code>TikZ</code> <code>Python</code> <code>GitHub&nbsp;Actions</code></td></tr>
 <tr><td colspan="2"><b>Алгоритми та системне програмування</b></td></tr>
 <tr><td><a href="https://github.com/DmytroPalahin/aco-tsp"><b>aco-tsp</b></a></td><td>Мурашиний алгоритм для задачі комівояжера: протестована бібліотека на C11 та утиліта командного рядка.<br><code>C11</code> <code>CMake</code></td></tr>
 <tr><td><a href="https://github.com/DmytroPalahin/battleship"><b>battleship</b></a></td><td>«Морський бій» на C11 і GTK 3: архітектура MVC, ігровий рушій без залежностей і три рівні ШІ, силу яких виміряно.<br><code>C11</code> <code>GTK&nbsp;3</code> <code>CMake</code> <code>sanitizers</code></td></tr>
@@ -80,7 +79,7 @@
 
 **Data Engineer / MLOps, дуальне навчання** · Société Générale Assurances, La Défense · 09/2023 – 08/2026
 
-19 завдань за три роки в Data Lab: інструменти для дата-платформи, аналіз даних, data engineering і перехід із SAS на Python. Кожне описано у [звіті про дуальне навчання](https://github.com/DmytroPalahin/apprenticeship-report).
+19 завдань за три роки в Data Lab: інструменти для дата-платформи, аналіз даних, data engineering і перехід із SAS на Python.
 
 - **Система міграції SAS → Python на ШІ-агентах (GitHub Copilot)**: workflow із 5 кроків, спеціалізовані Skills, постійний контекст, модуль замість SAS-макросів і два рівні тестів.<br><code>Python</code> <code>Polars</code> <code>DuckDB</code> <code>Parquet</code> <code>pytest</code> <code>GitHub&nbsp;Copilot</code> <code>AWS&nbsp;S3</code>
 - **Пайплайн міграції 500+ ГБ SAS-датасетів** із мережевих SMB-ресурсів до AWS S3: порівняв 4 Python-бібліотеки, потокове multipart-завантаження для файлів понад 5 ГБ.<br><code>Python</code> <code>boto3</code> <code>fsspec</code> <code>s3fs</code> <code>smbprotocol</code> <code>Linux</code> <code>Bash</code>

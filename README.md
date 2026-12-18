@@ -53,7 +53,6 @@ From data migration to tooling for data teams, the same standard: rigorous valid
 <tr><td colspan="2"><b>Tooling and documentation as code</b></td></tr>
 <tr><td><a href="https://github.com/DmytroPalahin/git-cheat-sheet"><b>git-cheat-sheet</b></a></td><td>A modern Git reference, from the first commit to history surgery, in four languages. One Markdown source builds the website and the print-ready PDFs.<br><code>Markdown</code> <code>Python</code> <code>GitHub&nbsp;Actions</code> <code>GitHub&nbsp;Pages</code></td></tr>
 <tr><td><a href="https://github.com/DmytroPalahin/cv-latex"><b>cv-latex</b></a></td><td>My CV in LaTeX, in English and French, built and checked by GitHub Actions: one page, text extraction verified with six PDF parsers, links tested every week.<br><code>LaTeX</code> <code>Python</code> <code>GitHub&nbsp;Actions</code></td></tr>
-<tr><td><a href="https://github.com/DmytroPalahin/apprenticeship-report"><b>apprenticeship-report</b></a></td><td>Apprenticeship report 2023–2026 in French and English: 19 missions in data engineering and MLOps at Société Générale Assurances. One structure, two editions, diagrams as code.<br><code>LuaLaTeX</code> <code>KOMA-Script</code> <code>TikZ</code> <code>Python</code> <code>GitHub&nbsp;Actions</code></td></tr>
 <tr><td colspan="2"><b>Algorithms and systems programming</b></td></tr>
 <tr><td><a href="https://github.com/DmytroPalahin/aco-tsp"><b>aco-tsp</b></a></td><td>Ant colony optimisation for the travelling salesman problem: a tested C11 library and a command-line tool.<br><code>C11</code> <code>CMake</code></td></tr>
 <tr><td><a href="https://github.com/DmytroPalahin/battleship"><b>battleship</b></a></td><td>Battleship in C11 and GTK 3: MVC architecture, a dependency-free game engine and three AI levels whose strength is measured.<br><code>C11</code> <code>GTK&nbsp;3</code> <code>CMake</code> <code>sanitizers</code></td></tr>
@@ -80,7 +79,7 @@ From data migration to tooling for data teams, the same standard: rigorous valid
 
 **Data Engineer / MLOps, apprenticeship** · Société Générale Assurances, La Défense · 09/2023 – 08/2026
 
-19 missions in three years at the Data Lab: tooling for the data platform, data analysis, data engineering and the move from SAS to Python. The [apprenticeship report](https://github.com/DmytroPalahin/apprenticeship-report) describes each one.
+19 missions in three years at the Data Lab: tooling for the data platform, data analysis, data engineering and the move from SAS to Python.
 
 - **SAS → Python migration system built on AI agents (GitHub Copilot)**: a 5-step workflow, specialised Skills, persistent context, a module that replaces the SAS macros and two levels of tests.<br><code>Python</code> <code>Polars</code> <code>DuckDB</code> <code>Parquet</code> <code>pytest</code> <code>GitHub&nbsp;Copilot</code> <code>AWS&nbsp;S3</code>
 - **Migration pipeline for 500+ GB of SAS datasets**, from SMB network shares to AWS S3: 4 Python libraries benchmarked, streaming multipart upload for files over 5 GB.<br><code>Python</code> <code>boto3</code> <code>fsspec</code> <code>s3fs</code> <code>smbprotocol</code> <code>Linux</code> <code>Bash</code>

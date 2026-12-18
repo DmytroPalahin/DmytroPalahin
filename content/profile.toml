@@ -95,10 +95,6 @@ stack = ["Markdown", "Python", "GitHub Actions", "GitHub Pages"]
 repo = "cv-latex"
 stack = ["LaTeX", "Python", "GitHub Actions"]
 
-[[groups.projects]]
-repo = "apprenticeship-report"
-stack = ["LuaLaTeX", "KOMA-Script", "TikZ", "Python", "GitHub Actions"]
-
 [[groups]]
 key = "algorithms"
 
@@ -158,8 +154,8 @@ stack = ["Linux", "Bash", "code-server", "JupyterHub", "Ruff", "BasedPyright"]
 
 # ---- stack ----
 # One row of the picture per area. What is listed comes from my CV, from the missions of the
-# apprenticeship report, from the courses of the engineering school and from the public
-# repositories. A technology is written once, in the area it serves most.
+# apprenticeship, from the courses of the engineering school and from the public repositories.
+# A technology is written once, in the area it serves most.
 
 [[stack]]
 key = "languages"
@@ -226,6 +222,5 @@ items = [
 # ---- evidence ----
 # The address behind each {name} of a sentence of the tables text and experience.
 [evidence]
-report = "https://github.com/DmytroPalahin/apprenticeship-report"
 publication = "https://github.com/DmytroPalahin/Filtering_Images"
 this_page = "docs/ARCHITECTURE.md"

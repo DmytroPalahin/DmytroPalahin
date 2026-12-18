@@ -240,9 +240,10 @@ release with the section of `CHANGELOG.md` as its notes; see
   as wide as its widest line: the room left is shared between the columns, so the row begins where
   the sentence does and ends where the hairline does, in English as in Russian, whose words are
   longer. On a phone the facts are one under the other, each on as few lines as its words need.
-- **A claim links its proof.** The experience links the report that describes each mission, the
-  publication its repository. A stack lists what my CV, that report, the courses of the school and the
-  public repositories name.
+- **A claim links its proof.** The publication links its repository, the last line of the page the
+  document that says how it is built. A stack lists what my CV, the missions of the apprenticeship, the
+  courses of the school and the public repositories name. A proof that stops being public leaves the
+  page, with the sentence that linked it.
 - **Every public repository, in two tiers.** The ones brought to the standard have a sentence and their
   technologies; the others have a line. A private repository is never listed.
 - **Standard library for the build.** `python -m tools.build --check` runs with Python alone; only the
