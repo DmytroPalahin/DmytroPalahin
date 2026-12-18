@@ -11,6 +11,12 @@ version names a state of the page, and its tag publishes a
 
 ## [Unreleased]
 
+### Fixed
+
+- The page no longer links a repository that stopped being public: its row leaves *Projects*, and
+  the summary of *Experience* ends without the sentence that linked it, in the four languages. Both
+  links led to a 404.
+
 ## [v1.0.1] - 2026-12-13
 
 ### Added
