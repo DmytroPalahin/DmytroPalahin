@@ -11,6 +11,8 @@ version names a state of the page, and its tag publishes a
 
 ## [Unreleased]
 
+## [v1.0.2] - 2026-12-18
+
 ### Fixed
 
 - The page no longer links a repository that stopped being public: its row leaves *Projects*, and
