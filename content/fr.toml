@@ -71,7 +71,7 @@ portfolio-classic = "un site portfolio multilingue en PHP et XSLT"
 
 [experience]
 role = "**Data Engineer / MLOps, alternance** · Société Générale Assurances, La Défense · 09/2023 – 08/2026"
-summary = "19 missions en trois ans au Data Lab : outillage de la plateforme Data, analyse de données, data engineering et passage de SAS à Python. Le [rapport d’alternance]({report}) décrit chacune."
+summary = "19 missions en trois ans au Data Lab : outillage de la plateforme Data, analyse de données, data engineering et passage de SAS à Python."
 sas-migration = "**Système de migration SAS → Python par agents IA (GitHub Copilot)** : workflow en 5 étapes, Skills spécialisées, contexte persistant, module remplaçant les macros SAS et tests à deux niveaux."
 s3-pipeline = "**Pipeline de migration de 500+ Go de datasets SAS**, des partages réseau SMB vers AWS S3 : 4 bibliothèques Python comparées, upload multipart en streaming pour les fichiers de plus de 5 Go."
 sas-inventory = "**Inventaire automatisé de 500+ programmes SAS** : métadonnées d’exécution, historique des commits, cartographie des dépendances et score de priorité de migration, présentés aux managers."

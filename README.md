@@ -79,7 +79,7 @@ From data migration to tooling for data teams, the same standard: rigorous valid
 
 **Data Engineer / MLOps, apprenticeship** · Société Générale Assurances, La Défense · 09/2023 – 08/2026
 
-19 missions in three years at the Data Lab: tooling for the data platform, data analysis, data engineering and the move from SAS to Python. The [apprenticeship report](https://github.com/DmytroPalahin/apprenticeship-report) describes each one.
+19 missions in three years at the Data Lab: tooling for the data platform, data analysis, data engineering and the move from SAS to Python.
 
 - **SAS → Python migration system built on AI agents (GitHub Copilot)**: a 5-step workflow, specialised Skills, persistent context, a module that replaces the SAS macros and two levels of tests.<br><code>Python</code> <code>Polars</code> <code>DuckDB</code> <code>Parquet</code> <code>pytest</code> <code>GitHub&nbsp;Copilot</code> <code>AWS&nbsp;S3</code>
 - **Migration pipeline for 500+ GB of SAS datasets**, from SMB network shares to AWS S3: 4 Python libraries benchmarked, streaming multipart upload for files over 5 GB.<br><code>Python</code> <code>boto3</code> <code>fsspec</code> <code>s3fs</code> <code>smbprotocol</code> <code>Linux</code> <code>Bash</code>

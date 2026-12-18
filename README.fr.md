@@ -79,7 +79,7 @@ De la migration de données à l’outillage des équipes, une même exigence : 
 
 **Data Engineer / MLOps, alternance** · Société Générale Assurances, La Défense · 09/2023 – 08/2026
 
-19 missions en trois ans au Data Lab : outillage de la plateforme Data, analyse de données, data engineering et passage de SAS à Python. Le [rapport d’alternance](https://github.com/DmytroPalahin/apprenticeship-report) décrit chacune.
+19 missions en trois ans au Data Lab : outillage de la plateforme Data, analyse de données, data engineering et passage de SAS à Python.
 
 - **Système de migration SAS → Python par agents IA (GitHub Copilot)** : workflow en 5 étapes, Skills spécialisées, contexte persistant, module remplaçant les macros SAS et tests à deux niveaux.<br><code>Python</code> <code>Polars</code> <code>DuckDB</code> <code>Parquet</code> <code>pytest</code> <code>GitHub&nbsp;Copilot</code> <code>AWS&nbsp;S3</code>
 - **Pipeline de migration de 500+ Go de datasets SAS**, des partages réseau SMB vers AWS S3 : 4 bibliothèques Python comparées, upload multipart en streaming pour les fichiers de plus de 5 Go.<br><code>Python</code> <code>boto3</code> <code>fsspec</code> <code>s3fs</code> <code>smbprotocol</code> <code>Linux</code> <code>Bash</code>

@@ -79,7 +79,7 @@
 
 **Data Engineer / MLOps, дуальне навчання** · Société Générale Assurances, La Défense · 09/2023 – 08/2026
 
-19 завдань за три роки в Data Lab: інструменти для дата-платформи, аналіз даних, data engineering і перехід із SAS на Python. Кожне описано у [звіті про дуальне навчання](https://github.com/DmytroPalahin/apprenticeship-report).
+19 завдань за три роки в Data Lab: інструменти для дата-платформи, аналіз даних, data engineering і перехід із SAS на Python.
 
 - **Система міграції SAS → Python на ШІ-агентах (GitHub Copilot)**: workflow із 5 кроків, спеціалізовані Skills, постійний контекст, модуль замість SAS-макросів і два рівні тестів.<br><code>Python</code> <code>Polars</code> <code>DuckDB</code> <code>Parquet</code> <code>pytest</code> <code>GitHub&nbsp;Copilot</code> <code>AWS&nbsp;S3</code>
 - **Пайплайн міграції 500+ ГБ SAS-датасетів** із мережевих SMB-ресурсів до AWS S3: порівняв 4 Python-бібліотеки, потокове multipart-завантаження для файлів понад 5 ГБ.<br><code>Python</code> <code>boto3</code> <code>fsspec</code> <code>s3fs</code> <code>smbprotocol</code> <code>Linux</code> <code>Bash</code>
