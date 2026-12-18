@@ -158,8 +158,12 @@ def test_a_proof_without_address_is_reported(
 def test_a_translation_links_the_same_proofs_as_english(
     profile: Profile, texts: dict[str, Texts]
 ) -> None:
-    texts["fr"]["experience"]["summary"] = "19 missions en trois ans."
-    assert problems(profile=profile, texts=texts) == [
+    # a proof of the test, linked by every language but one
+    shown: Profile = replace(profile, evidence={**profile.evidence, "proof": "docs"})
+    for tables in texts.values():
+        tables["experience"]["summary"] += " [More]({proof})."
+    texts["fr"]["experience"]["summary"] = "Une phrase sans preuve."
+    assert problems(profile=shown, texts=texts) == [
         "fr.toml: [experience] 'summary' does not link the same proofs as en.toml"
     ]
 
