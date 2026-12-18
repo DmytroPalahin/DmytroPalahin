@@ -95,10 +95,6 @@ stack = ["Markdown", "Python", "GitHub Actions", "GitHub Pages"]
 repo = "cv-latex"
 stack = ["LaTeX", "Python", "GitHub Actions"]
 
-[[groups.projects]]
-repo = "apprenticeship-report"
-stack = ["LuaLaTeX", "KOMA-Script", "TikZ", "Python", "GitHub Actions"]
-
 [[groups]]
 key = "algorithms"
 

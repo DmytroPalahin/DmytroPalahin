@@ -56,7 +56,6 @@ phishing-email-detection-system = "PhishGuard: explainable phishing email detect
 fx-rates-airflow = "Daily FX rates from the ECB and the National Bank of Ukraine, orchestrated with Apache Airflow 3: an S3 raw layer, a Postgres warehouse, data quality checks and anomaly alerts."
 git-cheat-sheet = "A modern Git reference, from the first commit to history surgery, in four languages. One Markdown source builds the website and the print-ready PDFs."
 cv-latex = "My CV in LaTeX, in English and French, built and checked by GitHub Actions: one page, text extraction verified with six PDF parsers, links tested every week."
-apprenticeship-report = "Apprenticeship report 2023–2026 in French and English: 19 missions in data engineering and MLOps at Société Générale Assurances. One structure, two editions, diagrams as code."
 aco-tsp = "Ant colony optimisation for the travelling salesman problem: a tested C11 library and a command-line tool."
 battleship = "Battleship in C11 and GTK 3: MVC architecture, a dependency-free game engine and three AI levels whose strength is measured."
 cellular-automata = "Cellula: a cellular automaton engine for grids of any dimension, with a rule language, XML definitions and a Swing viewer."
