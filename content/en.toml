@@ -54,6 +54,8 @@ markets = "Markets"
 [projects]
 phishing-email-detection-system = "PhishGuard: explainable phishing email detection built for production. It parses raw MIME, HTML and voicemail, scores each message with a calibrated TF-IDF and LightGBM ensemble, and explains every verdict."
 fx-rates-airflow = "Daily FX rates from the ECB and the National Bank of Ukraine, orchestrated with Apache Airflow 3: an S3 raw layer, a Postgres warehouse, data quality checks and anomaly alerts."
+job-search-agents = "HustleOps: a job hunt run like a production pipeline, in progress. It collects postings from six applicant tracking systems and keeps their history in PostgreSQL; the AI agents that will read and score them come next."
+repo-kanon = "An agent skill that audits a GitHub repository against more than 100 explained rules and sets up what is missing: CI/CD, security, rulesets, pre-commit and documentation. It shows its plan first and changes nothing without a yes."
 git-cheat-sheet = "A modern Git reference, from the first commit to history surgery, in four languages. One Markdown source builds the website and the print-ready PDFs."
 cv-latex = "My CV in LaTeX, in English and French, built and checked by GitHub Actions: one page, text extraction verified with six PDF parsers, links tested every week."
 aco-tsp = "Ant colony optimisation for the travelling salesman problem: a tested C11 library and a command-line tool."
