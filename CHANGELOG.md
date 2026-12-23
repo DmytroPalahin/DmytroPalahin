@@ -11,6 +11,12 @@ version names a state of the page, and its tag publishes a
 
 ## [Unreleased]
 
+### Added
+
+- Two projects, in the four languages: `repo-kanon`, an agent skill that audits a GitHub repository and
+  sets up what it lacks, and `job-search-agents`, a job hunt run like a production pipeline, whose
+  first step works. Every public repository is on the page again.
+
 ## [v1.0.2] - 2026-12-18
 
 ### Fixed
