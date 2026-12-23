@@ -88,6 +88,10 @@ stack = ["Python", "Apache Airflow 3", "PostgreSQL", "S3", "Docker Compose"]
 key = "docs"
 
 [[groups.projects]]
+repo = "repo-kanon"
+stack = ["Python", "Agent Skills", "Claude Code", "GitHub Actions"]
+
+[[groups.projects]]
 repo = "git-cheat-sheet"
 stack = ["Markdown", "Python", "GitHub Actions", "GitHub Pages"]
 
