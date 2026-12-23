@@ -84,6 +84,10 @@ stack = ["Python", "scikit-learn", "LightGBM", "Whisper", "FastAPI", "Docker", "
 repo = "fx-rates-airflow"
 stack = ["Python", "Apache Airflow 3", "PostgreSQL", "S3", "Docker Compose"]
 
+[[groups.projects]]
+repo = "job-search-agents"
+stack = ["Python", "Pydantic", "PostgreSQL", "Docker Compose", "GitHub Actions"]
+
 [[groups]]
 key = "docs"
 
