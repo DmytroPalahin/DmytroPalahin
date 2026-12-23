@@ -78,7 +78,7 @@ github-settings: ## Apply the settings kept on GitHub only: description, link, t
 	@# what the repository is, in two words: the bio of the profile says who I am, and the
 	@# README how the page is made. The link is the page the repository builds.
 	gh repo edit $(REPO) \
-		--description "GitHub profile" \
+		--description "GitHub Profile" \
 		--homepage "https://github.com/DmytroPalahin" \
 		--enable-wiki=false --enable-projects=false
 	@# the topics are these ones and no other: what I do, then what the repository is made of
