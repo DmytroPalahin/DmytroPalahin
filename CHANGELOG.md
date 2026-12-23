@@ -11,6 +11,11 @@ version names a state of the page, and its tag publishes a
 
 ## [Unreleased]
 
+### Fixed
+
+- `make github-settings` writes *GitHub Profile* in the About box, the spelling it has on GitHub: a
+  run of the target no longer undoes it.
+
 ## [v1.1.0] - 2026-12-23
 
 ### Added
