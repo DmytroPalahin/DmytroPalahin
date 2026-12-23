@@ -11,6 +11,8 @@ version names a state of the page, and its tag publishes a
 
 ## [Unreleased]
 
+## [v1.1.0] - 2026-12-23
+
 ### Added
 
 - Two projects, in the four languages: `repo-kanon`, an agent skill that audits a GitHub repository and
